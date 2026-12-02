@@ -2,15 +2,18 @@
   (() => {
     const form = document.querySelector('[data-cf]');
     const done = form.querySelector('[data-done]');
-    const sent = form.querySelector('[data-sent]');
+    const sent = document.querySelector('[data-sent]');
     const btn = form.querySelector('[data-submit]');
     const label = btn.querySelector('[data-label]');
+    // Panel heading and intro, hidden together with the form after a successful send
+    const panel = form.closest('.cf-panel');
+    const intro = [panel.querySelector(':scope > h3'), panel.querySelector(':scope > .cf-sub')];
     let text = '';
     let busy = false;
     // Show or hide the error line of a field
     const mark = (el, bad) => { const box = el.closest('.cf-f'); if (box) box.classList.toggle('bad', bad); el.setAttribute('aria-invalid', String(bad)); };
     // Any edit clears that field's error and hides earlier results, which no longer match the form
-    form.addEventListener('input', (e) => { mark(e.target, false); if (e.target.name === 'privacy') form.querySelector('[data-privacy-err]').classList.remove('show'); done.hidden = true; sent.hidden = true; });
+    form.addEventListener('input', (e) => { mark(e.target, false); if (e.target.name === 'privacy') form.querySelector('[data-privacy-err]').classList.remove('show'); done.hidden = true; });
     // Prepare the fallback e-mail link and copy text from the form values
     const prepare = (d) => {
       const inquiry = d.get('inquiry');
@@ -32,12 +35,12 @@
       const priv = form.elements.privacy;
       form.querySelector('[data-privacy-err]').classList.toggle('show', !priv.checked); priv.setAttribute('aria-invalid', String(!priv.checked)); if (!priv.checked) ok = false;
       // Focus the first invalid control, the privacy box included; hide earlier results
-      if (!ok) { done.hidden = true; sent.hidden = true; const first = form.querySelector('.bad input, .bad textarea') || (priv.checked ? null : priv); if (first) first.focus(); return; }
+      if (!ok) { done.hidden = true; const first = form.querySelector('.bad input, .bad textarea') || (priv.checked ? null : priv); if (first) first.focus(); return; }
       // A filled honeypot means a bot: do nothing
       if (form.elements.website.value) return;
       const d = new FormData(form);
       // Lock the button while the request runs
-      busy = true; btn.disabled = true; label.textContent = 'Sending…'; done.hidden = true; sent.hidden = true;
+      busy = true; btn.disabled = true; label.textContent = 'Sending…'; done.hidden = true;
       let delivered = false;
       try {
         const r = await fetch('/api/contact', {
@@ -49,17 +52,25 @@
       } catch { delivered = false; }
       busy = false; btn.disabled = false; label.textContent = 'Send inquiry';
       if (delivered) {
-        // Clear the form and confirm
+        // Swap the form for the thank-you panel, naming the address that gets the confirmation
+        sent.querySelector('[data-sent-email]').textContent = d.get('email');
         form.reset();
+        form.hidden = true; intro.forEach((el) => { el.hidden = true; });
         sent.hidden = false;
-        sent.focus({ preventScroll: true });
-        sent.scrollIntoView({ block: 'nearest' });
+        panel.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        sent.querySelector('[data-sent-title]').focus({ preventScroll: true });
       } else {
         // Offer the visitor's own e-mail program instead
         prepare(d);
         done.hidden = false;
         done.scrollIntoView({ block: 'nearest' });
       }
+    });
+    // Bring back an empty form for a new inquiry
+    sent.querySelector('[data-again]').addEventListener('click', () => {
+      sent.hidden = true;
+      form.hidden = false; intro.forEach((el) => { el.hidden = false; });
+      form.elements.name.focus();
     });
     // Copy the prepared message as a fallback to the e-mail link
     form.querySelector('[data-copy-msg]').addEventListener('click', async (e) => {
