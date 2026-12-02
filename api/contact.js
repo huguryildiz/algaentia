@@ -1,5 +1,8 @@
 // Contact form endpoint: checks the inquiry and e-mails it to the team through Resend
 
+// Branded HTML body of the notification e-mail
+import { inquiryEmail } from './_email.js';
+
 // Team members who receive every inquiry
 const TO = ['ian.akyildiz@algaentia.com', 'bige.unluturk@algaentia.com', 'ugur.yildiz@algaentia.com'];
 // Sender address on the verified algaentia.com domain
@@ -16,9 +19,6 @@ const clean = (v, max, oneLine = true) => {
   if (oneLine) s = s.replace(/[\r\n]+/g, ' ');
   return s;
 };
-
-// Escape text for the HTML version of the e-mail
-const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export default async function handler(req, res) {
   // Only form posts are accepted
@@ -53,7 +53,7 @@ export default async function handler(req, res) {
   // Plain-text and HTML bodies with the same content
   const rows = [['Full Name', f.name], ['Professional E-mail', f.email], ['Institution / Organisation', f.org], ['Position / Title', f.position || '-'], ['Nature of Inquiry', f.inquiry], ['Area of Interest', f.area || '-']];
   const text = rows.map(([k, v]) => k + ': ' + v).join('\n') + '\n\n' + f.message;
-  const html = '<table cellpadding="4">' + rows.map(([k, v]) => '<tr><td><b>' + esc(k) + '</b></td><td>' + esc(v) + '</td></tr>').join('') + '</table><p style="white-space:pre-wrap">' + esc(f.message) + '</p>';
+  const html = inquiryEmail(f);
 
   // Send through the Resend API; replies go straight to the visitor
   try {
