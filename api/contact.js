@@ -6,7 +6,7 @@ import { inquiryEmail, confirmEmail } from './_email.js';
 // Team members who receive every inquiry
 const TO = ['ian.akyildiz@algaentia.com', 'bige.unluturk@algaentia.com', 'hugur.yildiz@algaentia.com', 'ilker.saygili@algaentia.com'];
 // Sender address on the verified algaentia.com domain
-const FROM = 'Algaentia Website <noreply@algaentia.com>';
+const FROM = 'Algaentia BioTech Labs <noreply@algaentia.com>';
 // Sender and reply address of the confirmation sent to the visitor
 const FROM_CONFIRM = 'Algaentia BioTech Labs <noreply@algaentia.com>';
 const CONTACT = 'info@algaentia.com';
