@@ -65,6 +65,7 @@ the matching section of the home page.
 | `src/scripts/` | Page behaviour: hero, menu, profile panels, contact form, contact-band animation |
 | `src/site.config.ts` | Domain, contact e-mail, LinkedIn link and the site description |
 | `astro.config.mjs` | Static build, sitemap, and forwarding of old page addresses |
+| `vercel.json` | Caching rules: browsers keep the hero frames for a year |
 | `public/` | Images, hero frames, icons and the social card |
 | `brand-source/` | Logo and banner source files |
 | `tools/` | Helper script for generating hero video clips |
@@ -82,6 +83,10 @@ Most updates only touch a data file:
   The paper counts on the research cards update by themselves.
 - **Team member:** add an entry to `src/data/team.ts` and a square photo under
   `public/team/`.
+
+Browsers keep the hero frames in `public/hero/` for a year. If the frames ever
+change, put them in a new folder and update the two paths at the top of
+`src/scripts/hero.js`, so visitors do not keep the old frames.
 
 A single-file HTML copy of the page is kept outside this repository. A change
 made in `src/` must be made there too, or the two versions drift apart.
