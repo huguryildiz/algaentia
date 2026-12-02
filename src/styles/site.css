@@ -512,16 +512,36 @@
   @media (prefers-reduced-motion: reduce) { .rcard, .rico, .rgo, .rcard::before, .lscreen img, .launch { transition: none; } .rdot { animation: none; } }
 
   /* Lab showcase: tilted stage, pinned tagline, stacking cards, closing statement */
-  .lstage { position: relative; margin-top: 1rem; perspective: 1600px; --t: 1; }
-  .lstage::before { content: ''; position: absolute; inset: 8% 6% -6%; z-index: 0; border-radius: 40px; background: radial-gradient(50% 50% at 30% 40%, rgba(95,224,168,.35), transparent 70%), radial-gradient(50% 50% at 75% 60%, rgba(43,143,214,.35), transparent 70%); filter: blur(60px); opacity: calc(.4 + .6 * var(--t)); pointer-events: none; }
-  .lstage .lframe { position: relative; z-index: 1; transform-origin: 50% 0; transform: rotateX(calc((1 - var(--t)) * 16deg)) scale(calc(.9 + .1 * var(--t))); will-change: transform; box-shadow: 0 60px 120px -40px rgba(0,0,0,.85), 0 0 0 1px rgba(95,224,168,.08); }
-  .lscreen video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; background: #050f10; }
-  .lstage .lscreen::after { background: linear-gradient(180deg, transparent 60%, rgba(5,15,16,.75)); }
-  .llive { position: absolute; z-index: 1; left: 1.3rem; bottom: 1.6rem; display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .8rem; border-radius: 999px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .74rem; color: #d9fbe9; background: rgba(4,20,22,.72); border: 1px solid rgba(95,224,168,.3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-  .llive i { width: 7px; height: 7px; border-radius: 50%; background: #5fe0a8; box-shadow: 0 0 0 0 rgba(95,224,168,.7); animation: lpulse 1.8s infinite; }
-  @keyframes lpulse { 70% { box-shadow: 0 0 0 9px rgba(95,224,168,0); } 100% { box-shadow: 0 0 0 0 rgba(95,224,168,0); } }
-  .lstage .launch { left: auto; top: auto; right: 1.3rem; bottom: 1.3rem; transform: none; }
-  .lstage .launch:hover { transform: scale(1.04); }
+  /* Lab hero: full-bleed signal background, copy above, live lab panel below */
+  .lab.band { padding-top: 0; }
+  .lhero { position: relative; overflow: hidden; padding: clamp(4rem, 8vw, 6.5rem) 0 clamp(3rem, 6vw, 4.5rem); }
+  .lbg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #041416; }
+  .lhero-in { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem 3.5rem; align-items: end; }
+  .lhero-text { display: contents; }
+  .lhero-text > .lab-eyebrow, .lhero-text > .lab-title { grid-column: 1; }
+  .lhero-text > .lab-eyebrow { align-self: end; margin-bottom: -1rem; }
+  .lhero-text > .lead { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .lhero-text > .chans { grid-column: 1 / -1; grid-row: 3; }
+  .lhero-text > .lcta { grid-column: 1 / -1; grid-row: 3; justify-self: end; }
+  .lbtn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.5rem; border-radius: 999px; font-weight: 700; text-decoration: none; color: #04201a; background: #fff; box-shadow: 0 14px 34px -14px rgba(95,224,168,.6); transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s; }
+  .lbtn:hover { color: #04201a; background: #d9fbe9; transform: translateY(-2px); }
+  /* Glass frame that holds the lab */
+  .lpanel { grid-column: 1 / -1; position: relative; margin-top: 1rem; border-radius: 22px; overflow: hidden; border: 1px solid rgba(140,240,210,.22); background: rgba(4,14,18,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 50px 110px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08); }
+  .lposter { display: block; width: 100%; height: auto; opacity: .55; transition: opacity .6s; }
+  .lpanel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity .6s; background: transparent; }
+  .lpanel.ready .lposter { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; }
+  .lpanel.ready iframe { position: relative; opacity: 1; }
+  .lhint { position: absolute; z-index: 2; right: 1rem; bottom: .9rem; margin: 0; display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .75rem; border-radius: 999px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .72rem; color: #d9fbe9; background: rgba(4,20,22,.75); border: 1px solid rgba(95,224,168,.3); pointer-events: none; opacity: 0; transition: opacity .6s .4s; }
+  .lpanel.ready .lhint { opacity: 1; }
+  .lhint-dot { width: 7px; height: 7px; border-radius: 50%; background: #5fe0a8; animation: lpulse 1.8s infinite; }
+  @keyframes lpulse { 0% { box-shadow: 0 0 0 0 rgba(95,224,168,.7); } 70%, 100% { box-shadow: 0 0 0 9px rgba(95,224,168,0); } }
+  @media (max-width: 860px) {
+    .lhero-in { grid-template-columns: 1fr; gap: 1rem; }
+    .lhero-text > * { grid-column: 1 !important; grid-row: auto !important; }
+    .lhero-text > .lab-eyebrow { margin-bottom: 0; }
+    .lhero-text > .lcta { justify-self: start; }
+    .lhint { display: none; }
+  }
   /* Pinned tagline beside the card stack */
   .lsplit { display: grid; grid-template-columns: 1fr 1.35fr; gap: 4rem; margin-top: 7rem; }
   .lpin { position: sticky; top: 130px; align-self: start; }
@@ -556,11 +576,9 @@
     .lcard { position: relative; top: auto; min-height: 0; transform: none; filter: none; padding: 1.7rem 1.5rem 1.8rem; }
     .lstack { gap: 1rem; }
     .lnum { font-size: 2.4rem; margin-bottom: .8rem; }
-    .llive { display: none; }
-    .lstage .launch { right: .7rem; bottom: .7rem; }
     .lfuture { margin-top: 4rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .lstage .lframe, .lcard { transform: none; filter: none; } .llive i, .lfuture.go path, .lfuture.go .lw-dot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .lcard { transform: none; filter: none; } .lhint-dot, .lfuture.go path, .lfuture.go .lw-dot { animation: none; } }
 
   /* Collaboration form inside the contact band */
   .cf-panel { background: #fff; color: var(--ink); border-radius: 24px; padding: clamp(1.4rem, 3.5vw, 2.4rem); box-shadow: 0 40px 80px -40px rgba(0,0,0,.55); }
