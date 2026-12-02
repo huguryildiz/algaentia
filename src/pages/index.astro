@@ -133,10 +133,15 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     <ul class="chips">{EMERGING.map((t) => <li>{t}</li>)}</ul>
     <!-- Scope note: what the models claim and what still needs experiments -->
     <div class="scope rise">
-      <h3 class="scope-h">Scientific scope and validation</h3>
-      <p>Algaentia BioTech Labs investigates established biological signalling phenomena alongside theoretically proposed communication pathways in algal systems.</p>
-      <p>Our communication-theoretic frameworks provide testable models for molecular, electrical, and optical signalling. These models do not, by themselves, establish that every proposed channel functions as an evolved intercellular communication mechanism.</p>
-      <p>Experimental validation is central to distinguishing biological signalling, environmental responses, and engineered communication capabilities.</p>
+      <div class="scope-l">
+        <p class="st-eyebrow">Scientific integrity</p>
+        <h3 class="scope-h">Scientific scope <em>and validation</em></h3>
+        <p class="scope-lead">Algaentia BioTech Labs investigates established biological signalling phenomena alongside theoretically proposed communication pathways in algal systems.</p>
+      </div>
+      <ol class="scope-pts">
+        <li><span class="scope-n" aria-hidden="true">01</span><div><p class="scope-k">Testable models</p><p>Our communication-theoretic frameworks provide testable models for molecular, electrical, and optical signalling. These models do not, by themselves, establish that every proposed channel functions as an evolved intercellular communication mechanism.</p></div></li>
+        <li><span class="scope-n" aria-hidden="true">02</span><div><p class="scope-k">Experimental validation</p><p>Experimental validation is central to distinguishing biological signalling, environmental responses, and engineered communication capabilities.</p></div></li>
+      </ol>
     </div>
   </div>
 </section>

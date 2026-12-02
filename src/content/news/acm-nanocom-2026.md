@@ -1,7 +1,7 @@
 ---
 title: Algae-based molecular communication at ACM NanoCom 2026
 date: 2026-09-22
-summary: Asst. Prof. Bige Deniz Ünlütürk presented our group’s work on molecular communication using algae in St. John’s, Newfoundland and Labrador, near Signal Hill, where Marconi received the first transatlantic wireless signal in 1901.
+summary: Asst. Prof. Bige Deniz Unluturk presented our group’s work on molecular communication using algae in St. John’s, Newfoundland and Labrador, near Signal Hill, where Marconi received the first transatlantic wireless signal in 1901.
 tag: ACM NanoCom 2026 · St. John’s
 link: https://dl.acm.org/doi/abs/10.1145/3818305.3830272
 linkLabel: View publication
@@ -16,7 +16,7 @@ images:
     h: 1266
 ---
 
-Asst. Prof. Bige Deniz Ünlütürk presented our group's work on molecular communication using algae at ACM NanoCom 2026 in St. John's, Newfoundland and Labrador.
+Asst. Prof. Bige Deniz Unluturk presented our group's work on molecular communication using algae at ACM NanoCom 2026 in St. John's, Newfoundland and Labrador.
 
 The paper, *Molecular Type Division Multiplexing via Algae Volatile Organic Compounds*, studies how different volatile organic compounds released by algae can carry separate streams of information.
 
