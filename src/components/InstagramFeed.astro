@@ -1,0 +1,45 @@
+---
+// Latest Instagram posts as a mosaic; renders nothing when the feed is empty
+import { posts } from '../lib/instagram';
+import { SITE } from '../site.config';
+import { BRAND } from '../data/brand-icons';
+
+const list = await posts();
+// Handle shown next to the heading, taken from the profile address
+const handle = SITE.social.instagram.replace(/\/+$/, '').split('/').pop();
+// Date label such as "Nov 28, 2026"
+const day = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+// Screen-reader names for the post types
+const KIND = { image: 'Photo', video: 'Reel', album: 'Album' };
+---
+{list.length > 0 && (
+  <div class="ig" role="region" aria-labelledby="ig-h">
+    <div class="ig-head rise">
+      <div>
+        <p class="ig-kicker"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d={BRAND.instagram} fill="currentColor" /></svg>@{handle}</p>
+        <h2 class="ig-title" id="ig-h">From the lab, day to day</h2>
+      </div>
+      <a class="ig-follow" href={SITE.social.instagram} target="_blank" rel="noopener">Follow on Instagram <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="ig-grid">
+      {list.map((p, i) => (
+        <li class:list={['ig-tile rise', { 'ig-lead': i === 0 }]}>
+          <a href={p.href} target="_blank" rel="noopener" aria-label={`${KIND[p.kind]}, ${day(p.date)}: ${p.alt}`}>
+            <img src={p.src} alt="" loading="lazy" decoding="async" width="900" height="900">
+            {p.kind !== 'image' && (
+              <span class="ig-kind" aria-hidden="true">
+                {p.kind === 'video'
+                  ? <svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+                  : <svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8zM3 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor" /></svg>}
+              </span>
+            )}
+            <span class="ig-veil" aria-hidden="true">
+              <time datetime={p.date.toISOString()}>{day(p.date)}</time>
+              {p.caption && <span class="ig-cap">{p.caption}</span>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

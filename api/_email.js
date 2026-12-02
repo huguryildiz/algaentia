@@ -2,7 +2,7 @@
 
 // Public address that serves the logo image
 const SITE = 'https://algaentia.com';
-// Brand colours, matching the theme variables in site.css
+// Brand colors, matching the theme variables in site.css
 const C = { navy: '#14286b', deep: '#0d1b4a', leaf: '#79c043', green: '#2f6b1f', ink: '#1d2630', muted: '#56636f', line: '#d8e3dd', band: '#eef6f3', bg: '#f3f6f2' };
 // Font stacks: e-mail clients rarely load web fonts, so each has safe fallbacks
 const SERIF = "'Newsreader', Georgia, 'Times New Roman', serif";
@@ -19,7 +19,7 @@ const row = (k, v, last) =>
 // Build the full HTML document for one inquiry
 export function inquiryEmail(f) {
   // Received time in Istanbul, written out in English
-  const when = new Date().toLocaleString('en-GB', { timeZone: 'Europe/Istanbul', dateStyle: 'long', timeStyle: 'short' }) + ' (TRT)';
+  const when = new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul', dateStyle: 'long', timeStyle: 'short' }) + ' (TRT)';
   // Reply link pre-fills a subject line
   const reply = 'mailto:' + encodeURIComponent(f.email) + '?subject=' + encodeURIComponent('Re: ' + f.inquiry + ' – Algaentia BioTech Labs');
   // Hidden preview text shown in the inbox list
@@ -27,7 +27,7 @@ export function inquiryEmail(f) {
   // Details rows; the e-mail address is a link
   const rows = [
     ['Professional e-mail', '<a href="mailto:' + esc(f.email) + '" style="color:' + C.navy + ';text-decoration:underline;">' + esc(f.email) + '</a>'],
-    ['Institution / organisation', esc(f.org)],
+    ['Institution / organization', esc(f.org)],
     ['Position / title', esc(f.position || '–')],
     ['Area of interest', esc(f.area || '–')],
     ['Received', esc(when)],
@@ -51,7 +51,7 @@ export function inquiryEmail(f) {
     '<td style="vertical-align:middle;padding-right:14px;"><img src="' + SITE + '/mark.png" width="48" height="38" alt="Algaentia" style="display:block;border:0;width:48px;height:38px;"></td>' +
     '<td style="vertical-align:middle;font:600 18px/1.2 ' + SERIF + ';color:' + C.deep + ';">Algaentia <span style="font-weight:400;color:' + C.muted + ';">BioTech Labs</span></td>' +
     '</tr></table></td></tr>' +
-    // Hero band: inquiry type, sender name and organisation
+    // Hero band: inquiry type, sender name and organization
     '<tr><td class="pad" style="padding:36px 40px 34px;background:' + C.deep + ';background-image:linear-gradient(135deg,' + C.deep + ' 0%,' + C.navy + ' 100%);">' +
     '<div style="font:700 11px/1 ' + SANS + ';letter-spacing:.16em;text-transform:uppercase;color:' + C.leaf + ';margin:0 0 14px;">New website inquiry</div>' +
     '<div class="h1" style="font:400 30px/1.15 ' + SERIF + ';color:#ffffff;margin:0 0 6px;">' + esc(f.name) + '</div>' +

@@ -3,7 +3,7 @@
   setTop();
   window.addEventListener('resize', setTop);
 
-  // Two frame sets: full width for landscape screens, a centre crop for phones
+  // Two frame sets: full width for landscape screens, a center crop for phones
   const SETS = {
     d: { dir: 'hero/d', iw: 1280, x0: 0 },
     m: { dir: 'hero/m', iw: 820, x0: 240 },
@@ -18,11 +18,11 @@
 
   // Algae clusters on the last frame; w = relative population density (bigger clusters release more)
   const CLUSTERS = [
-    { x: 690, y: 272, r: 34, w: 1.2 },  // centre, the first sender
+    { x: 690, y: 272, r: 34, w: 1.2 },  // center, the first sender
     { x: 562, y: 188, r: 24, w: 0.8 },  // top small
     { x: 855, y: 245, r: 24, w: 0.8 },  // right small
     { x: 672, y: 398, r: 22, w: 1.0 },  // lower mid
-    { x: 545, y: 432, r: 22, w: 0.8 },  // lower centre small
+    { x: 545, y: 432, r: 22, w: 0.8 },  // lower center small
     { x: 968, y: 352, r: 52, w: 1.4 },  // right big
     { x: 1110, y: 205, r: 46, w: 1.1 }, // upper right
     { x: 270, y: 430, r: 52, w: 1.4 },  // lower left big
@@ -172,7 +172,7 @@
     const fit = (zoom) => {
       const portrait = H > W;
       // Landscape covers the stage; portrait shows about half the frame width, placed high
-      // The phone set is a centre crop; in landscape it must cover the stage on its own width
+      // The phone set is a center crop; in landscape it must cover the stage on its own width
       const cropW = set === SETS.m ? set.iw : FW;
       let s = portrait ? W / (FW * 0.5) : Math.max(W / cropW, H / FH);
       s *= zoom;
@@ -190,7 +190,7 @@
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.fillStyle = '#0a2a33'; ctx.fillRect(0, 0, W, H);
 
-      // Blend two neighbouring frames for smoother scrubbing
+      // Blend two neighboring frames for smoother scrubbing
       const a = frameAt(Math.floor(fi)), b = frameAt(Math.min(N - 1, Math.ceil(fi)));
       const put = (im, alpha) => {
         if (!im) return;
@@ -201,7 +201,7 @@
       if (b && b !== a) put(b, fi - Math.floor(fi));
       ctx.globalAlpha = 1;
 
-      // Portrait: fade the frame edges into the stage colour
+      // Portrait: fade the frame edges into the stage color
       if (H > W) {
         const top = oy, bot = oy + FH * s;
         let g = ctx.createLinearGradient(0, top, 0, top + 60);

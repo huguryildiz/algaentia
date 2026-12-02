@@ -120,6 +120,35 @@ If either is missing, or sending fails, the form falls back to preparing the
 e-mail in the visitor's own mail program. `npm run dev` does not run the
 function, so locally the form always shows this fallback.
 
+## Instagram feed
+
+The highlights section shows the latest nine posts of the Algaentia Instagram
+account. `src/lib/instagram.ts` fetches them during the build through the
+Instagram API with Instagram Login. It downloads each image, resizes it to WebP
+and serves it from `/instagram/<id>.webp`, so visitors never load anything from
+Instagram. Videos show their cover frame. If the token is missing or the API
+fails, the build still passes and the section is simply not shown.
+
+`api/instagram-refresh.js` runs every day as a Vercel cron job. It calls a
+deploy hook, so a new build picks up new posts. On Mondays it also renews the
+token, which otherwise expires after 60 days, and writes the new one back to
+the project's environment variables.
+
+The Vercel project needs these environment variables:
+
+| Variable | Value |
+|---|---|
+| `INSTAGRAM_TOKEN` | Long-lived token from the Meta app (Instagram > API setup with Instagram login > Generate token) |
+| `INSTAGRAM_DEPLOY_HOOK` | Deploy hook URL for `main` (Project Settings > Git > Deploy Hooks) |
+| `VERCEL_API_TOKEN` | Vercel access token that may edit this project's environment variables |
+| `VERCEL_PROJECT` | Project name or ID |
+| `VERCEL_TEAM` | Team ID, only if the project belongs to a team |
+| `CRON_SECRET` | Any long random string; Vercel sends it to the cron function |
+
+In `npm run dev` without a token, the section shows sample posts made from the
+images in `public/news/`, so the layout can be worked on locally. A production
+build never shows them.
+
 ## Analytics
 
 The site counts visits with two services, set in `src/site.config.ts`:

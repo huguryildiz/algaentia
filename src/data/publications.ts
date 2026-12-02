@@ -32,7 +32,7 @@ export const PUBLICATIONS = [
     // Figure from the paper, shown under the finding
     fig: { src: '/papers/ioa-fig2.jpg', w: 1200, h: 493, alt: 'Diagram comparing an algal cell with an IoT device: nucleus, chloroplast, receptors and cilium mapped to processor, solar panel, sensors and actuator.', credit: 'Fig. 2 from the paper. © IEEE.' },
     // One-sentence finding shown under the title
-    finding: 'Derives end-to-end models for four algal signalling channels and maps their reach: quorum sensing over millimetres with minutes-to-hours delay, VOCs over metres to kilometres, electrical signals over centimetres to metres, and optical signals with microsecond-to-millisecond latency.',
+    finding: 'Derives end-to-end models for four algal signaling channels and maps their reach: quorum sensing over millimeters with minutes-to-hours delay, VOCs over meters to kilometers, electrical signals over centimeters to meters, and optical signals with microsecond-to-millisecond latency.',
     url: 'https://doi.org/10.1109/TMBMC.2026.3711050',
   },
   {
@@ -48,7 +48,7 @@ export const PUBLICATIONS = [
     year: 2025,
     doi: '10.1109/TMBMC.2025.3615926',
     // One-sentence finding shown under the title
-    finding: 'Reviews chemical, optical, electrical and physical signalling in algae and sets out open problems, from decoding the algal interactome to biohybrid interfaces.',
+    finding: 'Reviews chemical, optical, electrical and physical signaling in algae and sets out open problems, from decoding the algal interactome to biohybrid interfaces.',
     url: 'https://doi.org/10.1109/TMBMC.2025.3615926',
   },
 ];

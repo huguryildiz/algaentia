@@ -9,14 +9,14 @@ import Social from '../components/Social.astro';
 
 // home: true on the one-page home, false on the legal pages (links then point back to the home page)
 const { title = null, description = SITE.description, home = false } = Astro.props;
-// Full title: page name followed by the organisation name
+// Full title: page name followed by the organization name
 // The home page adds the research focus so search results show what the group does
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Algal Communication & Internet of Algae`;
 // Canonical link for this page
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 // Section links work in place on the home page and jump back to it elsewhere
 const to = (id: string) => (home ? `#${id}` : `/#${id}`);
-// Organisation structured data, present on every page
+// Organization structured data, present on every page
 const org = {
   '@context': 'https://schema.org',
   '@type': 'ResearchOrganization',

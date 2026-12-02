@@ -18,7 +18,7 @@
     const prepare = (d) => {
       const inquiry = d.get('inquiry');
       const subject = '[Algaentia – ' + inquiry + '] New Inquiry';
-      text = ['Full Name: ' + d.get('name'), 'Professional E-mail: ' + d.get('email'), 'Institution / Organisation: ' + d.get('org'), 'Position / Title: ' + (d.get('position') || '-'), 'Nature of Inquiry: ' + inquiry, 'Area of Interest: ' + (d.get('area') || '-'), '', d.get('message')].join('\n');
+      text = ['Full Name: ' + d.get('name'), 'Professional E-mail: ' + d.get('email'), 'Institution / Organization: ' + d.get('org'), 'Position / Title: ' + (d.get('position') || '-'), 'Nature of Inquiry: ' + inquiry, 'Area of Interest: ' + (d.get('area') || '-'), '', d.get('message')].join('\n');
       const to = 'info' + '@' + 'algaentia.com';
       form.querySelector('[data-mailto]').href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
       text = 'To: ' + to + '\nSubject: ' + subject + '\n\n' + text;

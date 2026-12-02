@@ -1,6 +1,6 @@
 // Site-wide settings: change the domain, e-mail and social links here
 export const SITE = {
-  // Brand name and full organisation name
+  // Brand name and full organization name
   brand: 'Algaentia',
   name: 'Algaentia BioTech Labs',
   // Canonical address (single version, no www)

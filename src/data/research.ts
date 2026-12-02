@@ -4,9 +4,9 @@ export const AREAS = [
     slug: 'algal-communication',
     icon: 'network',
     title: 'Algal Communication Networks',
-    short: 'Chemical, electrical, optical, mechanical and VOC-mediated signalling.',
+    short: 'Chemical, electrical, optical, mechanical and VOC-mediated signaling.',
     body: [
-      'Algae sense their surroundings and respond to them through several signalling channels. We study chemical, electrical, optical and mechanical signals, and the volatile organic compounds (VOCs) that algae release into air and water.',
+      'Algae sense their surroundings and respond to them through several signaling channels. We study chemical, electrical, optical and mechanical signals, and the volatile organic compounds (VOCs) that algae release into air and water.',
       'We describe each channel with communication-theoretic models: what is transmitted, how it propagates and how a receiving cell responds. This lets us treat an algal culture as a measurable information system.',
     ],
     pubs: ['mtdm-voc-2026', 'internet-of-algae-2026', 'algae-communication-2025'],
@@ -18,7 +18,7 @@ export const AREAS = [
     icon: 'globe',
     title: 'Internet of Algae',
     short:
-      'Multiscale communication modelling from individual algal cells to populations, photobioreactors and networked ecosystems.',
+      'Multiscale communication modeling from individual algal cells to populations, photobioreactors and networked ecosystems.',
     body: [
       'The Internet of Algae framework links communication models across scales. It starts at the single cell, moves to populations and photobioreactors, and extends to networked ecosystems.',
       'End-to-end models connect a stimulus at the transmitter side to a measurable response at the receiver side. They give a common language for experiments, simulation and future bio-cyber systems.',

@@ -20,7 +20,7 @@ Asst. Prof. Bige Deniz Unluturk presented our group's work on molecular communic
 
 The paper, *Molecular Type Division Multiplexing via Algae Volatile Organic Compounds*, studies how different volatile organic compounds released by algae can carry separate streams of information.
 
-The venue suited the topic. St. John's sits on the Atlantic, near Signal Hill, where Guglielmo Marconi received the first transatlantic wireless signal in 1901. Our work looks at algae and their signalling in aquatic environments. From radio waves crossing the Atlantic to molecules exchanged by microorganisms, communication takes very different forms and scales.
+The venue suited the topic. St. John's sits on the Atlantic, near Signal Hill, where Guglielmo Marconi received the first transatlantic wireless signal in 1901. Our work looks at algae and their signaling in aquatic environments. From radio waves crossing the Atlantic to molecules exchanged by microorganisms, communication takes very different forms and scales.
 
 <div class="gallery">
   <figure><img src="/news/nanocom-2026-poster.jpg" alt="Conference poster titled Molecular Type Division Multiplexing via Algae Volatile Organic Compounds" width="960" height="1280" loading="lazy" /><figcaption>Our poster at ACM NanoCom 2026.</figcaption></figure>

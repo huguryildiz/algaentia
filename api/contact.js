@@ -54,7 +54,7 @@ export default async function handler(req, res) {
   if (!key) return res.status(503).json({ ok: false, error: 'unconfigured' });
 
   // Plain-text and HTML bodies with the same content
-  const rows = [['Full Name', f.name], ['Professional E-mail', f.email], ['Institution / Organisation', f.org], ['Position / Title', f.position || '-'], ['Nature of Inquiry', f.inquiry], ['Area of Interest', f.area || '-']];
+  const rows = [['Full Name', f.name], ['Professional E-mail', f.email], ['Institution / Organization', f.org], ['Position / Title', f.position || '-'], ['Nature of Inquiry', f.inquiry], ['Area of Interest', f.area || '-']];
   const text = rows.map(([k, v]) => k + ': ' + v).join('\n') + '\n\n' + f.message;
   const html = inquiryEmail(f);
 

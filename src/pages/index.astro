@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import Orcid from '../components/Orcid.astro';
 import PrivacyDialog from '../components/PrivacyDialog.astro';
 import Social from '../components/Social.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
 import { BRAND } from '../data/brand-icons';
 import { getCollection } from 'astro:content';
 import { AREAS, EMERGING } from '../data/research';
@@ -31,7 +32,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 ---
 <Site home description="Algaentia BioTech Labs models how algae sense and signal, from quorum sensing and VOCs to electrical and optical channels, within the Internet of Algae framework.">
 
-<section class="sh-track" data-sh aria-label="From the lake surface to an algal signalling network">
+<section class="sh-track" data-sh aria-label="From the lake surface to an algal signaling network">
   <div class="sh-stage">
     <canvas class="sh-canvas" aria-hidden="true"></canvas>
 
@@ -42,20 +43,20 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 
     <div class="sh-beat sh-under" data-in=".42" data-out=".56">
       <h2>Beneath the surface, algae talk.</h2>
-      <p>Dense populations of microalgae exchange chemical signals with their neighbours.</p>
+      <p>Dense populations of microalgae exchange chemical signals with their neighbors.</p>
     </div>
 
     <div class="sh-beat sh-qs" data-in=".58" data-out=".8">
       <p class="sh-eyebrow">Quorum sensing</p>
-      <h2>Molecules diffuse. Neighbours respond above a threshold.</h2>
-      <p>A dense cluster releases signal molecules. They spread through the water and slowly decay. When the local concentration at another cluster crosses its threshold, that cluster switches state and starts signalling too.</p>
+      <h2>Molecules diffuse. Neighbors respond above a threshold.</h2>
+      <p>A dense cluster releases signal molecules. They spread through the water and slowly decay. When the local concentration at another cluster crosses its threshold, that cluster switches state and starts signaling too.</p>
     </div>
 
     <div class="sh-beat sh-net" data-in=".84" data-out="2">
       <p class="sh-eyebrow">The Internet of Algae</p>
       <h2>One signal becomes a network.</h2>
       <p>We model these chemical links as communication channels, so living algae can be sensed, read and connected.</p>
-      <p class="sh-note">Illustration. Real quorum sensing acts over millimetres and hours; distances and times here are scaled for display.</p>
+      <p class="sh-note">Illustration. Real quorum sensing acts over millimeters and hours; distances and times here are scaled for display.</p>
     </div>
 
     <div class="sh-legend" aria-hidden="true">
@@ -108,9 +109,9 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 <section class="band" id="status">
   <div class="wrap">
     <p class="st-eyebrow">Where we are</p>
-    <h2 class="rise">What is modelled, measured and planned</h2>
+    <h2 class="rise">What is modeled, measured and planned</h2>
     <div class="st-cols">
-      <div class="st-col m rise"><p class="st-head"><span class="st-lbl">Modelled</span><span class="st-chip">Published</span></p><ul><li>End-to-end channel models for four algal signalling modes: quorum sensing, VOCs, electrical and optical (IEEE TMBMC, 2026).</li><li>Molecular type division multiplexing over algal VOCs (ACM NanoCom, 2026).</li><li>An interactive lab that runs these channel models in the browser.</li></ul></div>
+      <div class="st-col m rise"><p class="st-head"><span class="st-lbl">Modeled</span><span class="st-chip">Published</span></p><ul><li>End-to-end channel models for four algal signaling modes: quorum sensing, VOCs, electrical and optical (IEEE TMBMC, 2026).</li><li>Molecular type division multiplexing over algal VOCs (ACM NanoCom, 2026).</li><li>An interactive lab that runs these channel models in the browser.</li></ul></div>
       <div class="st-col x rise"><p class="st-head"><span class="st-lbl">Measured</span><span class="st-chip">Not yet</span></p><ul><li>No experimental measurements have been published yet.</li><li>The current models are deterministic and have not yet been tested against living algal cultures.</li></ul></div>
       <div class="st-col p rise"><p class="st-head"><span class="st-lbl">Planned</span><span class="st-chip">Next</span></p><ul><li>A laboratory set-up to test the channel models on algal cultures.</li><li>Noise, capacity and cross-modal interference analysis.</li><li>Communication-aware digital twins of algal cultures.</li></ul></div>
     </div>
@@ -138,11 +139,11 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
       <div class="scope-l">
         <p class="st-eyebrow">Scientific integrity</p>
         <h3 class="scope-h">Scientific scope <em>and validation</em></h3>
-        <p class="scope-lead">Algaentia BioTech Labs investigates established biological signalling phenomena alongside theoretically proposed communication pathways in algal systems.</p>
+        <p class="scope-lead">Algaentia BioTech Labs investigates established biological signaling phenomena alongside theoretically proposed communication pathways in algal systems.</p>
       </div>
       <ol class="scope-pts">
-        <li><span class="scope-n" aria-hidden="true">01</span><div><p class="scope-k">Testable models</p><p>Our communication-theoretic frameworks provide testable models for molecular, electrical, and optical signalling. These models do not, by themselves, establish that every proposed channel functions as an evolved intercellular communication mechanism.</p></div></li>
-        <li><span class="scope-n" aria-hidden="true">02</span><div><p class="scope-k">Experimental validation</p><p>Experimental validation is central to distinguishing biological signalling, environmental responses, and engineered communication capabilities.</p></div></li>
+        <li><span class="scope-n" aria-hidden="true">01</span><div><p class="scope-k">Testable models</p><p>Our communication-theoretic frameworks provide testable models for molecular, electrical, and optical signaling. These models do not, by themselves, establish that every proposed channel functions as an evolved intercellular communication mechanism.</p></div></li>
+        <li><span class="scope-n" aria-hidden="true">02</span><div><p class="scope-k">Experimental validation</p><p>Experimental validation is central to distinguishing biological signaling, environmental responses, and engineered communication capabilities.</p></div></li>
       </ol>
     </div>
   </div>
@@ -197,6 +198,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         );
       })}
     </div>
+    <InstagramFeed />
     <h2 class="pubs-h" id="publications">Publications</h2>
     {PUBLICATIONS.map((p, i) => (
       <article class="pcard rise"><span class="pnum" aria-hidden="true">{pad(i + 1)}</span><div class="pside"><span class="pyear">{p.year}</span><span class={`ptype ${p.type === 'Journal' ? 'j' : 'c'}`}>{p.type}</span></div><div class="pmain"><p class="pvenue">{p.venueShort}</p><h3 class="ptitle"><a href={p.url} target="_blank" rel="noopener">{p.title}</a></h3><p class="pfind">{p.finding}</p>{'fig' in p && p.fig && <figure class="pfig"><img src={p.fig.src} alt={p.fig.alt} width={p.fig.w} height={p.fig.h} loading="lazy"><figcaption>{p.fig.credit}</figcaption></figure>}<p class="pauthors">{p.authors}</p><p class="psource">{p.ref}</p><div class="pactions"><a class="pread" href={p.url} target="_blank" rel="noopener">Read paper <span aria-hidden="true">→</span></a><button class="pcite" type="button" data-cite={cite(p)}><span class="lbl">Copy citation</span></button><a class="pdoi" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI {p.doi}</a></div></div></article>
@@ -229,9 +231,9 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
       <h2>Collaborate With Algaentia</h2>
       <p class="csubhead">Advancing Biological Communication Through Interdisciplinary Collaboration</p>
       <div class="cbody">
-        <p>At Algaentia BioTech Labs, we welcome collaborations with universities, research institutions, biotechnology companies, and industry partners seeking to advance algae communication, molecular signalling, bio-inspired networks, and sustainable biotechnology.</p>
+        <p>At Algaentia BioTech Labs, we welcome collaborations with universities, research institutions, biotechnology companies, and industry partners seeking to advance algae communication, molecular signaling, bio-inspired networks, and sustainable biotechnology.</p>
         <p>Building on our research in the Internet of Algae, we bring together expertise in algal biotechnology, biochemistry, communication theory, and biological information processing to investigate living communication networks.</p>
-        <p>Through interdisciplinary partnerships, we aim to bridge fundamental discovery, quantitative modelling, and experimental validation, translating scientific knowledge into innovative and sustainable technological opportunities.</p>
+        <p>Through interdisciplinary partnerships, we aim to bridge fundamental discovery, quantitative modeling, and experimental validation, translating scientific knowledge into innovative and sustainable technological opportunities.</p>
       </div>
       <div class="cdirect">
         <span class="clabel">General inquiries</span>
@@ -249,7 +251,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
           <label class="cf-f"><span>Professional E-mail <span class="cf-req" aria-hidden="true">*</span></span><input name="email" type="email" autocomplete="email" placeholder="name@institution.edu" aria-required="true" aria-describedby="err-email"><span class="cf-err" id="err-email">Please enter a valid e-mail address.</span></label>
         </div>
         <div class="cf-row">
-          <label class="cf-f"><span>Institution / Organisation <span class="cf-req" aria-hidden="true">*</span></span><input name="org" autocomplete="organization" placeholder="University, research institute or company" aria-required="true" aria-describedby="err-org"><span class="cf-err" id="err-org">Please enter your institution or organisation.</span></label>
+          <label class="cf-f"><span>Institution / Organization <span class="cf-req" aria-hidden="true">*</span></span><input name="org" autocomplete="organization" placeholder="University, research institute or company" aria-required="true" aria-describedby="err-org"><span class="cf-err" id="err-org">Please enter your institution or organization.</span></label>
           <label class="cf-f"><span>Position / Title</span><input name="position" autocomplete="organization-title" placeholder="Professor, Researcher, R&amp;D Director, etc."></label>
         </div>
         <fieldset class="cf-f cf-chips"><legend>Nature of Inquiry <span class="cf-req" aria-hidden="true">*</span></legend><div class="cf-set"><label class="cf-chip"><input type="radio" name="inquiry" value="Academic &amp; Research Collaboration" checked><span>Academic &amp; Research Collaboration</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Industry Partnership"><span>Industry Partnership</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Technology Development &amp; Licensing"><span>Technology Development &amp; Licensing</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Funding &amp; Investment Opportunities"><span>Funding &amp; Investment Opportunities</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Scientific Events &amp; Media Inquiries"><span>Scientific Events &amp; Media Inquiries</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Other Inquiry"><span>Other Inquiry</span></label></div></fieldset>
