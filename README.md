@@ -63,7 +63,7 @@ the matching section of the home page.
 | `src/content/news/` | One Markdown file per news card; the front matter drives the card |
 | `src/styles/site.css` | All site styles |
 | `src/scripts/` | Page behaviour: hero, menu, profile panels, contact form, contact-band animation |
-| `src/site.config.ts` | Domain, contact e-mail, social media links and the site description |
+| `src/site.config.ts` | Domain, contact e-mail, social media links, analytics IDs and the site description |
 | `astro.config.mjs` | Static build, sitemap, and forwarding of old page addresses |
 | `api/contact.js` | Vercel function behind the contact form: checks the fields and sends the e-mail through Resend |
 | `vercel.json` | Caching rules: browsers keep the hero frames for a year |
@@ -109,6 +109,22 @@ Two things must be in place for delivery:
 If either is missing, or sending fails, the form falls back to preparing the
 e-mail in the visitor's own mail program. `npm run dev` does not run the
 function, so locally the form always shows this fallback.
+
+## Analytics
+
+The site counts visits with two services, set in `src/site.config.ts`:
+
+- **GoatCounter** (`goatcounter`) counts page views without cookies, so it
+  loads on every visit without asking. The dashboard is at
+  [algaentia.goatcounter.com](https://algaentia.goatcounter.com) and needs a
+  login. Set the value to an empty string to turn it off.
+- **Google Analytics**, loaded through Google Tag Manager (`gtm`), sets
+  cookies, so it loads only after the visitor selects Accept in the cookie
+  banner. `src/scripts/consent.js` handles the banner and the choice.
+
+GoatCounter skips visits from `localhost`, so a local preview never shows up
+in the counts. If you change either service, update the privacy text in
+`src/components/PrivacyText.astro` too.
 
 ## Run locally
 
