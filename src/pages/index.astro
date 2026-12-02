@@ -83,13 +83,40 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   </div>
 </section>
 
-<section class="band" id="about">
+<section class="band mission" id="about">
   <div class="wrap">
-    <p class="dot-eyebrow">Mission</p>
-    <h2 class="display lr rise"><span class="line"><span>Algae are talking.</span></span> <span class="line"><span>We build the models</span></span> <span class="line"><span><em>to listen.</em></span></span></h2>
-    <p class="support rise">We treat algae as living information systems and describe their signals with communication theory.</p>
-    <p class="namenote rise">Algaentia BioTech Labs is a non-profit, interdisciplinary research initiative operating across T&#252;rkiye and the United States. The name brings together three ideas: <b>Algae</b>, <b>Communications</b> and <b>Intelligence</b>.</p>
-    <p class="namenote rise">Our first papers were published under the name QuantumAlgae; Algaentia BioTech Labs now carries this research forward.</p>
+    <div class="m-head">
+      <div>
+        <p class="dot-eyebrow">Mission</p>
+        <h2 class="display lr rise"><span class="line"><span>Algae are talking.</span></span> <span class="line"><span>We build the models</span></span> <span class="line"><span><em>to listen.</em></span></span></h2>
+      </div>
+      <!-- Concentric rings spreading from a single cell: the signal the headline talks about -->
+      <svg class="m-waves" viewBox="0 0 400 400" aria-hidden="true">
+        <circle class="m-ring" cx="200" cy="200" r="190"/>
+        <circle class="m-ring" cx="200" cy="200" r="150"/>
+        <circle class="m-ring" cx="200" cy="200" r="110"/>
+        <circle class="m-ring" cx="200" cy="200" r="70"/>
+        <circle class="m-pulse" cx="200" cy="200" r="40"/>
+        <circle class="m-pulse d2" cx="200" cy="200" r="40"/>
+        <circle class="m-pulse d3" cx="200" cy="200" r="40"/>
+        <circle class="m-cell" cx="200" cy="200" r="16"/>
+        <circle class="m-sat" cx="350" cy="130" r="6"/>
+        <circle class="m-sat s2" cx="95" cy="310" r="4.5"/>
+        <circle class="m-sat s3" cx="300" cy="345" r="3.5"/>
+      </svg>
+    </div>
+    <div class="m-body">
+      <p class="m-lede rise">We treat algae as living information systems and describe their signals with communication theory.</p>
+      <div class="m-side rise">
+        <p class="m-about">Algaentia BioTech Labs is a non-profit, interdisciplinary research initiative operating across T&#252;rkiye and the United States. The name brings together three ideas:</p>
+        <ol class="m-name">
+          <li><span>01</span>Algae</li>
+          <li><span>02</span>Communications</li>
+          <li><span>03</span>Intelligence</li>
+        </ol>
+        <p class="m-note"><span class="m-tag">Formerly QuantumAlgae</span>Our first papers were published under the name QuantumAlgae; Algaentia BioTech Labs now carries this research forward.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -123,15 +150,24 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 <section class="band" id="research">
   <div class="wrap">
     <h2 class="rise">From single cells to networked ecosystems</h2>
-    <div class="grid2">
-      {AREAS.map((a, i) => {
-        // Card body: icon, number, title, short text, paper count and an optional lab badge
+    <div class="rgrid">
+      {AREAS.map((a) => {
+        // Photo card: background image, shade, paper-count pill, title, optional steps or modes, short text
         const n = a.pubs.length;
         const body = (
-          <Fragment><span class="rtop"><span class="rico"><Icon name={a.icon} size={26} /></span><span class="rnum2" aria-hidden="true">{pad(i + 1)}</span></span><h3 class="rtitle">{a.title}</h3><p class="rshort">{a.short}</p><span class="rfoot"><span class="rmeta"><span>{n} related paper{n === 1 ? '' : 's'}</span>{a.lab && <span class="rlab"><span class="rdot" aria-hidden="true"></span>Interactive lab</span>}</span>{a.lab && <span class="rgo" aria-hidden="true">→</span>}</span></Fragment>
+          <Fragment>
+            <img class="rbg" src={a.img} alt="" loading="lazy" decoding="async">
+            <span class="rshade" aria-hidden="true"></span>
+            <span class="rpill"><span class="rpill-ico" aria-hidden="true">✓</span>{n} related paper{n === 1 ? '' : 's'}</span>
+            <div class="rhead">{!a.wide && <span class="rico"><Icon name={a.icon} size={24} /></span>}<h3 class="rtitle">{a.title.replace('-', '\u2011')}</h3></div>
+            {a.steps && <ol class="rsteps">{a.steps.map((s, k) => <li class={k === 1 ? 'on' : ''}><span class="rstep-n" aria-hidden="true">{k + 1}</span>{s}</li>)}</ol>}
+            {a.modes && <ul class="rsteps rmodes">{a.modes.map((s) => <li><span class="rstep-n" aria-hidden="true"><span class="rpulse"></span></span>{s}</li>)}</ul>}
+            <span class="rfoot"><span class="rshort">{a.short}</span>{a.lab && <span class="rgo"><span class="rdot" aria-hidden="true"></span>Interactive lab <span aria-hidden="true">→</span></span>}</span>
+          </Fragment>
         );
+        const cls = `rcard rise ${a.wide ? 'rwide' : 'rnarrow'}`;
         // The lab area is a link to the lab section; the others are plain cards
-        return a.lab ? <a href="#lab" class="rcard rise">{body}</a> : <div class="rcard rise">{body}</div>;
+        return a.lab ? <a href="#lab" class={cls}>{body}</a> : <div class={cls}>{body}</div>;
       })}
     </div>
     <h3 class="sub">Topics under development</h3>
@@ -161,6 +197,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         <div class="lab-title"><img class="lab-icon" src="/lab/lab-icon.svg" alt="" width="52" height="52"><h2>Internet of Algae Lab</h2></div>
         <p class="lead">The channel models from our IEEE TMBMC paper and the multiplexing scheme from our ACM NanoCom paper, running live. Press Start to watch molecules, voltage pulses and photons travel from a transmitting cell to a receiving cell. Change distance, diffusion and wind, and see attenuation and delay respond.</p>
         <ul class="chans"><li>Quorum sensing</li><li>VOC &#183; airborne</li><li>Electrical &#183; cable</li><li>Optical &#183; bioluminescence</li><li>MTDM &#183; multiplexing</li></ul>
+        <div class="lcta"><a class="lbtn" href="https://ioa-lab.algaentia.com/" target="_blank" rel="noopener">Launch live lab <span aria-hidden="true">&#8599;</span></a></div>
       </div>
       <!-- The lab's embed loads when the panel nears the viewport: the full quorum-sensing tab on wide screens, the compact summary on phones -->
       <div class="lpanel rise" data-lpanel>
@@ -169,6 +206,8 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         <p class="lhint"><span class="lhint-dot" aria-hidden="true"></span>Live &#183; move the sliders</p>
       </div>
     </div>
+  </div>
+  <div class="wrap">
     <!-- About the lab: tagline stays pinned while the cards stack on scroll -->
     <div class="lsplit">
       <div class="lpin"><p class="lab-tag">Exploring Living Networks. <em>Decoding Biological Communication.</em></p></div>
@@ -192,7 +231,6 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   <div class="wrap split">
     <p class="side">Our vision</p>
     <div>
-        <div class="lcta"><a class="lbtn" href="https://ioa-lab.algaentia.com/" target="_blank" rel="noopener">Launch live lab <span aria-hidden="true">&#8599;</span></a></div>
       <h2 class="display sm lr rise"><span class="line"><span>From living signals</span></span> <span class="line"><span>to tested models,</span></span> <span class="line"><span><em>then to applications.</em></span></span></h2>
       <p class="support rise">We study how algae sense, signal and respond. We pursue an application only where it can be tested against measurements.</p>
       <details class="vmore"><summary>Read our full vision</summary><div class="prose">
@@ -205,8 +243,6 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 </section>
 
 <section class="band" id="highlights">
-  <div class="wrap">
-  </div>
   <div class="wrap">
     <h2 class="rise">Research Highlights &amp; Global Engagement</h2>
     <div class="ngrid">
@@ -312,6 +348,6 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   <script is:inline set:html={formJs} />
   <script is:inline set:html={flowJs} />
   <script is:inline set:html={labJs} />
+  <script is:inline set:html={labBgJs} />
 </Fragment>
 </Site>
-  <script is:inline set:html={labBgJs} />
