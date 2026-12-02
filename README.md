@@ -63,7 +63,7 @@ the matching section of the home page.
 | `src/content/news/` | One Markdown file per news card; the front matter drives the card |
 | `src/styles/site.css` | All site styles |
 | `src/scripts/` | Page behaviour: hero, menu, profile panels, contact form, contact-band animation |
-| `src/site.config.ts` | Domain, contact e-mail, LinkedIn link and the site description |
+| `src/site.config.ts` | Domain, contact e-mail, social media links and the site description |
 | `astro.config.mjs` | Static build, sitemap, and forwarding of old page addresses |
 | `api/contact.js` | Vercel function behind the contact form: checks the fields and sends the e-mail through Resend |
 | `vercel.json` | Caching rules: browsers keep the hero frames for a year |

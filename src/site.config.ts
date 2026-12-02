@@ -11,6 +11,13 @@ export const SITE = {
   formEndpoint: '',
   // Public LinkedIn company page
   linkedin: 'https://www.linkedin.com/company/algaentia/',
+  // Other public social media accounts
+  social: {
+    instagram: 'https://www.instagram.com/algaentia/',
+    facebook: 'https://www.facebook.com/Algaentia/',
+    threads: 'https://www.threads.com/@algaentia',
+    x: 'https://x.com/algaentia',
+  },
   // Short description reused in meta tags and structured data
   description:
     'Algaentia BioTech Labs develops communication-theoretic models for the Internet of Algae and works toward multimodal sensing systems for living algal networks.',

@@ -4,6 +4,7 @@ import '../styles/fonts.css';
 import '../styles/site.css';
 import { SITE } from '../site.config';
 import menuJs from '../scripts/menu.js?raw';
+import Social from '../components/Social.astro';
 
 // home: true on the one-page home, false on the legal pages (links then point back to the home page)
 const { title = null, description = SITE.description, home = false } = Astro.props;
@@ -22,7 +23,7 @@ const org = {
   alternateName: SITE.brand,
   url: SITE.url,
   description: SITE.description,
-  sameAs: [SITE.linkedin],
+  sameAs: [SITE.linkedin, ...Object.values(SITE.social)],
   areaServed: ['Türkiye', 'United States'],
 };
 // Main navigation, in page order
@@ -90,7 +91,8 @@ const year = new Date().getFullYear();
     <footer>
       <div class="wrap foot">
         <span class="fbrand"><img src="/mark-sm.png" alt="" width="44" height="36"><span><b>{SITE.name}</b><br>Decoding Nature’s Communication. Engineering a Sustainable Future.</span></span>
-        <ul class="flinks-f"><li><a href={to('publications')}>Publications</a></li><li><a href={to('contact')}>Contact</a></li><li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></li><li><button type="button" data-open="privacy" aria-haspopup="dialog">Privacy</button></li></ul>
+        <ul class="flinks-f"><li><a href={to('publications')}>Publications</a></li><li><a href={to('contact')}>Contact</a></li><li><button type="button" data-open="privacy" aria-haspopup="dialog">Privacy</button></li></ul>
+        <Social class="fsocial" />
         <span>© {year} {SITE.name}. All rights reserved.</span>
       </div>
     </footer>

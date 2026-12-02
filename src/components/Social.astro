@@ -1,0 +1,19 @@
+---
+// Row of social media icon links; brand glyphs in data/brand-icons.ts
+import { SITE } from '../site.config';
+import { BRAND } from '../data/brand-icons';
+const { class: cls = '' } = Astro.props;
+// Display order: label, address and 24 px path data for each network
+const LINKS = [
+  ['LinkedIn', SITE.linkedin, BRAND.linkedin],
+  ['Instagram', SITE.social.instagram, BRAND.instagram],
+  ['Facebook', SITE.social.facebook, BRAND.facebook],
+  ['Threads', SITE.social.threads, BRAND.threads],
+  ['X', SITE.social.x, BRAND.x],
+];
+---
+<ul class={`social ${cls}`}>
+  {LINKS.map(([label, href, d]) => (
+    <li><a href={href} target="_blank" rel="noopener" aria-label={`Algaentia on ${label}`} title={label}><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d={d} fill="currentColor" /></svg></a></li>
+  ))}
+</ul>

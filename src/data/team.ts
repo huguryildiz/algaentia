@@ -13,6 +13,10 @@ export const TEAM = [
     focus: 'Internet of bio-nano things',
     // ORCID iD, linked from the card and the profile
     orcid: '0000-0002-8099-3529',
+    // Name part of the algaentia.com e-mail address, shown in the profile
+    mail: 'ian.akyildiz',
+    // Personal LinkedIn profile
+    linkedin: 'https://www.linkedin.com/in/ian-f-akyildiz-3482093/',
     photo: '/team/akyildiz.jpg',
     bio: [`Prof. Ian F. Akyildiz ${FOUNDER}`, 'Ian F. Akyildiz (Life Fellow, IEEE) received the B.S., M.S., and Ph.D. degrees in electrical and computer engineering from the University of Erlangen–Nürnberg, Germany, in 1978, 1981, and 1984, respectively. From 1985 to 2020, he held the prestigious Ken Byers Chair professorship in telecommunications at Georgia Institute of Technology, where he also served as Chair of the Telecom Group in ECE and the Director of the Broadband Wireless Networking Laboratory. He co-founded QuantumAlgae Labs, Türkiye, in January 2025. He also founded Truva Inc., a leading consulting firm based in GA, USA, in 1989, and continues to serve as its President. He is a Key Advisor/Consultant to global institutions, including the Technology Innovation Institute (TII), Abu Dhabi, and Odine Labs, Istanbul. Since August 2020, he has been the Founding Editor-in-Chief of International Telecommunication Union Journal on Future and Evolving Technologies, further solidifying his influence in cutting-edge tech research.', 'Throughout his illustrious career, he has established international research centres in Spain, South Africa, Finland, Saudi Arabia, Russia, and India, fostering innovation across continents. His groundbreaking work now focuses on molecular communication, particularly algae-based networks, alongside pioneering contributions to Networking 2030, holographic and extended reality communication, 6G/7G wireless systems, Terahertz technology, and underwater communication. As of September 2025, his scholarly impact is evident in an H-index of 144 and over 155,000 citations (Google Scholar), underscoring his status as a global leader in telecommunications and networking research. He became an ACM Fellow in 1997. He was a recipient of numerous prestigious awards, including the Humboldt Award (Germany) and the TÜBİTAK Award (Türkiye).'],
   },
@@ -26,6 +30,10 @@ export const TEAM = [
     focus: 'Biochemistry, molecular and algal biotechnology',
     // ORCID iD, linked from the card and the profile
     orcid: '0000-0002-0102-4237',
+    // Name part of the algaentia.com e-mail address, shown in the profile
+    mail: 'ilker.saygili',
+    // Personal LinkedIn profile
+    linkedin: 'https://www.linkedin.com/in/ey%C3%BCp-ilker-sayg%C4%B1l%C4%B1-7909b870/',
     photo: '/team/saygili.jpg',
     bio: [
       'Prof. Eyup Ilker Saygili is a Professor of Medical Biochemistry at SANKO University, Türkiye, and a Co-Founder of Algaentia BioTech Labs, a non-profit, interdisciplinary research and biotechnology innovation initiative operating across Türkiye and the United States.',
@@ -47,6 +55,10 @@ export const TEAM = [
     focus: 'Molecular communications',
     // ORCID iD, linked from the card and the profile
     orcid: '0000-0002-9047-1978',
+    // Name part of the algaentia.com e-mail address, shown in the profile
+    mail: 'bige.unluturk',
+    // Personal LinkedIn profile
+    linkedin: 'https://www.linkedin.com/in/bige-deniz-unluturk-7220b139/',
     photo: '/team/unluturk.jpg',
     bio: [`Asst. Prof. Bige Deniz Unluturk ${FOUNDER}`, "Bige Deniz Unluturk (Member, IEEE) received the B.Sc. degree in electrical and electronics engineering from Middle East Technical University (METU), Ankara, Türkiye, in 2011, the M.Sc. degree from Koç University, Istanbul, Türkiye, in 2013, and the Ph.D. degree in electrical and computer engineering from Georgia Institute of Technology, Atlanta, GA, USA, in 2020, under the supervision of Prof. Ian F. Akyildiz. She was a Post-Doctoral Research Associate in Prof. Christopher Contag’s Lab, Institute for Quantitative Health Science and Engineering (IQ), Michigan State University (MSU). Since Fall 2021, she has been an Assistant Professor with the Departments of Electrical and Computer Engineering and Biomedical Engineering, and IQ, MSU. She is an active member of the IEEE Women in Communications Engineering (WICE). She serves on the Editorial Board for Elsevier’s Nano Communication Networks and is an Associate Editor of Biomedical Engineering and Computational Biology (SAGE)."],
   },
@@ -60,6 +72,10 @@ export const TEAM = [
     focus: 'Digital twins, network optimisation, ML/RL',
     // ORCID iD, linked from the card and the profile
     orcid: '0000-0002-1556-2634',
+    // Name part of the algaentia.com e-mail address, shown in the profile
+    mail: 'ugur.yildiz',
+    // Personal LinkedIn profile
+    linkedin: 'https://www.linkedin.com/in/huguryildiz/',
     photo: '/team/yildiz.jpg',
     bio: [
       `Assoc. Prof. Huseyin Ugur Yildiz ${FOUNDER}`,

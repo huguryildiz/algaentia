@@ -4,6 +4,8 @@ import Site from '../layouts/Site.astro';
 import Icon from '../components/Icon.astro';
 import Orcid from '../components/Orcid.astro';
 import PrivacyDialog from '../components/PrivacyDialog.astro';
+import Social from '../components/Social.astro';
+import { BRAND } from '../data/brand-icons';
 import { getCollection } from 'astro:content';
 import { AREAS, EMERGING } from '../data/research';
 import { PUBLICATIONS } from '../data/publications';
@@ -208,13 +210,13 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     <p class="lead">Bringing together expertise in molecular biochemistry, algal biotechnology, bio-nano communications, artificial intelligence, and digital twins to advance communication-aware biological systems. A non-profit, interdisciplinary research and biotechnology innovation initiative operating across T&#252;rkiye and the United States.</p>
     <ul class="team">
       {TEAM.map((m, i) => (
-        <li class="rise"><button class="mcard" type="button" data-open={`p-${i}`} aria-haspopup="dialog"><span class="mphoto" data-photo><img src={m.photo} alt="" width="320" height="320" loading="lazy"></span><span class="mtext"><span class="mname">{fullName(m)}</span> <span class="mrole">{m.role} · {m.focus}</span> <span class="msum">{m.summary}</span> <span class="mmore">View profile <span aria-hidden="true">+</span></span></span></button><a class="orcid-badge" href={`https://orcid.org/${m.orcid}`} target="_blank" rel="noopener" aria-label={`ORCID profile of ${fullName(m)}`}><Orcid /></a></li>
+        <li class="rise"><button class="mcard" type="button" data-open={`p-${i}`} aria-haspopup="dialog"><span class="mphoto" data-photo><img src={m.photo} alt="" width="320" height="320" loading="lazy"></span><span class="mtext"><span class="mname">{fullName(m)}</span> <span class="mrole">{m.role} · {m.focus}</span> <span class="msum">{m.summary}</span> <span class="mmore">View profile <span aria-hidden="true">+</span></span></span></button><a class="orcid-badge" href={`https://orcid.org/${m.orcid}`} target="_blank" rel="noopener" aria-label={`ORCID profile of ${fullName(m)}`}><Orcid /></a><a class="orcid-badge li-badge" href={m.linkedin} target="_blank" rel="noopener" aria-label={`LinkedIn profile of ${fullName(m)}`}><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d={BRAND.linkedin} fill="currentColor" /></svg></a></li>
       ))}
     </ul>
   </div>
 </section>
 {TEAM.map((m, i) => (
-  <dialog class="profile" id={`p-${i}`} aria-labelledby={`p-${i}-name`}><div class="pbar"><button class="close" type="button" data-close aria-label="Close profile">×</button></div><div class="p-grid"><div class="p-photo" data-photo><img src={m.photo} alt={fullName(m)} width="320" height="320" loading="lazy"></div><div class="p-body"><h3 class="p-name" id={`p-${i}-name`}>{fullName(m)}</h3><p class="p-role">{m.role} · {m.focus}</p><p class="p-links"><a class="orcid-link" href={`https://orcid.org/${m.orcid}`} target="_blank" rel="noopener"><Orcid /><span>ORCID {m.orcid}</span></a></p>{m.bio.map((b) => <p class="p-bio">{b}</p>)}</div></div></dialog>
+  <dialog class="profile" id={`p-${i}`} aria-labelledby={`p-${i}-name`}><div class="pbar"><button class="close" type="button" data-close aria-label="Close profile">×</button></div><div class="p-grid"><div class="p-photo" data-photo><img src={m.photo} alt={fullName(m)} width="320" height="320" loading="lazy"></div><div class="p-body"><h3 class="p-name" id={`p-${i}-name`}>{fullName(m)}</h3><p class="p-role">{m.role} · {m.focus}</p><p class="p-links"><a class="orcid-link" href={`https://orcid.org/${m.orcid}`} target="_blank" rel="noopener"><Orcid /><span>ORCID {m.orcid}</span></a><a class="p-mail" data-u={m.mail} data-d="algaentia.com" href="#team"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>{m.mail} at algaentia dot com</span></a><a class="p-mail p-li" href={m.linkedin} target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d={BRAND.linkedin} fill="#0a66c2" /></svg>LinkedIn</a></p>{m.bio.map((b) => <p class="p-bio">{b}</p>)}</div></div></dialog>
 ))}
 
 <PrivacyDialog />
@@ -234,7 +236,8 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
       <div class="cdirect">
         <span class="clabel">General inquiries</span>
         <span class="crow"><a class="caddr" id="email" data-u="info" data-d="algaentia.com" href="#contact"><noscript>info at algaentia dot com</noscript></a><button class="ccopy" type="button" id="copyBtn">Copy</button><span class="copied" id="copied" role="status" hidden>Copied</span></span>
-        <a class="clinked" href="https://www.linkedin.com/company/algaentia/" target="_blank" rel="noopener">Follow on LinkedIn <span aria-hidden="true">&#8599;</span></a>
+        <span class="clabel">Follow us</span>
+        <Social class="csocial" />
       </div>
     </div>
     <div class="cf-panel rise">

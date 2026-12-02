@@ -1,3 +1,10 @@
+  // Profile e-mail links: build each address from its parts so it is not plain text in the page source
+  document.querySelectorAll('.p-mail[data-u]').forEach((a) => {
+    const addr = a.dataset.u + '@' + a.dataset.d;
+    a.href = 'mailto:' + addr;
+    a.querySelector('span').textContent = addr;
+  });
+
   // Team cards morph into a profile panel where View Transitions exist
   (() => {
     const NAMES = [['', 'member-card'], ['[data-photo]', 'member-photo']];
