@@ -18,6 +18,7 @@ import citeJs from '../scripts/cite.js?raw';
 import spotlightJs from '../scripts/spotlight.js?raw';
 import formJs from '../scripts/form.js?raw';
 import flowJs from '../scripts/flow.js?raw';
+import labJs from '../scripts/lab.js?raw';
 
 // Two-digit card numbers: 01, 02, ...
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -154,19 +155,36 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     <div class="lab-head rise">
       <div><p class="lab-eyebrow">Interactive</p><div class="lab-title"><img class="lab-icon" src="/lab/lab-icon.svg" alt="" width="52" height="52"><h2>Internet of Algae Lab</h2></div></div>
       <div>
-        <p class="lab-tag">Exploring Living Networks. Decoding Biological Communication.</p>
-        <p class="lead">The Internet of Algae Lab is an interactive scientific research platform developed by Algaentia BioTech Labs to explore how algae generate, exchange, and process biological information.</p>
-        <p class="lead">By integrating biochemistry, algal biotechnology, molecular communication theory, and mathematical modeling, the platform provides an interactive environment for investigating the communication dynamics of living algal networks.</p>
-        <p class="lead">Our approach aims to bridge fundamental biological discovery, computational modeling, and future experimental validation, establishing scientific foundations for biological digital twins, communication-aware biotechnologies, and sustainable innovation.</p>
         <p class="lead">The channel models from our IEEE TMBMC paper and the multiplexing scheme from our ACM NanoCom paper, running live. Press Start to watch molecules, voltage pulses and photons travel from a transmitting cell to a receiving cell. Change distance, diffusion and wind, and see attenuation and delay respond.</p>
         <ul class="chans"><li>Quorum sensing</li><li>VOC &#183; airborne</li><li>Electrical &#183; cable</li><li>Optical &#183; bioluminescence</li><li>MTDM &#183; multiplexing</li></ul>
       </div>
     </div>
-    <div class="lframe rise" data-lab>
-      <div class="lchrome"><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lurl"><img src="/lab/lab-favicon.svg" alt="" width="14" height="14">ioa-lab.algaentia.com</span><a class="lopen" href="https://ioa-lab.algaentia.com/" target="_blank" rel="noopener">Open full lab <span aria-hidden="true">&#8599;</span></a></div>
-      <div class="lscreen"><img src="/lab/lab-preview.jpg" alt="Preview of the Internet of Algae Lab with channel tabs and simulation controls" width="1440" height="900" loading="lazy"><a class="launch" href="https://ioa-lab.algaentia.com/" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span>Launch live lab <span aria-hidden="true">&#8599;</span></span></a></div>
+    <!-- Product stage: a looping screen recording of the real lab inside a browser frame -->
+    <div class="lstage rise" data-lstage>
+      <div class="lframe">
+        <div class="lchrome"><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lurl"><img src="/lab/lab-favicon.svg" alt="" width="14" height="14">ioa-lab.algaentia.com</span><a class="lopen" href="https://ioa-lab.algaentia.com/" target="_blank" rel="noopener">Open full lab <span aria-hidden="true">&#8599;</span></a></div>
+        <div class="lscreen">
+          <video data-ldemo muted loop playsinline preload="metadata" poster="/lab/demo/lab-demo-poster.jpg" width="1280" height="800" aria-label="Screen recording of the Internet of Algae Lab: signaling molecules diffuse from a transmitting colony to a receiving cell"><source src="/lab/demo/lab-demo.mp4" type="video/mp4"></video>
+          <span class="llive" aria-hidden="true"><i></i>Live demo &#183; quorum-sensing channel</span>
+          <a class="launch" href="https://ioa-lab.algaentia.com/" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span>Launch live lab <span aria-hidden="true">&#8599;</span></span></a>
+        </div>
+      </div>
     </div>
-    <p class="lab-close rise">From Biological Signals to Digital Intelligence.</p>
+    <!-- About the lab: tagline stays pinned while the cards stack on scroll -->
+    <div class="lsplit">
+      <div class="lpin"><p class="lab-tag">Exploring Living Networks. <em>Decoding Biological Communication.</em></p></div>
+      <ol class="lstack">
+        <li class="lcard"><span class="lnum" aria-hidden="true">01</span><p class="lkick">The platform</p><p>The Internet of Algae Lab is an interactive scientific research platform developed by Algaentia BioTech Labs to explore how algae generate, exchange, and process biological information.</p></li>
+        <li class="lcard"><span class="lnum" aria-hidden="true">02</span><p class="lkick">Integrated disciplines</p><p>By integrating biochemistry, algal biotechnology, molecular communication theory, and mathematical modeling, the platform provides an interactive environment for investigating the communication dynamics of living algal networks.</p></li>
+        <li class="lcard"><span class="lnum" aria-hidden="true">03</span><p class="lkick">Our approach</p><p>Our approach aims to bridge fundamental biological discovery, computational modeling, and future experimental validation, establishing scientific foundations for biological digital twins, communication-aware biotechnologies, and sustainable innovation.</p></li>
+      </ol>
+    </div>
+    <!-- Closing statement: a biological wave turns into a digital signal -->
+    <div class="lfuture rise">
+      <svg class="lwave" viewBox="0 0 600 60" aria-hidden="true" preserveAspectRatio="none"><path class="lw-bio" d="M0 30 C25 5 50 5 75 30 S125 55 150 30 S200 5 225 30 S275 55 300 30"/><path class="lw-dig" d="M300 30 H320 V8 H360 V52 H400 V8 H420 V52 H470 V8 H510 V30 H600"/><circle class="lw-dot" r="4" cx="300" cy="30"/></svg>
+      <p class="lab-close">From Biological Signals <em>to Digital Intelligence.</em></p>
+      <ul class="lleads"><li>Biological digital twins</li><li>Communication-aware biotechnologies</li><li>Sustainable innovation</li></ul>
+    </div>
   </div>
 </section>
 
@@ -287,5 +305,6 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   <script is:inline set:html={spotlightJs} />
   <script is:inline set:html={formJs} />
   <script is:inline set:html={flowJs} />
+  <script is:inline set:html={labJs} />
 </Fragment>
 </Site>
