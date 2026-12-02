@@ -73,7 +73,7 @@ export const TEAM = [
     // ORCID iD, linked from the card and the profile
     orcid: '0000-0002-1556-2634',
     // Name part of the algaentia.com e-mail address, shown in the profile
-    mail: 'ugur.yildiz',
+    mail: 'hugur.yildiz',
     // Personal LinkedIn profile
     linkedin: 'https://www.linkedin.com/in/huguryildiz/',
     photo: '/team/yildiz.jpg',
