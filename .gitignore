@@ -21,5 +21,6 @@ npm-debug.log*
 brand-source/vector/_*.png
 # Copy briefs, drafts and production notes; kept locally only
 docs/
-# Local instructions for Claude Code
+# Local instructions and settings for Claude Code
 CLAUDE.md
+.claude/
