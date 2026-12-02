@@ -1,14 +1,28 @@
-  // Collaboration form: check fields, then prepare the e-mail
+  // Collaboration form: check fields, send the inquiry, fall back to an e-mail link on failure
   (() => {
     const form = document.querySelector('[data-cf]');
     const done = form.querySelector('[data-done]');
+    const sent = form.querySelector('[data-sent]');
+    const btn = form.querySelector('[data-submit]');
+    const label = btn.querySelector('[data-label]');
     let text = '';
+    let busy = false;
     // Show or hide the error line of a field
     const mark = (el, bad) => { const box = el.closest('.cf-f'); if (box) box.classList.toggle('bad', bad); el.setAttribute('aria-invalid', String(bad)); };
-    // Any edit clears that field's error and withdraws a prepared e-mail, which no longer matches the form
-    form.addEventListener('input', (e) => { mark(e.target, false); if (e.target.name === 'privacy') form.querySelector('[data-privacy-err]').classList.remove('show'); done.hidden = true; });
-    form.addEventListener('submit', (e) => {
+    // Any edit clears that field's error and hides earlier results, which no longer match the form
+    form.addEventListener('input', (e) => { mark(e.target, false); if (e.target.name === 'privacy') form.querySelector('[data-privacy-err]').classList.remove('show'); done.hidden = true; sent.hidden = true; });
+    // Prepare the fallback e-mail link and copy text from the form values
+    const prepare = (d) => {
+      const inquiry = d.get('inquiry');
+      const subject = '[Algaentia – ' + inquiry + '] New Inquiry';
+      text = ['Full Name: ' + d.get('name'), 'Professional E-mail: ' + d.get('email'), 'Institution / Organisation: ' + d.get('org'), 'Position / Title: ' + (d.get('position') || '-'), 'Nature of Inquiry: ' + inquiry, 'Area of Interest: ' + (d.get('area') || '-'), '', d.get('message')].join('\n');
+      const to = 'info' + '@' + 'algaentia.com';
+      form.querySelector('[data-mailto]').href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      text = 'To: ' + to + '\nSubject: ' + subject + '\n\n' + text;
+    };
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (busy) return;
       let ok = true;
       for (const n of ['name', 'email', 'org', 'message']) {
         const el = form.elements[n];
@@ -17,23 +31,40 @@
       }
       const priv = form.elements.privacy;
       form.querySelector('[data-privacy-err]').classList.toggle('show', !priv.checked); priv.setAttribute('aria-invalid', String(!priv.checked)); if (!priv.checked) ok = false;
-      // Focus the first invalid control, the privacy box included; hide any earlier prepared e-mail
-      if (!ok) { done.hidden = true; const first = form.querySelector('.bad input, .bad textarea') || (priv.checked ? null : priv); if (first) first.focus(); return; }
+      // Focus the first invalid control, the privacy box included; hide earlier results
+      if (!ok) { done.hidden = true; sent.hidden = true; const first = form.querySelector('.bad input, .bad textarea') || (priv.checked ? null : priv); if (first) first.focus(); return; }
+      // A filled honeypot means a bot: do nothing
       if (form.elements.website.value) return;
       const d = new FormData(form);
-      const inquiry = d.get('inquiry');
-      const subject = '[Algaentia \u2013 ' + inquiry + '] New Inquiry';
-      text = ['Full Name: ' + d.get('name'), 'Professional E-mail: ' + d.get('email'), 'Institution / Organisation: ' + d.get('org'), 'Position / Title: ' + (d.get('position') || '-'), 'Nature of Inquiry: ' + inquiry, 'Area of Interest: ' + (d.get('area') || '-'), '', d.get('message')].join('\n');
-      const to = 'info' + '@' + 'algaentia.com';
-      form.querySelector('[data-mailto]').href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-      text = 'To: ' + to + '\nSubject: ' + subject + '\n\n' + text;
-      done.hidden = false;
-      done.scrollIntoView({ block: 'nearest' });
+      // Lock the button while the request runs
+      busy = true; btn.disabled = true; label.textContent = 'Sending…'; done.hidden = true; sent.hidden = true;
+      let delivered = false;
+      try {
+        const r = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: d.get('name'), email: d.get('email'), org: d.get('org'), position: d.get('position'), inquiry: d.get('inquiry'), area: d.get('area'), message: d.get('message'), website: d.get('website'), privacy: priv.checked }),
+        });
+        delivered = r.ok && (await r.json()).ok === true;
+      } catch { delivered = false; }
+      busy = false; btn.disabled = false; label.textContent = 'Send inquiry';
+      if (delivered) {
+        // Clear the form and confirm
+        form.reset();
+        sent.hidden = false;
+        sent.focus({ preventScroll: true });
+        sent.scrollIntoView({ block: 'nearest' });
+      } else {
+        // Offer the visitor's own e-mail program instead
+        prepare(d);
+        done.hidden = false;
+        done.scrollIntoView({ block: 'nearest' });
+      }
     });
     // Copy the prepared message as a fallback to the e-mail link
     form.querySelector('[data-copy-msg]').addEventListener('click', async (e) => {
       const b = e.currentTarget;
-      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied \u2713'; } catch { b.textContent = 'Copy failed'; }
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied ✓'; } catch { b.textContent = 'Copy failed'; }
       setTimeout(() => { b.textContent = 'Copy message'; }, 1800);
     });
   })();

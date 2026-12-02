@@ -239,9 +239,12 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         <p class="cf-notice"><strong>Confidentiality notice:</strong> Please do not submit confidential research data, unpublished patent details, or proprietary information through this form.</p>
         <div class="cf-check"><input type="checkbox" id="cf-privacy" name="privacy" aria-required="true" aria-describedby="err-privacy" aria-labelledby="cfp-a cfp-b cfp-c"><span><label for="cf-privacy" id="cfp-a">I have read the</label> <button class="cf-link" id="cfp-b" type="button" data-open="privacy" aria-haspopup="dialog">Privacy Policy</button> <label for="cf-privacy" id="cfp-c">and acknowledge the processing of my personal data for the purpose of responding to my inquiry.</label> <span class="cf-req" aria-hidden="true">*</span></span></div>
         <span class="cf-err" id="err-privacy" data-privacy-err>Please confirm that you have read the Privacy Policy.</span>
-        <button class="cf-submit" type="submit">Prepare e-mail <span class="cf-ar" aria-hidden="true">&#8594;</span></button>
+        <button class="cf-submit" type="submit" data-submit><span data-label>Send inquiry</span> <span class="cf-ar" aria-hidden="true">&#8594;</span></button>
+        <div class="cf-done" data-sent hidden role="status" tabindex="-1">
+          <p><strong>Thank you.</strong> Your inquiry has been sent to our team. We will reply to the e-mail address you provided.</p>
+        </div>
         <div class="cf-done" data-done hidden role="status">
-          <p>Your inquiry is ready. Send it from your e-mail program to complete your submission.</p>
+          <p>Your inquiry could not be sent automatically. Please send it from your e-mail program instead.</p>
           <div class="cf-actions"><a data-mailto href="#contact">Open in e-mail</a><button type="button" data-copy-msg>Copy message</button></div>
         </div>
       </form>

@@ -43,7 +43,7 @@ the sections marked with a number.
 | Highlights | News cards for talks, conferences and events |
 | 03 Publications | Papers with findings, figures, DOI links and a copy-citation button |
 | 04 Team | Founder cards that open a profile panel with the full biography |
-| 05 Contact | Collaboration form that prepares an e-mail in the visitor's own mail program |
+| 05 Contact | Collaboration form that e-mails the inquiry to the team; if sending fails, it prepares the e-mail in the visitor's own mail program |
 
 Three short legal pages sit beside the home page: `/privacy/`, `/terms/` and
 `/disclaimer/`. The privacy text also opens as a panel from the footer and the
@@ -65,6 +65,7 @@ the matching section of the home page.
 | `src/scripts/` | Page behaviour: hero, menu, profile panels, contact form, contact-band animation |
 | `src/site.config.ts` | Domain, contact e-mail, LinkedIn link and the site description |
 | `astro.config.mjs` | Static build, sitemap, and forwarding of old page addresses |
+| `api/contact.js` | Vercel function behind the contact form: checks the fields and sends the e-mail through Resend |
 | `vercel.json` | Caching rules: browsers keep the hero frames for a year |
 | `public/` | Images, hero frames, icons and the social card |
 | `brand-source/` | Logo and banner source files |
@@ -90,6 +91,24 @@ change, put them in a new folder and update the two paths at the top of
 
 A single-file HTML copy of the page is kept outside this repository. A change
 made in `src/` must be made there too, or the two versions drift apart.
+
+## Contact form delivery
+
+The form posts to `api/contact.js`, a Vercel function. The function checks the
+fields and sends the inquiry through [Resend](https://resend.com) from
+`noreply@algaentia.com` to the team addresses listed at the top of the file.
+The reply-to address is the visitor's own, so a reply in the mail program goes
+straight to them.
+
+Two things must be in place for delivery:
+
+- The `algaentia.com` domain is verified in Resend (DNS records added at the
+  domain host).
+- The Vercel project has the environment variable `RESEND_API_KEY`.
+
+If either is missing, or sending fails, the form falls back to preparing the
+e-mail in the visitor's own mail program. `npm run dev` does not run the
+function, so locally the form always shows this fallback.
 
 ## Run locally
 

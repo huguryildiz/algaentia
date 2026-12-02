@@ -516,6 +516,7 @@
   .cf-check input { width: 18px; height: 18px; margin: .15rem 0 0; padding: 0; accent-color: var(--deep); }
   .cf-submit { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; border: 0; cursor: pointer; font: inherit; font-weight: 700; color: #fff; background: var(--deep); padding: .85rem 1.5rem; border-radius: 999px; transition: background .3s; }
   .cf-submit:hover { background: #2f7a1f; }
+  .cf-submit:disabled { opacity: .65; cursor: wait; }
   .cf-submit .cf-ar { display: inline-block; transition: transform .3s; }
   .cf-submit:hover .cf-ar { transform: translateX(4px); }
   /* Prepared message shown after a valid submit */
