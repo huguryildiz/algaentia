@@ -25,6 +25,8 @@ export default defineConfig({
   site: SITE.url,
   // Clean URLs without trailing .html
   trailingSlash: 'ignore',
+  // Keep the whitespace collapsing of earlier Astro versions so inline text keeps its spaces
+  compressHTML: true,
   // Old addresses forward to their section
   redirects: SECTIONS,
   // Only real pages go into the sitemap, not the forwarding stubs

@@ -1,5 +1,6 @@
 // News collection: one Markdown file per news item in src/content/news/; each becomes a card on the home page
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const news = defineCollection({
@@ -14,7 +15,7 @@ const news = defineCollection({
     // Short label above the headline
     tag: z.string(),
     // Optional link to a paper or external page
-    link: z.string().url().optional(),
+    link: z.url().optional(),
     linkLabel: z.string().optional(),
     // True makes the card span two columns
     wide: z.boolean().default(false),
