@@ -362,9 +362,11 @@
     .pmain:has(.pfig) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-rows: repeat(5, auto) 1fr; column-gap: 2rem; padding-right: 0; }
     /* Every text block stays in the left column */
     .pmain:has(.pfig) > * { grid-column: 1; }
-    /* Figure spans all text rows and sits low, clear of the corner number */
-    .pmain:has(.pfig) > .pfig { grid-column: 2; grid-row: 1 / -1; align-self: end; margin: 2.75rem 0 0; }
+    /* Figure spans all text rows and sits near the top, just below the corner number */
+    .pmain:has(.pfig) > .pfig { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 3.5rem 0 0; }
   }
+  /* Wider screens give the figure more room */
+  @media (min-width: 1200px) { .pmain:has(.pfig) { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); } }
   .pauthors { margin: 0 0 .25rem; color: var(--ink); font-size: .98rem; }
   .psource { margin: 0 0 1.3rem; color: var(--muted); font-size: .92rem; font-style: italic; }
   .pactions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
