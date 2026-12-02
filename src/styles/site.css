@@ -625,10 +625,34 @@
   /* Contact band layout with the form */
   .cgrid.cf-layout { align-items: start; grid-template-columns: 1fr 1.35fr; }
   @media (max-width: 900px) { .cgrid.cf-layout { grid-template-columns: 1fr; } }
-  .cintro .cbody p { color: #cfdbe8; line-height: 1.7; margin: 0 0 1rem; }
-  .cdirect { margin-top: 1.6rem; padding-top: 1.3rem; border-top: 1px solid rgba(255,255,255,.15); display: grid; gap: .8rem; }
-  .cdirect .crow { gap: .8rem; }
-  .csubhead { font-family: var(--display); font-style: italic; color: #b9e59a; font-size: 1.15rem; margin: 0 0 1.4rem; }
+  /* Contact intro: editorial headline, lead paragraph, threaded body, glass inquiry card */
+  .contact h2 .cbrand { font-style: italic; background: linear-gradient(100deg, #ffffff 10%, #b9e59a 55%, #79c043); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+  .csubhead { display: flex; align-items: center; gap: .9rem; font-family: var(--display); font-style: italic; color: #b9e59a; font-size: 1.12rem; line-height: 1.45; margin: 0 0 1.8rem; }
+  .csubhead::before { content: ''; flex: none; width: 2.2rem; height: 1px; background: linear-gradient(90deg, #79c043, transparent); }
+  .cintro .cbody p { color: #c3d2e1; font-size: .98rem; line-height: 1.75; margin: 0; }
+  .cintro .cbody .clead { color: #f2f6fa; font-size: 1.14rem; line-height: 1.65; letter-spacing: -.005em; margin: 0 0 1.6rem; }
+  /* Body paragraphs hang off a thin luminous thread with a leaf node per paragraph */
+  .cthread { position: relative; display: grid; gap: 1.1rem; padding-left: 1.5rem; }
+  .cthread::before { content: ''; position: absolute; left: 3px; top: .55em; bottom: .55em; width: 1px; background: linear-gradient(#79c043, rgba(121,192,67,.15) 70%, transparent); }
+  .cthread p { position: relative; }
+  .cthread p::before { content: ''; position: absolute; left: calc(-1.5rem + 0px); top: .6em; width: 7px; height: 7px; border-radius: 50%; background: #0f2c4f; border: 1px solid #79c043; box-shadow: 0 0 10px rgba(121,192,67,.6); }
+  /* Inquiry card: frosted glass, gradient hairline border, pointer spotlight */
+  .ccard { position: relative; isolation: isolate; margin-top: 2.2rem; padding: 1.5rem 1.6rem 1.35rem; border-radius: 22px; display: grid; gap: .65rem; background: linear-gradient(150deg, rgba(255,255,255,.09), rgba(255,255,255,.025)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12); overflow: hidden; }
+  .ccard::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(185,229,154,.65), rgba(255,255,255,.08) 40%, rgba(43,143,214,.35)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+  .ccard::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(320px circle at var(--mx, 85%) var(--my, 0%), rgba(121,192,67,.16), transparent 65%); pointer-events: none; transition: opacity .4s; }
+  .ccard .clabel { display: flex; align-items: center; gap: .55rem; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a9bccf; }
+  /* Live-status dot next to the inquiries label */
+  .cpulse { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #79c043; }
+  .cpulse::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid #79c043; animation: cpulse 2.4s cubic-bezier(.2,.7,.2,1) infinite; }
+  @keyframes cpulse { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+  .ccard .crow { gap: 1rem; justify-content: space-between; }
+  .ccard .caddr { font-family: var(--display); font-weight: 500; font-size: clamp(1.55rem, 2.6vw, 2rem); letter-spacing: -.015em; line-height: 1.2; color: #ffffff; background: linear-gradient(currentColor 0 0) 0 100% / 0 1px no-repeat; transition: background-size .5s cubic-bezier(.2,.8,.2,1), color .3s; }
+  .ccard .caddr:hover { color: #ffffff; background-size: 100% 1px; }
+  .ccard .ccopy { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .95rem; background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.2); transition: border-color .3s, color .3s, background .3s, transform .3s; }
+  .ccard .ccopy:hover { background: #b9e59a; border-color: #b9e59a; color: var(--deep); transform: translateY(-1px); }
+  .ccard .copied { position: absolute; right: 1.6rem; top: 1.45rem; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .cfollow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-top: .55rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.1); }
+  @media (prefers-reduced-motion: reduce) { .cpulse::after { animation: none; } .ccard .caddr, .ccard .ccopy { transition: none; } }
 
   /* Contact band: intro left, routing panel right */
   .contact { position: relative; overflow: hidden; background: linear-gradient(135deg, #0d1b4a, #134d5c 60%, #24561f); color: #dfe8f2; }

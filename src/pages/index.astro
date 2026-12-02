@@ -246,18 +246,22 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   <div class="wrap cgrid cf-layout">
     <div class="cintro rise">
       <p class="ceyebrow">Collaboration &amp; Contact</p>
-      <h2>Collaborate With Algaentia</h2>
+      <h2>Collaborate With <em class="cbrand">Algaentia</em></h2>
       <p class="csubhead">Advancing Biological Communication Through Interdisciplinary Collaboration</p>
       <div class="cbody">
-        <p>At Algaentia BioTech Labs, we welcome collaborations with universities, research institutions, biotechnology companies, and industry partners seeking to advance algae communication, molecular signaling, bio-inspired networks, and sustainable biotechnology.</p>
-        <p>Building on our research in the Internet of Algae, we bring together expertise in algal biotechnology, biochemistry, communication theory, and biological information processing to investigate living communication networks.</p>
-        <p>Through interdisciplinary partnerships, we aim to bridge fundamental discovery, quantitative modeling, and experimental validation, translating scientific knowledge into innovative and sustainable technological opportunities.</p>
+        <p class="clead">At Algaentia BioTech Labs, we welcome collaborations with universities, research institutions, biotechnology companies, and industry partners seeking to advance algae communication, molecular signaling, bio-inspired networks, and sustainable biotechnology.</p>
+        <div class="cthread">
+          <p>Building on our research in the Internet of Algae, we bring together expertise in algal biotechnology, biochemistry, communication theory, and biological information processing to investigate living communication networks.</p>
+          <p>Through interdisciplinary partnerships, we aim to bridge fundamental discovery, quantitative modeling, and experimental validation, translating scientific knowledge into innovative and sustainable technological opportunities.</p>
+        </div>
       </div>
-      <div class="cdirect">
-        <span class="clabel">General inquiries</span>
-        <span class="crow"><a class="caddr" id="email" data-u="info" data-d="algaentia.com" href="#contact"><noscript>info at algaentia dot com</noscript></a><button class="ccopy" type="button" id="copyBtn">Copy</button><span class="copied" id="copied" role="status" hidden>Copied</span></span>
-        <span class="clabel">Follow us</span>
-        <Social class="csocial" />
+      <div class="ccard">
+        <span class="clabel"><span class="cpulse" aria-hidden="true"></span>General inquiries</span>
+        <span class="crow"><a class="caddr" id="email" data-u="info" data-d="algaentia.com" href="#contact"><noscript>info at algaentia dot com</noscript></a><button class="ccopy" type="button" id="copyBtn"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Copy</button><span class="copied" id="copied" role="status" hidden>Copied</span></span>
+        <div class="cfollow">
+          <span class="clabel">Follow us</span>
+          <Social class="csocial" />
+        </div>
       </div>
     </div>
     <div class="cf-panel rise">
