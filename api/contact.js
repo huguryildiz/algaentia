@@ -4,7 +4,7 @@
 import { inquiryEmail } from './_email.js';
 
 // Team members who receive every inquiry
-const TO = ['ian.akyildiz@algaentia.com', 'bige.unluturk@algaentia.com', 'ugur.yildiz@algaentia.com'];
+const TO = ['ian.akyildiz@algaentia.com', 'bige.unluturk@algaentia.com', 'hugur.yildiz@algaentia.com'];
 // Sender address on the verified algaentia.com domain
 const FROM = 'Algaentia Website <noreply@algaentia.com>';
 // Allowed values of the radio and select fields
