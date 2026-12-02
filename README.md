@@ -1,0 +1,153 @@
+<div align="center">
+
+<img src="public/mark.png" width="160" height="126" alt="">
+
+# Algaentia BioTech Labs
+
+**Research Website**
+
+Algal communication, the Internet of Algae, publications, an interactive lab, team, and collaboration.
+
+[![Astro](https://img.shields.io/badge/Astro-5-12314E?style=flat-square&logo=astro&logoColor=white)](https://astro.build) [![Node.js](https://img.shields.io/badge/Node.js-22-12314E?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org) [![Internet of Algae Lab](https://img.shields.io/badge/Internet%20of%20Algae-Lab-3F8F2A?style=flat-square&logo=vercel&logoColor=white)](https://internet-of-algae-lab.vercel.app/) [![algaentia.vercel.app](https://img.shields.io/badge/algaentia.vercel.app-LIVE-E09A6A?style=flat-square&labelColor=2b2b2b&logo=googlechrome&logoColor=white)](https://algaentia.vercel.app)
+
+</div>
+
+---
+
+Source code and content for the website of Algaentia BioTech Labs, a
+non-profit, interdisciplinary research initiative operating across Türkiye and
+the United States. The site explains how the group models algal signalling with
+communication theory. It presents the research areas, the published papers, an
+interactive simulation lab, news, the founding team, and a collaboration form.
+
+The website is a single scrolling page built with Astro and served as static
+HTML. It is live at [algaentia.vercel.app](https://algaentia.vercel.app);
+Vercel rebuilds and redeploys it on every push to `main`. A scroll-driven hero
+opens the page: it follows a lake surface down to algae that signal to each
+other through quorum sensing.
+
+## Site sections
+
+The home page holds every section, in this order. The top navigation links to
+the sections marked with a number.
+
+| Section | Content |
+| --- | --- |
+| Hero | Scroll-driven image sequence with a quorum-sensing overlay drawn on a canvas |
+| 01 About | Mission statement and the origin of the name |
+| Process | How a biological signal becomes a testable model, in four steps |
+| Status | What is modelled, what is measured, and what is planned |
+| 02 Research | Research areas with related-paper counts and topics under development |
+| Lab | Preview and launch link for the Internet of Algae Lab |
+| Vision | Short vision statement with the full text in a disclosure |
+| Highlights | News cards for talks, conferences and events |
+| 03 Publications | Papers with findings, figures, DOI links and a copy-citation button |
+| 04 Team | Founder cards that open a profile panel with the full biography |
+| 05 Contact | Collaboration form that prepares an e-mail in the visitor's own mail program |
+
+Three short legal pages sit beside the home page: `/privacy/`, `/terms/` and
+`/disclaimer/`. The privacy text also opens as a panel from the footer and the
+contact form. Older addresses such as `/team/` or `/research/<area>/` forward to
+the matching section of the home page.
+
+## Repository map
+
+| Path | Responsibility |
+| --- | --- |
+| `src/pages/index.astro` | The home page: static section markup plus loops over the data files |
+| `src/layouts/Site.astro` | Shared shell: SEO tags, header with the phone menu, footer |
+| `src/layouts/Legal.astro` | Text-column layout for the legal pages |
+| `src/data/team.ts` | Team members: card summary, focus, ORCID, photo, biography paragraphs |
+| `src/data/research.ts` | Research areas, their related papers, and the topics under development |
+| `src/data/publications.ts` | Papers: authors, title, source, DOI, finding, optional figure |
+| `src/content/news/` | One Markdown file per news card; the front matter drives the card |
+| `src/styles/site.css` | All site styles |
+| `src/scripts/` | Page behaviour: hero, menu, profile panels, contact form, contact-band animation |
+| `src/site.config.ts` | Domain, contact e-mail, LinkedIn link and the site description |
+| `astro.config.mjs` | Static build, sitemap, and forwarding of old page addresses |
+| `public/` | Images, hero frames, icons and the social card |
+| `brand-source/` | Logo and banner source files |
+| `tools/` | Helper script for generating hero video clips |
+| `scroll-preview/` | Early prototype of the scroll-driven hero |
+
+## Editing content
+
+Most updates only touch a data file:
+
+- **News:** add a Markdown file to `src/content/news/`. Give it a `title`,
+  `date`, `summary`, `tag` and one or more `images`. Cards sort by date, newest
+  first. Set `wide: true` to make a card span two columns.
+- **Publication:** add an object at the top of `src/data/publications.ts`, then
+  add its `id` to the `pubs` list of each related area in `src/data/research.ts`.
+  The paper counts on the research cards update by themselves.
+- **Team member:** add an entry to `src/data/team.ts` and a square photo under
+  `public/team/`.
+
+A single-file HTML copy of the page is kept outside this repository. A change
+made in `src/` must be made there too, or the two versions drift apart.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+The development server runs at `http://localhost:4321`. To check the
+production output:
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run build` writes the static site to `dist/`, ready for any static host.
+
+## Not in the repository
+
+- `hero-video/`: raw video clips used to produce the hero frames. The site uses
+  only the extracted frames in `public/hero/`.
+- `docs/`: copy briefs, drafts and production notes. The live text is in `src/`.
+- `artifact/`: the single-file HTML copy of the page, published separately.
+- `node_modules/`, `dist/` and `.astro/`: generated by `npm install` and the build.
+
+## Related
+
+The research shown on the site is published in these papers:
+
+- I. F. Akyildiz, S. Sayin, E. I. Saygili and B. D. Unluturk, "Molecular Type
+  Division Multiplexing via Algae Volatile Organic Compounds," in Proc. ACM
+  NanoCom, 2026. [doi:10.1145/3818305.3830272](https://doi.org/10.1145/3818305.3830272)
+- I. F. Akyildiz, S. H. Sayin, E. I. Saygili and B. D. Unluturk, "The Internet
+  of Algae: End-to-End Communication-Theoretic Models for Photosynthetic
+  Molecular Networks," IEEE Trans. Mol. Biol. Multi-Scale Commun., 2026.
+  [doi:10.1109/TMBMC.2026.3711050](https://doi.org/10.1109/TMBMC.2026.3711050)
+- I. F. Akyildiz, S. Sayin, E. I. Saygili and B. D. Unluturk, "Algae
+  Communication: Nature's Oldest Networks for Sustainability and
+  Biotechnology," IEEE Trans. Mol. Biol. Multi-Scale Commun., 2025.
+  [doi:10.1109/TMBMC.2025.3615926](https://doi.org/10.1109/TMBMC.2025.3615926)
+
+The interactive lab linked from the site has its own repository:
+[huguryildiz/internet-of-algae-lab](https://github.com/huguryildiz/internet-of-algae-lab).
+
+## Maintenance
+
+The site is maintained by Hüseyin Uğur Yıldız
+([@huguryildiz](https://github.com/huguryildiz)). Report a problem with the
+site as an issue in this repository. Questions about the research or a
+collaboration go through the contact form on the site.
+
+## License
+
+The code and the content have different terms.
+
+- **Code** (Astro pages and layouts, scripts, styles and configuration) is
+  released under the [MIT License](LICENSE).
+- **Content** is not covered by that license. Text, team photographs, news
+  photographs, the hero images, the Algaentia name and logo, and the files in
+  `brand-source/` and `docs/` are © Algaentia BioTech Labs, all rights reserved.
+- **Paper figures** in `public/papers/` remain under the copyright of their
+  publishers (© ACM, © IEEE), as marked on the site.
+
+The contact-band animation in `src/scripts/flow.js` is adapted from "Flow Field
+with Particle Trails" in Radiant by Paul Bakaus, used under the MIT License.

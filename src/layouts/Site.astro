@@ -1,0 +1,101 @@
+---
+// Shared page shell: SEO tags, skip link, header with the phone menu, and footer
+import '../styles/site.css';
+import { SITE } from '../site.config';
+import menuJs from '../scripts/menu.js?raw';
+
+// home: true on the one-page home, false on the legal pages (links then point back to the home page)
+const { title = null, description = SITE.description, home = false } = Astro.props;
+// Full title: page name followed by the organisation name
+// The home page adds the research focus so search results show what the group does
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Algal Communication & Internet of Algae`;
+// Canonical link for this page
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+// Section links work in place on the home page and jump back to it elsewhere
+const to = (id: string) => (home ? `#${id}` : `/#${id}`);
+// Organisation structured data, present on every page
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ResearchOrganization',
+  name: SITE.name,
+  alternateName: SITE.brand,
+  url: SITE.url,
+  description: SITE.description,
+  sameAs: [SITE.linkedin],
+  areaServed: ['Türkiye', 'United States'],
+};
+// Main navigation, in page order
+const NAV = [
+  ['about', 'About'],
+  ['research', 'Research'],
+  ['publications', 'Publications'],
+  ['team', 'Team'],
+  ['contact', 'Contact'],
+];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{fullTitle}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonical}>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="sitemap" href="/sitemap-index.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={fullTitle}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonical}>
+    <!-- Social card: 1200x630 image with title and tagline -->
+    <meta property="og:image" content={new URL('/og-card.jpg', SITE.url).href}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Algaentia BioTech Labs: communication-theoretic models for living algal networks">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Typefaces: Newsreader for headings, Manrope for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,ital,wght@6..72,0,400;6..72,0,500;6..72,0,600;6..72,1,400;6..72,1,500&family=Manrope:wght@400;600;700&display=swap">
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  </head>
+  <body>
+    {home
+      ? <a class="skip" href="#about">Skip the intro animation</a>
+      : <a class="skip" href="#main">Skip to content</a>}
+    <header class="top" id="top">
+      <div class="wrap bar">
+        <a class="brand" href={home ? '#top' : '/'}><img src="/mark-sm.png" alt="" width="38" height="31"><b>Alga<span>entia</span></b></a>
+        <button class="mn-btn" type="button" aria-expanded="false" aria-controls="mn-nav" aria-label="Open menu"><i></i><i></i></button>
+        <nav class="mn-nav" id="mn-nav" aria-label="Main">
+          <ul class="nav">
+            {NAV.map(([id, label], i) => (
+              <li style={`--i:${i}`}><a href={to(id)}><span class="mn-num">{String(i + 1).padStart(2, '0')}</span>{label}</a></li>
+            ))}
+          </ul>
+          <div class="mn-foot">
+            <a class="mn-cta" href={to('contact')}>Start a collaboration <span aria-hidden="true">→</span></a>
+            <a class="mn-li" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer>
+      <div class="wrap foot">
+        <span class="fbrand"><img src="/mark-sm.png" alt="" width="44" height="36"><span><b>{SITE.name}</b><br>Decoding Nature’s Communication. Engineering a Sustainable Future.</span></span>
+        <ul class="flinks-f"><li><a href={to('publications')}>Publications</a></li><li><a href={to('contact')}>Contact</a></li><li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a></li><li><button type="button" data-open="privacy" aria-haspopup="dialog">Privacy</button></li></ul>
+        <span>© {year} {SITE.name}. All rights reserved.</span>
+      </div>
+    </footer>
+
+    <!-- Page scripts first, then the shared phone menu -->
+    <slot name="scripts" />
+    <script is:inline set:html={menuJs} />
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 -40 960 900">
+  <title>Algaentia</title>
+  <defs>
+    <linearGradient id="b" x1="0" y1="1" x2=".8" y2="0">
+      <stop offset="0" stop-color="#0A4FA8"/><stop offset=".55" stop-color="#1E88D8"/><stop offset="1" stop-color="#5BC0F0"/>
+    </linearGradient>
+    <linearGradient id="c" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0B5DB5"/><stop offset="1" stop-color="#7FD0F5"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F6B1A"/><stop offset=".45" stop-color="#5DAA2C"/><stop offset="1" stop-color="#2C7A1C"/>
+    </linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9CD04A"/><stop offset="1" stop-color="#3E8E26"/>
+    </linearGradient>
+  </defs>
+  <!-- blue water leg -->
+  <path fill="url(#b)" d="M630,55 C600,175 520,335 432,482 C345,628 255,742 165,806 C285,814 420,790 515,801 C486,705 545,618 680,593 C610,560 562,552 512,570 C568,445 630,320 652,218 C660,165 646,105 630,55 Z"/>
+  <!-- lighter wave crest -->
+  <path fill="url(#c)" d="M515,801 C486,705 545,618 680,593 C600,580 520,610 470,660 C420,710 330,770 230,800 C330,792 430,785 515,801 Z"/>
+  <!-- green algae leg -->
+  <path fill="url(#g)" d="M630,55 C700,165 762,330 852,500 C925,640 1000,742 1095,771 C1005,800 925,802 870,796 C822,700 762,560 722,432 C692,335 666,262 652,218 C646,160 640,105 630,55 Z"/>
+  <!-- leaf crossbar -->
+  <path fill="url(#l)" d="M540,528 C655,500 785,540 852,640 C882,688 892,748 870,796 C828,718 758,620 540,528 Z"/>
+  <!-- one large cell, the only detail that survives at small sizes -->
+  <circle cx="737" cy="392" r="34" fill="#9CD04A" stroke="#2C7A1C" stroke-width="10"/>
+</svg>

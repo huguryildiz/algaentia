@@ -1,0 +1,36 @@
+---
+// Legal pages: the site header and footer around a single text column
+import Site from './Site.astro';
+import PrivacyDialog from '../components/PrivacyDialog.astro';
+import profilesJs from '../scripts/profiles.js?raw';
+const { title, description } = Astro.props;
+---
+<Site title={title} description={description}>
+  <section class="band legal" id="main">
+    <div class="wrap">
+      <h1>{title}</h1>
+      <slot />
+    </div>
+  </section>
+  <PrivacyDialog />
+  <Fragment slot="scripts">
+    <!-- Header border once the page has scrolled -->
+    <script is:inline>
+      (() => {
+        const header = document.getElementById('top');
+        const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+    <!-- Privacy panel opened from the footer -->
+    <script is:inline set:html={profilesJs} />
+  </Fragment>
+</Site>
+
+<style>
+  /* Readable text column with smaller section headings */
+  .legal .wrap { max-width: 760px; }
+  .legal :global(h2) { font-size: 1.4rem; margin-top: 2rem; }
+  .legal :global(p) { color: var(--muted); line-height: 1.7; }
+</style>

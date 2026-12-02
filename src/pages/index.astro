@@ -1,0 +1,261 @@
+---
+// Home page: the whole site on one page, section by section
+import Site from '../layouts/Site.astro';
+import Icon from '../components/Icon.astro';
+import Orcid from '../components/Orcid.astro';
+import PrivacyDialog from '../components/PrivacyDialog.astro';
+import { getCollection } from 'astro:content';
+import { AREAS, EMERGING } from '../data/research';
+import { PUBLICATIONS } from '../data/publications';
+import { TEAM } from '../data/team';
+import pageJs from '../scripts/page.js?raw';
+import heroJs from '../scripts/hero.js?raw';
+import profilesJs from '../scripts/profiles.js?raw';
+import citeJs from '../scripts/cite.js?raw';
+import spotlightJs from '../scripts/spotlight.js?raw';
+import formJs from '../scripts/form.js?raw';
+import flowJs from '../scripts/flow.js?raw';
+
+// Two-digit card numbers: 01, 02, ...
+const pad = (n: number) => String(n).padStart(2, '0');
+// Display name with academic title
+const fullName = (m: { title: string; name: string }) => `${m.title} ${m.name}`;
+// IEEE-style citation copied by the "Copy citation" button
+const cite = (p: { authors: string; title: string; ref: string; doi: string }) => `${p.authors}, “${p.title},” ${p.ref}, doi: ${p.doi}.`;
+// News date label such as "Nov 2026"
+const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+// News, newest first
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Site home description="Algaentia BioTech Labs models how algae sense and signal, from quorum sensing and VOCs to electrical and optical channels, within the Internet of Algae framework.">
+
+<section class="sh-track" data-sh aria-label="From the lake surface to an algal signalling network">
+  <div class="sh-stage">
+    <canvas class="sh-canvas" aria-hidden="true"></canvas>
+
+    <div class="sh-beat sh-hero" data-in="0" data-out=".09">
+      <p class="sh-eyebrow sh-dot">BioTech Labs</p>
+      <h1>Engineering Communication-Aware Technologies for Living Algal Networks</h1>
+    </div>
+
+    <div class="sh-beat sh-under" data-in=".42" data-out=".56">
+      <h2>Beneath the surface, algae talk.</h2>
+      <p>Dense populations of microalgae exchange chemical signals with their neighbours.</p>
+    </div>
+
+    <div class="sh-beat sh-qs" data-in=".58" data-out=".8">
+      <p class="sh-eyebrow">Quorum sensing</p>
+      <h2>Molecules diffuse. Neighbours respond above a threshold.</h2>
+      <p>A dense cluster releases signal molecules. They spread through the water and slowly decay. When the local concentration at another cluster crosses its threshold, that cluster switches state and starts signalling too.</p>
+    </div>
+
+    <div class="sh-beat sh-net" data-in=".84" data-out="2">
+      <p class="sh-eyebrow">The Internet of Algae</p>
+      <h2>One signal becomes a network.</h2>
+      <p>We model these chemical links as communication channels, so living algae can be sensed, read and connected.</p>
+      <p class="sh-note">Illustration. Real quorum sensing acts over millimetres and hours; distances and times here are scaled for display.</p>
+    </div>
+
+    <div class="sh-legend" aria-hidden="true">
+      <span class="m"><i></i>Signal concentration</span>
+      <span class="t"><i></i>Threshold level</span>
+      <span class="a"><i></i>Responding cluster</span>
+    </div>
+
+    <div class="sh-cue" aria-hidden="true">Scroll</div>
+    <div class="sh-rail" aria-hidden="true"><b></b></div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="card-lg">
+      <p class="motto">Decoding Nature&#8217;s Communication. Engineering a Sustainable Future.</p>
+      <p class="lead">Algaentia BioTech Labs develops communication-theoretic models of how algae sense and signal, and works toward multimodal sensing systems and digital twins built on them. Our work integrates algal biotechnology, molecular communication, artificial intelligence, and next-generation bio-cyber systems.</p>
+      <ul class="pills"><li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2"/><circle cx="10" cy="18" r="3"/><path d="M8.4 6.4l7.6 1.2M6.9 8.3l1.9 6.9M12.4 16.2l4.4-6.5"/></svg>Molecular Communication</li><li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4l-5.1-10.2a2 2 0 0 1-.2-.9V2M8.5 2h7M7 16h10"/></svg>Algae Biotechnology</li><li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></svg>Sustainability</li></ul>
+      <div class="cta"><a class="btn solid" href="#research">Explore our research</a><a class="btn ghost" href="#publications">Publications</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <p class="dot-eyebrow">Mission</p>
+    <h2 class="display lr rise"><span class="line"><span>Algae are talking.</span></span> <span class="line"><span>We build the models</span></span> <span class="line"><span><em>to listen.</em></span></span></h2>
+    <p class="support rise">We treat algae as living information systems and describe their signals with communication theory.</p>
+    <p class="namenote rise">Algaentia BioTech Labs is a non-profit, interdisciplinary research initiative operating across T&#252;rkiye and the United States. The name brings together three ideas: <b>Algae</b>, <b>Communications</b> and <b>Intelligence</b>.</p>
+    <p class="namenote rise">Our first papers were published under the name QuantumAlgae; Algaentia BioTech Labs now carries this research forward.</p>
+  </div>
+</section>
+
+<section class="band tint" id="process">
+  <div class="wrap">
+    <h2 class="rise">From a biological signal to a testable model</h2>
+    <div class="steps-wrap">
+    <span class="track" aria-hidden="true"><span class="fill" id="fill"></span></span>
+    <ol class="steps">
+      <li class="step on"><span class="dot">1</span><h3>Stimulus</h3><p>Light, nutrients, temperature and stress change the environment of an algal culture.</p></li>
+      <li class="step on"><span class="dot">2</span><h3>Signal</h3><p>Cells respond with chemical, electrical, optical, mechanical and volatile signals.</p></li>
+      <li class="step on"><span class="dot">3</span><h3>Model</h3><p>Communication-theoretic models turn these signals into measurable and predictive quantities.</p></li>
+      <li class="step on"><span class="dot">4</span><h3>Application</h3><p>Once tested against measurements, models can support environmental monitoring, sustainable biotechnology and bio-cyber systems.</p></li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="status">
+  <div class="wrap">
+    <p class="st-eyebrow">Where we are</p>
+    <h2 class="rise">What is modelled, measured and planned</h2>
+    <div class="st-cols">
+      <div class="st-col m rise"><p class="st-head"><span class="st-lbl">Modelled</span><span class="st-chip">Published</span></p><ul><li>End-to-end channel models for four algal signalling modes: quorum sensing, VOCs, electrical and optical (IEEE TMBMC, 2026).</li><li>Molecular type division multiplexing over algal VOCs (ACM NanoCom, 2026).</li><li>An interactive lab that runs these channel models in the browser.</li></ul></div>
+      <div class="st-col x rise"><p class="st-head"><span class="st-lbl">Measured</span><span class="st-chip">Not yet</span></p><ul><li>No experimental measurements have been published yet.</li><li>The current models are deterministic and have not yet been tested against living algal cultures.</li></ul></div>
+      <div class="st-col p rise"><p class="st-head"><span class="st-lbl">Planned</span><span class="st-chip">Next</span></p><ul><li>A laboratory set-up to test the channel models on algal cultures.</li><li>Noise, capacity and cross-modal interference analysis.</li><li>Communication-aware digital twins of algal cultures.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <h2 class="rise">From single cells to networked ecosystems</h2>
+    <div class="grid2">
+      {AREAS.map((a, i) => {
+        // Card body: icon, number, title, short text, paper count and an optional lab badge
+        const n = a.pubs.length;
+        const body = (
+          <Fragment><span class="rtop"><span class="rico"><Icon name={a.icon} size={26} /></span><span class="rnum2" aria-hidden="true">{pad(i + 1)}</span></span><h3 class="rtitle">{a.title}</h3><p class="rshort">{a.short}</p><span class="rfoot"><span class="rmeta"><span>{n} related paper{n === 1 ? '' : 's'}</span>{a.lab && <span class="rlab"><span class="rdot" aria-hidden="true"></span>Interactive lab</span>}</span>{a.lab && <span class="rgo" aria-hidden="true">→</span>}</span></Fragment>
+        );
+        // The lab area is a link to the lab section; the others are plain cards
+        return a.lab ? <a href="#lab" class="rcard rise">{body}</a> : <div class="rcard rise">{body}</div>;
+      })}
+    </div>
+    <h3 class="sub">Topics under development</h3>
+    <ul class="chips">{EMERGING.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <div class="lab-head rise">
+      <div><p class="lab-eyebrow">Interactive</p><div class="lab-title"><img class="lab-icon" src="/lab/lab-icon.svg" alt="" width="52" height="52"><h2>Internet of Algae Lab</h2></div></div>
+      <div>
+        <p class="lead">The channel models from our IEEE TMBMC paper and the multiplexing scheme from our ACM NanoCom paper, running live. Press Start to watch molecules, voltage pulses and photons travel from a transmitting cell to a receiving cell. Change distance, diffusion and wind, and see attenuation and delay respond.</p>
+        <ul class="chans"><li>Quorum sensing</li><li>VOC &#183; airborne</li><li>Electrical &#183; cable</li><li>Optical &#183; bioluminescence</li><li>MTDM &#183; multiplexing</li></ul>
+      </div>
+    </div>
+    <div class="lframe rise" data-lab>
+      <div class="lchrome"><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lurl"><img src="/lab/lab-favicon.svg" alt="" width="14" height="14">internet-of-algae-lab.vercel.app</span><a class="lopen" href="https://internet-of-algae-lab.vercel.app/" target="_blank" rel="noopener">Open full lab <span aria-hidden="true">&#8599;</span></a></div>
+      <div class="lscreen"><img src="/lab/lab-preview.jpg" alt="Preview of the Internet of Algae Lab with channel tabs and simulation controls" width="1440" height="900" loading="lazy"><a class="launch" href="https://internet-of-algae-lab.vercel.app/" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span>Launch live lab <span aria-hidden="true">&#8599;</span></span></a></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band tint">
+  <div class="wrap split">
+    <p class="side">Our vision</p>
+    <div>
+      <h2 class="display sm lr rise"><span class="line"><span>From living signals</span></span> <span class="line"><span>to tested models,</span></span> <span class="line"><span><em>then to applications.</em></span></span></h2>
+      <p class="support rise">We study how algae sense, signal and respond. We pursue an application only where it can be tested against measurements.</p>
+      <details class="vmore"><summary>Read our full vision</summary><div class="prose">
+      <p>At Algaentia BioTech Labs, we envision a future in which science and technology foster a more sustainable and harmonious relationship between humanity and nature. Our interdisciplinary research integrates algal biotechnology, molecular and biological communication, advanced sensing, artificial intelligence, and digital technologies.</p>
+      <p>We investigate algae as dynamic living systems capable of sensing environmental changes, exchanging molecular signals, adapting to stress, and coordinating biological responses. By translating these complex biological processes into measurable, predictive, and communication-theoretic models, we seek to unlock new opportunities in environmental monitoring, carbon capture, sustainable food systems, health technologies, biomaterials, and climate-resilient biotechnology.</p>
+      <p>Grounded in testable hypotheses and interdisciplinary collaboration, our mission is to advance the fundamental understanding of algal systems and translate scientific discoveries into validated, scalable, and environmentally responsible technologies.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="highlights">
+  <div class="wrap">
+    <h2 class="rise">Research Highlights &amp; Global Engagement</h2>
+    <div class="ngrid">
+      {news.map(({ data: d }) => {
+        // Cover photos; two or more form a gallery
+        const imgs = d.images.map((im) => <img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" style={im.pos ? `object-position:${im.pos}` : undefined}>);
+        return (
+          <article class:list={['ncard rise', { nwide: d.wide }]}><div class="ncover">{imgs.length > 1 ? <div class="ngal">{imgs}</div> : imgs}<span class="ndate"><b>{d.date.getUTCDate()}</b><span>{month(d.date)}</span></span></div><div class="nbody"><span class="ntag">{d.tag}</span><h3 class="ntitle">{d.title}</h3><p class="nsum">{d.summary}</p>{d.link && <a class="nmore" href={d.link} target="_blank" rel="noopener">{d.linkLabel ?? 'Read more'} <span aria-hidden="true">→</span></a>}</div></article>
+        );
+      })}
+    </div>
+    <h2 class="pubs-h" id="publications">Publications</h2>
+    {PUBLICATIONS.map((p, i) => (
+      <article class="pcard rise"><span class="pnum" aria-hidden="true">{pad(i + 1)}</span><div class="pside"><span class="pyear">{p.year}</span><span class={`ptype ${p.type === 'Journal' ? 'j' : 'c'}`}>{p.type}</span></div><div class="pmain"><p class="pvenue">{p.venueShort}</p><h3 class="ptitle"><a href={p.url} target="_blank" rel="noopener">{p.title}</a></h3><p class="pfind">{p.finding}</p>{'fig' in p && p.fig && <figure class="pfig"><img src={p.fig.src} alt={p.fig.alt} width={p.fig.w} height={p.fig.h} loading="lazy"><figcaption>{p.fig.credit}</figcaption></figure>}<p class="pauthors">{p.authors}</p><p class="psource">{p.ref}</p><div class="pactions"><a class="pread" href={p.url} target="_blank" rel="noopener">Read paper <span aria-hidden="true">→</span></a><button class="pcite" type="button" data-cite={cite(p)}><span class="lbl">Copy citation</span></button><a class="pdoi" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI {p.doi}</a></div></div></article>
+    ))}
+  </div>
+</section>
+
+<section class="band tint" id="team">
+  <div class="wrap">
+    <h2 class="rise">The people behind Algaentia</h2>
+    <p class="lead">A non-profit, interdisciplinary research and biotechnology innovation initiative operating across T&#252;rkiye and the United States.</p>
+    <ul class="team">
+      {TEAM.map((m, i) => (
+        <li class="rise"><button class="mcard" type="button" data-open={`p-${i}`} aria-haspopup="dialog"><span class="mphoto" data-photo><img src={m.photo} alt="" width="320" height="320" loading="lazy"></span><span class="mtext"><span class="mname">{fullName(m)}</span> <span class="mrole">{m.role} · {m.focus}</span> <span class="msum">{m.summary}</span> <span class="mmore">View profile <span aria-hidden="true">+</span></span></span></button><a class="orcid-badge" href={`https://orcid.org/${m.orcid}`} target="_blank" rel="noopener" aria-label={`ORCID profile of ${fullName(m)}`}><Orcid /></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+{TEAM.map((m, i) => (
+  <dialog class="profile" id={`p-${i}`} aria-labelledby={`p-${i}-name`}><div class="pbar"><button class="close" type="button" data-close aria-label="Close profile">×</button></div><div class="p-grid"><div class="p-photo" data-photo><img src={m.photo} alt={fullName(m)} width="320" height="320" loading="lazy"></div><div class="p-body"><h3 class="p-name" id={`p-${i}-name`}>{fullName(m)}</h3><p class="p-role">{m.role} · {m.focus}</p><p class="p-links"><a class="orcid-link" href={`https://orcid.org/${m.orcid}`} target="_blank" rel="noopener"><Orcid /><span>ORCID {m.orcid}</span></a></p>{m.bio.map((b) => <p class="p-bio">{b}</p>)}</div></div></dialog>
+))}
+
+<PrivacyDialog />
+
+<section class="band contact" id="contact">
+  <canvas class="cflow" aria-hidden="true"></canvas>
+  <div class="wrap cgrid cf-layout">
+    <div class="cintro rise">
+      <p class="ceyebrow">Collaboration &amp; Contact</p>
+      <h2>Collaborate With Algaentia</h2>
+      <p class="csubhead">Advancing Biological Communication Through Interdisciplinary Collaboration</p>
+      <div class="cbody">
+        <p>At Algaentia BioTech Labs, we welcome collaborations with universities, research institutions, biotechnology companies, and industry partners seeking to advance algae communication, molecular signalling, bio-inspired networks, and sustainable biotechnology.</p>
+        <p>Building on our research in the Internet of Algae, we bring together expertise in algal biotechnology, biochemistry, communication theory, and biological information processing to investigate living communication networks.</p>
+        <p>Through interdisciplinary partnerships, we aim to bridge fundamental discovery, quantitative modelling, and experimental validation, translating scientific knowledge into innovative and sustainable technological opportunities.</p>
+      </div>
+      <div class="cdirect">
+        <span class="clabel">General inquiries</span>
+        <span class="crow"><a class="caddr" id="email" data-u="info" data-d="algaentia.com" href="#contact"><noscript>info at algaentia dot com</noscript></a><button class="ccopy" type="button" id="copyBtn">Copy</button><span class="copied" id="copied" role="status" hidden>Copied</span></span>
+        <a class="clinked" href="https://www.linkedin.com/company/algaentia/" target="_blank" rel="noopener">Follow on LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+    <div class="cf-panel rise">
+      <h3>Collaborate With Us</h3>
+      <p class="cf-sub">Connect with our scientific team to explore research partnerships, technological innovation, and interdisciplinary collaboration.</p>
+      <form class="cf-form" data-cf novalidate>
+        <div class="cf-row">
+          <label class="cf-f"><span>Full Name <span class="cf-req" aria-hidden="true">*</span></span><input name="name" autocomplete="name" placeholder="Your full name" aria-required="true" aria-describedby="err-name"><span class="cf-err" id="err-name">Please enter your full name.</span></label>
+          <label class="cf-f"><span>Professional E-mail <span class="cf-req" aria-hidden="true">*</span></span><input name="email" type="email" autocomplete="email" placeholder="name@institution.edu" aria-required="true" aria-describedby="err-email"><span class="cf-err" id="err-email">Please enter a valid e-mail address.</span></label>
+        </div>
+        <div class="cf-row">
+          <label class="cf-f"><span>Institution / Organisation <span class="cf-req" aria-hidden="true">*</span></span><input name="org" autocomplete="organization" placeholder="University, research institute or company" aria-required="true" aria-describedby="err-org"><span class="cf-err" id="err-org">Please enter your institution or organisation.</span></label>
+          <label class="cf-f"><span>Position / Title</span><input name="position" autocomplete="organization-title" placeholder="Professor, Researcher, R&amp;D Director, etc."></label>
+        </div>
+        <fieldset class="cf-f cf-chips"><legend>Nature of Inquiry <span class="cf-req" aria-hidden="true">*</span></legend><div class="cf-set"><label class="cf-chip"><input type="radio" name="inquiry" value="Academic &amp; Research Collaboration" checked><span>Academic &amp; Research Collaboration</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Industry Partnership"><span>Industry Partnership</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Technology Development &amp; Licensing"><span>Technology Development &amp; Licensing</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Funding &amp; Investment Opportunities"><span>Funding &amp; Investment Opportunities</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Scientific Events &amp; Media Inquiries"><span>Scientific Events &amp; Media Inquiries</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Other Inquiry"><span>Other Inquiry</span></label></div></fieldset>
+        <label class="cf-f"><span>Area of Interest</span><select name="area"><option value="">Select a research area (optional)</option><option>Algal Communication Networks</option><option>Internet of Algae</option><option>Multimodal Sensing and Bio-Cyber Interfaces</option><option>Sustainable Algal Biotechnology</option><option>Other</option></select></label>
+        <label class="cf-f"><span>Message / Collaboration Proposal <span class="cf-req" aria-hidden="true">*</span></span><textarea name="message" rows="5" placeholder="Briefly describe your inquiry or proposal." aria-required="true" aria-describedby="err-message"></textarea><span class="cf-err" id="err-message">Please describe your inquiry.</span></label>
+        <label class="cf-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="cf-notice"><strong>Confidentiality notice:</strong> Please do not submit confidential research data, unpublished patent details, or proprietary information through this form.</p>
+        <div class="cf-check"><input type="checkbox" id="cf-privacy" name="privacy" aria-required="true" aria-describedby="err-privacy" aria-labelledby="cfp-a cfp-b cfp-c"><span><label for="cf-privacy" id="cfp-a">I have read the</label> <button class="cf-link" id="cfp-b" type="button" data-open="privacy" aria-haspopup="dialog">Privacy Policy</button> <label for="cf-privacy" id="cfp-c">and acknowledge the processing of my personal data for the purpose of responding to my inquiry.</label> <span class="cf-req" aria-hidden="true">*</span></span></div>
+        <span class="cf-err" id="err-privacy" data-privacy-err>Please confirm that you have read the Privacy Policy.</span>
+        <button class="cf-submit" type="submit">Prepare e-mail <span class="cf-ar" aria-hidden="true">&#8594;</span></button>
+        <div class="cf-done" data-done hidden role="status">
+          <p>Your inquiry is ready. Send it from your e-mail program to complete your submission.</p>
+          <div class="cf-actions"><a data-mailto href="#contact">Open in e-mail</a><button type="button" data-copy-msg>Copy message</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<Fragment slot="scripts">
+  <script is:inline set:html={pageJs} />
+  <script is:inline set:html={heroJs} />
+  <script is:inline set:html={profilesJs} />
+  <script is:inline set:html={citeJs} />
+  <script is:inline set:html={spotlightJs} />
+  <script is:inline set:html={formJs} />
+  <script is:inline set:html={flowJs} />
+</Fragment>
+</Site>

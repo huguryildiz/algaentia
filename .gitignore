@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# Raw hero video sources (large; the site uses the extracted frames in public/hero)
+hero-video/
+# Local tarball taken before the switch to git
+backup/
+.vercel
+.env*
+# Single-file copy of the page, published separately
+artifact/
+# Logs
+*.log
+npm-debug.log*
+# Editor and design-tool folders
+.vscode/
+.idea/
+.impeccable/
+# Scratch previews from the logo vectorising script
+brand-source/vector/_*.png
+# Copy briefs, drafts and production notes; kept locally only
+docs/

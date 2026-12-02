@@ -1,0 +1,8 @@
+---
+// Privacy policy text, shared by the footer dialog and the /privacy/ page
+import { SITE } from '../site.config';
+// Heading level: h4 inside the dialog, h2 on the page
+const { h = 'h4' } = Astro.props;
+const H = h;
+---
+<p class="p-bio">This policy explains how {SITE.name} handles personal data when you use this page.</p><H>Data we collect</H><p class="p-bio">This page does not use a contact database, analytics tools or advertising trackers. The collaboration form opens your own e-mail program; we receive only the e-mail you choose to send.</p><H>Fonts</H><p class="p-bio">To show its typefaces, this page loads fonts from Google Fonts. Your browser therefore sends its IP address and standard request data to Google when the page opens. No cookies are set for this.</p><H>E-mail correspondence</H><p class="p-bio">We use the content of your e-mail only to reply to you and to handle your request. We do not sell or share it with third parties for marketing.</p><H>Your rights</H><p class="p-bio">Under the Turkish Personal Data Protection Law (KVKK) and the EU General Data Protection Regulation (GDPR), you may ask to access, correct or delete your personal data. Write to info at algaentia dot com.</p>

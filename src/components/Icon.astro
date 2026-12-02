@@ -1,0 +1,36 @@
+---
+// Small line icons (24 px grid, stroke follows the text colour)
+const { name, size = 24, label } = Astro.props;
+// Each icon is a list of SVG child elements
+const ICONS: Record<string, string> = {
+  // Three cells linked by signals
+  network: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5.5" r="2.5"/><circle cx="19" cy="18.5" r="2.5"/><path d="M7.3 10.9l9.4-4.3M7.3 13.1l9.4 4.3" stroke-dasharray="2 2.2"/>',
+  // Globe for the Internet of Algae
+  globe: '<circle cx="12" cy="12" r="9.5"/><path d="M12 2.5a14 14 0 0 0 0 19 14 14 0 0 0 0-19M2.5 12h19"/>',
+  // Signal trace for sensing
+  sensing: '<path d="M2 12h4l3-8 6 16 3-8h4"/>',
+  // Leaf for sustainability
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>',
+  // Linked molecules
+  molecule: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2"/><circle cx="10" cy="18" r="3"/><path d="M8.4 6.4l7.6 1.2M6.9 8.3l1.9 6.9M12.4 16.2l4.4-6.5"/>',
+  // Award medal
+  award: '<circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/><path d="m12 6.2.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/>',
+  // Culture flask
+  flask: '<path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4l-5.1-10.2a2 2 0 0 1-.2-.9V2M8.5 2h7M7 16h10"/>',
+};
+---
+<svg
+  class="icon"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  set:html={ICONS[name] ?? ''}
+/>

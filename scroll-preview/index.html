@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algaentia BioTech Labs: scroll hero preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,ital,wght@6..72,0,500;6..72,0,600;6..72,1,500&family=Manrope:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --ink: #10231a;
+    --paper: #f6f4ee;
+    --green: #2f6b1f;
+    --lime: #d4f08a;
+    --cyan: #9ee6e0;
+    --deep: #0a2a33;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "Manrope", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--deep); }
+  body { font-family: var(--sans); color: var(--ink); background: var(--paper); }
+
+  /* Scroll track: its height sets how long the hero lasts */
+  .track { position: relative; height: 560vh; background: var(--deep); }
+  /* Sticky stage that stays on screen while the track scrolls */
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* Top bar with the brand */
+  .bar {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px clamp(20px, 4vw, 56px); color: #fff;
+  }
+  .brand { font-family: var(--serif); font-weight: 600; font-size: 21px; letter-spacing: .01em; }
+  .brand span { font-family: var(--sans); font-weight: 600; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; margin-left: 10px; }
+  .bar nav { font-size: 13px; font-weight: 600; letter-spacing: .04em; opacity: .9; display: flex; gap: 26px; }
+
+  /* Text beats placed over the canvas */
+  .beat {
+    position: absolute; z-index: 2; left: clamp(20px, 6vw, 96px); right: clamp(20px, 6vw, 96px);
+    color: #fff; opacity: 0; will-change: opacity, transform; pointer-events: none;
+  }
+  .beat h1, .beat h2 { font-family: var(--serif); font-weight: 500; line-height: 1.04; letter-spacing: -.015em; text-wrap: balance; }
+  .beat h1 { font-size: clamp(36px, 5.6vw, 80px); max-width: 15ch; }
+  .beat h2 { font-size: clamp(30px, 4.2vw, 60px); max-width: 16ch; }
+  .beat p { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.55; max-width: 44ch; margin-top: 16px; opacity: .92; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; opacity: .85; margin-bottom: 18px; }
+  .b-hero { top: 22vh; text-shadow: 0 2px 30px rgba(10, 30, 40, .35); }
+  .b-under { bottom: 12vh; }
+  .b-qs { top: 13vh; max-width: 560px; }
+  .b-net { top: 13vh; }
+  .note { font-size: 12px !important; opacity: .7 !important; margin-top: 22px !important; }
+
+  /* Legend for the quorum-sensing overlay */
+  .legend {
+    position: absolute; z-index: 2; right: clamp(20px, 4vw, 56px); bottom: 4vh;
+    display: flex; gap: 20px; font-size: 12px; color: #e8f4f2; opacity: 0; pointer-events: none;
+  }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+  .legend .m i { width: 16px; background: radial-gradient(closest-side, rgba(150,226,214,.95), rgba(150,226,214,0)); }
+  .legend .t i { border: 1.5px solid #fff; }
+  .legend .a i { background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+
+  /* Scroll cue at the start */
+  .cue {
+    position: absolute; z-index: 2; left: 50%; bottom: 4vh; transform: translateX(-50%);
+    color: #fff; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; text-align: center;
+  }
+  .cue::after { content: ""; display: block; width: 1px; height: 38px; margin: 10px auto 0; background: linear-gradient(#fff, transparent); animation: cue 1.8s ease-in-out infinite; }
+  @keyframes cue { 0%, 100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
+
+  /* Progress rail on the left */
+  .rail { position: absolute; z-index: 2; left: clamp(10px, 1.6vw, 24px); top: 50%; transform: translateY(-50%); height: 120px; width: 2px; background: rgba(255,255,255,.22); }
+  .rail b { position: absolute; left: 0; top: 0; width: 2px; height: 0; background: #fff; }
+
+  /* Loading veil until the first frames are ready */
+  .veil { position: absolute; inset: 0; z-index: 4; background: var(--deep); color: #cfe4e2; display: grid; place-items: center; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; transition: opacity .6s; }
+  .veil.done { opacity: 0; pointer-events: none; }
+
+  /* Ordinary page content after the hero */
+  .after { background: var(--paper); padding: clamp(64px, 10vw, 140px) clamp(20px, 6vw, 96px); }
+  .after .eyebrow { color: var(--green); opacity: 1; }
+  .after h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.08; max-width: 22ch; }
+  .after p { max-width: 60ch; margin-top: 18px; line-height: 1.65; color: #3a4a40; }
+
+  /* Phones: smaller beats, no nav */
+  @media (max-width: 720px) {
+    .bar nav { display: none; }
+    .b-hero { top: 16vh; }
+    .b-qs, .b-net { top: auto; bottom: 7vh; }
+    .legend { left: 20px; right: auto; flex-wrap: wrap; gap: 8px 16px; top: 70px; bottom: auto; }
+    .rail { display: none; }
+  }
+
+  /* Reduced motion: no sticky scroll, one still frame with the final network */
+  @media (prefers-reduced-motion: reduce) {
+    .track { height: auto; }
+    .stage { position: relative; height: 100vh; }
+    .beat, .legend { opacity: 1 !important; transform: none !important; }
+    .b-hero, .b-under, .b-qs, .cue, .rail { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="track" id="track" aria-label="From the lake surface to an algal signalling network">
+  <div class="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+
+    <header class="bar">
+      <div class="brand">Algaentia<span>BioTech Labs</span></div>
+      <nav><span>Research</span><span>Publications</span><span>Team</span><span>Contact</span></nav>
+    </header>
+
+    <div class="beat b-hero" data-in="0" data-out=".09">
+      <div class="eyebrow">Algaentia BioTech Labs</div>
+      <h1>Engineering Communication-Aware Technologies for Living Algal Networks</h1>
+    </div>
+
+    <div class="beat b-under" data-in=".42" data-out=".56">
+      <h2>Beneath the surface, algae talk.</h2>
+      <p>Dense populations of microalgae exchange chemical signals with their neighbours.</p>
+    </div>
+
+    <div class="beat b-qs" data-in=".58" data-out=".8">
+      <div class="eyebrow">Quorum sensing</div>
+      <h2>Molecules diffuse. Neighbours respond above a threshold.</h2>
+      <p>A dense cluster releases signal molecules. They spread through the water and slowly decay. When the local concentration at another cluster crosses its threshold, that cluster switches state and starts signalling too.</p>
+    </div>
+
+    <div class="beat b-net" data-in=".84" data-out="2">
+      <div class="eyebrow">The Internet of Algae</div>
+      <h2>One signal becomes a network.</h2>
+      <p>We model these chemical links as communication channels, so living algae can be sensed, read and connected.</p>
+      <p class="note">Illustration. Real quorum sensing acts over millimetres and hours; distances and times here are scaled for display.</p>
+    </div>
+
+    <div class="legend" id="legend">
+      <span class="m"><i></i>Signal concentration</span>
+      <span class="t"><i></i>Threshold level</span>
+      <span class="a"><i></i>Responding cluster</span>
+    </div>
+
+    <div class="cue" id="cue">Scroll</div>
+    <div class="rail"><b id="rail"></b></div>
+    <div class="veil" id="veil">Loading</div>
+  </div>
+</section>
+
+<section class="after">
+  <div class="eyebrow">Research</div>
+  <h2>Communication theory for living algal systems.</h2>
+  <p>The rest of the site continues here. This preview only tests the scroll-driven hero: the dive from the lake into the water and the quorum-sensing network drawn on top of the last frame.</p>
+</section>
+
+<script>
+(() => {
+  // Frame sequence settings
+  const N = 142;                       // number of extracted frames
+  const IW = 1280, IH = 548;           // frame size in pixels
+  const src = i => `frames/f${String(i + 1).padStart(3, "0")}.jpg`;
+
+  // Scroll map: [progress, frame index] pairs; the waterline crossing (74–89) gets extra scroll length
+  const FRAME_MAP = [[0.05, 0], [0.2, 58], [0.27, 74], [0.4, 89], [0.47, 107], [0.55, 141]];
+  // Quorum-sensing phase runs over this progress window
+  const QS_START = 0.56, QS_END = 0.96;
+
+  // Algae clusters in frame pixels; w = relative population density (bigger clusters release more)
+  const CLUSTERS = [
+    { x: 690, y: 272, r: 34, w: 1.2 },  // centre, the first sender
+    { x: 562, y: 188, r: 24, w: 0.8 },  // top small
+    { x: 855, y: 245, r: 24, w: 0.8 },  // right small
+    { x: 672, y: 398, r: 22, w: 1.0 },  // lower mid
+    { x: 545, y: 432, r: 22, w: 0.8 },  // lower centre small
+    { x: 968, y: 352, r: 52, w: 1.4 },  // right big
+    { x: 1110, y: 205, r: 46, w: 1.1 }, // upper right
+    { x: 270, y: 430, r: 52, w: 1.4 },  // lower left big
+    { x: 215, y: 240, r: 56, w: 1.4 },  // upper left big
+  ];
+
+  // Diffusion model in display units: puff concentration c = w·Q/(4πDτ)·exp(−r²/4Dτ)·exp(−δτ)
+  const D = 22000;       // diffusion coefficient (px² per unit time)
+  const DELTA = 0.7;     // decay rate of the signal molecules
+  const Q = 1;           // molecules released per unit density
+  const THETA = Q / (Math.PI * 245 * 245 * Math.E) * 0.95;  // threshold: one average puff reaches it at about 245 px
+  const PUFF_GAP = 0.2; // a responding cluster releases a second puff after this delay
+
+  // Concentration at point (x, y) and time t from every puff released before t
+  function conc(x, y, t, act) {
+    let c = 0;
+    CLUSTERS.forEach((k, i) => {
+      if (act[i] === Infinity) return;
+      for (const t0 of [act[i], act[i] + PUFF_GAP]) {
+        const tau = t - t0;
+        if (tau <= 1e-4) continue;
+        const r2 = (x - k.x) ** 2 + (y - k.y) ** 2;
+        c += k.w * Q / (4 * Math.PI * D * tau) * Math.exp(-r2 / (4 * D * tau)) * Math.exp(-DELTA * tau);
+      }
+    });
+    return c;
+  }
+
+  // Precompute when each cluster crosses its threshold and which sender pushed it over
+  const act = CLUSTERS.map(() => Infinity);
+  const parent = CLUSTERS.map(() => -1);
+  act[0] = 0.02;
+  for (let t = 0.02; t <= 1; t += 0.002) {
+    CLUSTERS.forEach((k, i) => {
+      if (act[i] !== Infinity) return;
+      if (conc(k.x, k.y, t, act) >= THETA) {
+        act[i] = t;
+        // The sender with the largest share at this moment becomes the link's source
+        let best = -1, bestC = 0;
+        CLUSTERS.forEach((s, j) => {
+          if (j === i || act[j] === Infinity || act[j] >= t) return;
+          const one = act.map((a, m) => (m === j ? a : Infinity));
+          const cj = conc(k.x, k.y, t, one);
+          if (cj > bestC) { bestC = cj; best = j; }
+        });
+        parent[i] = best;
+      }
+    });
+  }
+  window.__qs = { act, parent, THETA };  // exposed for inspection
+
+  // Each puff is drawn as a soft cloud made of a few overlapping lumps, so its edge is irregular
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
+  const puffs = [];
+  CLUSTERS.forEach((k, i) => {
+    [0, PUFF_GAP].forEach(lag => {
+      // Lump offsets and sizes are in units of the cloud width σ
+      const lumps = Array.from({ length: 5 }, (_, n) => ({
+        gx: n === 0 ? 0 : gauss() * 0.45, gy: n === 0 ? 0 : gauss() * 0.35,
+        rf: 0.8 + rnd() * 0.5, ph: rnd() * 6.28,
+      }));
+      puffs.push({ i, lag, lumps });
+    });
+  });
+
+  // Canvas and frame loading
+  const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+  // Offscreen layer for the soft signal clouds
+  const cloud = document.createElement("canvas"), cctx = cloud.getContext("2d");
+  const frames = new Array(N);
+  let loaded = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const order = reduce ? [N - 1] : [0, N - 1, ...Array.from({ length: N }, (_, i) => i)];
+  order.forEach(i => {
+    if (frames[i]) return;
+    const im = new Image();
+    im.src = src(i);
+    im.onload = () => { frames[i] = im; loaded++; if (i === 0 || reduce) document.getElementById("veil").classList.add("done"); };
+    frames[i] = null;
+  });
+
+  // Pick the nearest frame that has loaded
+  function frameAt(idx) {
+    for (let d = 0; d < N; d++) {
+      if (frames[idx - d]) return frames[idx - d];
+      if (frames[idx + d]) return frames[idx + d];
+    }
+    return null;
+  }
+
+  // Map scroll progress to a fractional frame index
+  function frameIndex(p) {
+    if (p <= FRAME_MAP[0][0]) return 0;
+    for (let k = 1; k < FRAME_MAP.length; k++) {
+      const [p0, f0] = FRAME_MAP[k - 1], [p1, f1] = FRAME_MAP[k];
+      if (p <= p1) return f0 + (f1 - f0) * (p - p0) / (p1 - p0);
+    }
+    return N - 1;
+  }
+
+  // Cover-fit the frame; on portrait screens keep about half of the width so the clusters stay in view
+  let W = 0, H = 0, DPR = 1, view = { s: 1, ox: 0, oy: 0 };
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  }
+  function fit(zoom) {
+    const portrait = H > W;
+    let s = Math.max(W / IW, H / IH);
+    if (portrait) s = W / (IW * 0.5);
+    s *= zoom;
+    // Centre horizontally on the cluster field and vertically on the frame
+    const cx = portrait ? IW * 0.52 : IW / 2;
+    // Phones: sit the frame in the upper part so the text has room below it
+    const cy = portrait ? H * 0.38 : H / 2;
+    view = { s, ox: W / 2 - cx * s, oy: cy - IH / 2 * s };
+  }
+
+  // Smoothstep helper for fades
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const smooth = (a, b, v) => { const x = clamp((v - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+
+  // Draw one frame plus the overlay
+  function draw(p, now) {
+    const fi = frameIndex(p);
+    const qsT = reduce ? 1 : clamp((p - QS_START) / (QS_END - QS_START), 0, 1);
+    // Slow push-in during the network phase
+    fit(1 + 0.05 * smooth(QS_START, 1, p));
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.fillStyle = "#0a2a33"; ctx.fillRect(0, 0, W, H);
+
+    // Blend two neighbouring frames for smoother scrubbing
+    const a = frameAt(Math.floor(fi)), b = frameAt(Math.min(N - 1, Math.ceil(fi)));
+    const drawImg = (im, alpha) => { if (!im) return; ctx.globalAlpha = alpha; ctx.drawImage(im, view.ox, view.oy, IW * view.s, IH * view.s); };
+    drawImg(reduce ? frameAt(N - 1) : a, 1);
+    if (!reduce && b && b !== a) drawImg(b, fi - Math.floor(fi));
+    ctx.globalAlpha = 1;
+
+    // Portrait screens: fade the frame edges into the background colour
+    if (H > W) {
+      const top = view.oy, bot = view.oy + IH * view.s;
+      let g = ctx.createLinearGradient(0, top, 0, top + 60); g.addColorStop(0, "#0a2a33"); g.addColorStop(1, "rgba(10,42,51,0)");
+      ctx.fillStyle = g; ctx.fillRect(0, top - 1, W, 61);
+      g = ctx.createLinearGradient(0, bot - 60, 0, bot); g.addColorStop(0, "rgba(10,42,51,0)"); g.addColorStop(1, "#0a2a33");
+      ctx.fillStyle = g; ctx.fillRect(0, bot - 60, W, 61);
+    }
+
+    // Darken slightly under the text beats in the water phases
+    const shade = 0.28 * smooth(0.4, 0.5, p);
+    if (shade > 0) { ctx.fillStyle = `rgba(4,20,26,${shade})`; ctx.fillRect(0, 0, W, H); }
+
+    if (qsT > 0) drawQS(qsT, now);
+
+    // Scrim behind the text column so molecules do not cross the copy
+    const scrim = smooth(0.4, 0.5, p);
+    if (scrim > 0) {
+      const g = W > H ? ctx.createLinearGradient(0, 0, W * 0.6, 0) : ctx.createLinearGradient(0, H, 0, H * 0.45);
+      g.addColorStop(0, `rgba(4,20,26,${0.62 * scrim})`); g.addColorStop(1, "rgba(4,20,26,0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // Quorum-sensing overlay at simulation time t (0..1)
+  function drawQS(t, now) {
+    const { s, ox, oy } = view;
+    const X = x => ox + x * s, Y = y => oy + y * s;
+    const fadeIn = smooth(0, 0.04, t);
+    const wob = now / 1000;
+
+    // Links: drawn once a receiver crosses its threshold, from the sender that pushed it over
+    ctx.lineCap = "round";
+    CLUSTERS.forEach((k, i) => {
+      const j = parent[i];
+      if (j < 0 || t < act[i]) return;
+      const g = smooth(act[i], act[i] + 0.06, t);
+      const s0 = CLUSTERS[j];
+      const ex = s0.x + (k.x - s0.x) * g, ey = s0.y + (k.y - s0.y) * g;
+      ctx.strokeStyle = `rgba(212,240,138,${(0.5 + 0.35 * smooth(0.8, 1, t)) * fadeIn})`;
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath(); ctx.moveTo(X(s0.x), Y(s0.y)); ctx.lineTo(X(ex), Y(ey)); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    // Signal clouds: width grows as σ = √(2Dτ); brightness falls as the cloud spreads and decays.
+    // Drawn on a quarter-size layer and scaled up, since the clouds are soft anyway.
+    const Q4 = 4;
+    if (cloud.width !== Math.ceil(W / Q4) || cloud.height !== Math.ceil(H / Q4)) { cloud.width = Math.ceil(W / Q4); cloud.height = Math.ceil(H / Q4); }
+    cctx.clearRect(0, 0, cloud.width, cloud.height);
+    cctx.globalCompositeOperation = "lighter";
+    const endFade = 1 - smooth(0.82, 1, t);
+    let any = false;
+    puffs.forEach(pf => {
+      const k = CLUSTERS[pf.i];
+      const tau = t - (act[pf.i] + pf.lag);
+      if (tau <= 0) return;
+      const sig = Math.sqrt(2 * D * tau);
+      const life = Math.exp(-DELTA * tau) * smooth(0, 0.04, tau) * (1 - smooth(0.9, 1.5, tau));
+      // Peak level drops roughly as 1/σ so a wide cloud reads as thinner
+      const a = 0.05 * k.w * life * Math.min(1, 55 / sig) * fadeIn * endFade;
+      if (a < 0.003) return;
+      any = true;
+      pf.lumps.forEach(l => {
+        // Slow drift so the cloud does not look frozen when scrolling stops
+        const dx = l.gx + 0.06 * Math.sin(wob * 0.5 + l.ph), dy = l.gy + 0.06 * Math.cos(wob * 0.4 + l.ph);
+        const cx = X(k.x + dx * sig) / Q4, cy = Y(k.y + dy * sig) / Q4;
+        const R = 2.1 * sig * l.rf * s / Q4;
+        const g = cctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+        g.addColorStop(0, `rgba(150,226,214,${a})`);
+        g.addColorStop(0.4, `rgba(150,226,214,${a * 0.7})`);
+        g.addColorStop(0.72, `rgba(150,226,214,${a * 0.25})`);
+        g.addColorStop(1, "rgba(150,226,214,0)");
+        cctx.fillStyle = g;
+        cctx.beginPath(); cctx.arc(cx, cy, R, 0, 6.283); cctx.fill();
+      });
+    });
+    if (any) {
+      ctx.globalCompositeOperation = "screen";
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(cloud, 0, 0, cloud.width * Q4, cloud.height * Q4);
+      ctx.globalCompositeOperation = "source-over";
+    }
+
+    // Clusters: a threshold ring fills with local concentration, then the cluster lights up
+    CLUSTERS.forEach((k, i) => {
+      const on = t >= act[i];
+      const level = on ? 1 : clamp(conc(k.x, k.y, t, act) / THETA, 0, 1);
+      const cx = X(k.x), cy = Y(k.y), R = (k.r + 8) * s;
+      // Faint full ring shows the threshold
+      ctx.strokeStyle = `rgba(255,255,255,${(on ? 0.3 : 0.12) * fadeIn})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+      // Filled arc shows how close the local level is to the threshold
+      if (level > 0.01) {
+        ctx.strokeStyle = on ? `rgba(212,240,138,${0.95 * fadeIn})` : `rgba(255,255,255,${0.85 * fadeIn})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + level * 6.283); ctx.stroke();
+      }
+      // Glow once the cluster has switched state, with a short flash at the moment it switches
+      if (on) {
+        const since = t - act[i];
+        const flash = 1 - smooth(0, 0.08, since);
+        const breathe = 0.85 + 0.15 * Math.sin(wob * 2 + i);
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * (1.6 + flash * 1.2));
+        g.addColorStop(0, `rgba(212,240,138,${(0.42 * breathe + 0.4 * flash) * fadeIn})`);
+        g.addColorStop(1, "rgba(212,240,138,0)");
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(cx, cy, R * (1.6 + flash * 1.2), 0, 6.283); ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+      }
+    });
+  }
+
+  // Fade text beats in and out by scroll progress
+  const beats = [...document.querySelectorAll(".beat")].map(el => ({ el, a: +el.dataset.in, b: +el.dataset.out }));
+  const legend = document.getElementById("legend"), cue = document.getElementById("cue"), rail = document.getElementById("rail");
+  function updateText(p) {
+    beats.forEach(({ el, a, b }) => {
+      const o = a === 0 ? 1 - smooth(b - 0.04, b, p) : smooth(a, a + 0.03, p) * (1 - smooth(b - 0.03, b, p));
+      el.style.opacity = o.toFixed(3);
+      el.style.transform = `translateY(${((1 - o) * 14).toFixed(1)}px)`;
+    });
+    legend.style.opacity = (smooth(0.58, 0.62, p) * (1 - smooth(0.82, 0.86, p))).toFixed(3);
+    cue.style.opacity = (1 - smooth(0.01, 0.04, p)).toFixed(3);
+    rail.style.height = `${(p * 100).toFixed(1)}%`;
+  }
+
+  // Scroll progress inside the track, eased toward the target for a smooth feel
+  const track = document.getElementById("track");
+  let target = 0, cur = 0;
+  function readScroll() {
+    const r = track.getBoundingClientRect();
+    target = clamp(-r.top / (r.height - innerHeight), 0, 1);
+  }
+  function loop(now) {
+    cur += (target - cur) * 0.14;
+    if (Math.abs(target - cur) < 1e-4) cur = target;
+    // Allow ?p=0.7 in the URL to freeze a given progress for checks
+    const p = forced ?? cur;
+    draw(p, now);
+    if (!reduce) updateText(p);
+    requestAnimationFrame(loop);
+  }
+  const qp = new URLSearchParams(location.search).get("p");
+  const forced = qp === null ? null : +qp;
+  if (forced !== null) document.getElementById("veil").remove();
+
+  addEventListener("scroll", readScroll, { passive: true });
+  addEventListener("resize", () => { resize(); readScroll(); });
+  resize(); readScroll();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
