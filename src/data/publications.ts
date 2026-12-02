@@ -47,6 +47,8 @@ export const PUBLICATIONS = [
       'IEEE Transactions on Molecular, Biological, and Multi-Scale Communications, vol. 11, no. 4, pp. 468–481, Dec. 2025',
     year: 2025,
     doi: '10.1109/TMBMC.2025.3615926',
+    // Figure from the paper, shown under the finding
+    fig: { src: '/papers/algae-comm-fig.jpg', w: 820, h: 770, alt: 'Circular diagram of macroalgae and microalgae taking in CO2 and nitrogen to make proteins, lipids, pigments and other products, ringed by applications: biofuel, energy, food packaging, tissue engineering, bioceramics, textiles, climate regulation, air purification and sustainable architecture.', credit: 'Figure from the paper. © IEEE.' },
     // One-sentence finding shown under the title
     finding: 'Reviews chemical, optical, electrical and physical signaling in algae and sets out open problems, from decoding the algal interactome to biohybrid interfaces.',
     url: 'https://doi.org/10.1109/TMBMC.2025.3615926',
