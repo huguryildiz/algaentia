@@ -66,6 +66,8 @@ const year = new Date().getFullYear();
     <script type="application/ld+json" set:html={JSON.stringify(org)} />
     <!-- Consent defaults run first; Tag Manager loads only after analytics cookies are accepted -->
     <script is:inline set:html={`window.GTM_ID=${JSON.stringify(SITE.gtm)};\n${consentJs}`} />
+    <!-- GoatCounter page-view counter; sets no cookies, so it does not wait for consent -->
+    {SITE.goatcounter && <script is:inline async data-goatcounter={`https://${SITE.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
   </head>
   <body>
     {home

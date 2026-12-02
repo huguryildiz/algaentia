@@ -13,6 +13,8 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/company/algaentia/',
   // Google Tag Manager container; it loads only after the visitor accepts analytics cookies
   gtm: 'GTM-MM7QZKPP',
+  // GoatCounter site code (https://<code>.goatcounter.com); cookieless, so it loads without consent; empty turns it off
+  goatcounter: 'algaentia',
   // Other public social media accounts
   social: {
     instagram: 'https://www.instagram.com/algaentia/',
