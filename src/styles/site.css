@@ -225,6 +225,11 @@
   .chips { display: flex; flex-wrap: wrap; gap: .3rem .9rem; list-style: none; padding: 0; margin: .4rem 0 0; color: var(--muted); }
   .chips li + li::before { content: "\00B7"; margin-right: .9rem; color: var(--leaf); }
   .sub { font-size: 1.1rem; margin: 2.5rem 0 0; }
+  /* Scope note under the research areas: left accent bar, muted text */
+  .scope { margin: 3rem 0 0; padding: 1.4rem 1.6rem; border-left: 3px solid var(--leaf); background: var(--band); border-radius: 0 16px 16px 0; max-width: 78ch; }
+  .scope-h { font-size: 1.1rem; margin: 0 0 .6rem; }
+  .scope p { margin: 0 0 .6rem; color: var(--muted); }
+  .scope p:last-child { margin-bottom: 0; }
 
   /* Vision: small label left, statement right */
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 3rem; align-items: start; }
@@ -454,6 +459,9 @@
   .lurl img { width: 14px; height: 14px; margin-right: .45rem; vertical-align: -2px; }
   .lab-eyebrow { margin: 0 0 .6rem; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #5fe0a8; }
   .lab .lead { color: #b8ccc8; margin: 0 0 1.2rem; }
+  /* Lab tagline under the title and closing line under the preview */
+  .lab-tag { margin: 0 0 1rem; font-family: var(--display); font-style: italic; font-size: 1.25rem; color: #e6f4ee; }
+  .lab-close { margin: 2.2rem 0 0; text-align: center; font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.8rem); color: #e6f4ee; }
   .lab-head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: end; margin-bottom: 2.5rem; }
   @media (max-width: 860px) { .lab-head { grid-template-columns: 1fr; gap: 1rem; } }
   .chans { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }

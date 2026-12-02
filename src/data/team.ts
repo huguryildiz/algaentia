@@ -19,15 +19,23 @@ export const TEAM = [
   {
     name: 'Eyüp İlker Saygılı',
     // Card summary: institution. Research areas. IEEE grade (if any).
-    summary: 'SANKO University. Algae and marine nanomaterials, the blue bioeconomy, DNA damage and repair.',
+    summary: 'SANKO University. Medical biochemistry, molecular medicine, marine biotechnology, DNA damage and repair.',
     title: 'Prof.',
     role: 'Co-Founder',
     // Founder's area of expertise
-    focus: 'Biochemistry and marine nanomaterials',
+    focus: 'Biochemistry, molecular and algal biotechnology',
     // ORCID iD, linked from the card and the profile
     orcid: '0000-0002-0102-4237',
     photo: '/team/saygili.jpg',
-    bio: [`Prof. Eyüp İlker Saygılı ${FOUNDER}`, 'Eyüp İlker Saygılı received the B.S., M.Sc., and Ph.D. degrees in medicine from Istanbul University in 1995, 1998, and 2004, respectively. Since 2014, he has been a Professor at SANKO University, Gaziantep, Türkiye, where he is with the Department of Biochemistry, School of Medicine, and the Department of Molecular Medicine, Graduate Education Institute. He co-founded QuantumAlgae Labs, Türkiye, in January 2025. His research interests are in algae and marine nanomaterials, the blue bioeconomy, and DNA damage and repair.'],
+    bio: [
+      'Prof. Eyüp İlker Saygılı is a Professor of Medical Biochemistry at SANKO University, Türkiye, and a Co-Founder of Algaentia BioTech Labs, a non-profit, interdisciplinary research and biotechnology innovation initiative operating across Türkiye and the United States.',
+      'He completed his undergraduate studies in Medical Biological Sciences (1991–1995), followed by his M.Sc. (1995–1997) and Ph.D. (1997–2004) in Medical Biochemistry at Cerrahpaşa Faculty of Medicine, Istanbul University.',
+      'After serving as an Assistant and Associate Professor at Gaziantep University (2004–2014), he joined SANKO University as the Founding Chair of the Department of Medical Biochemistry in 2014 and became a Full Professor in 2016.',
+      'In January 2025, he co-founded QuantumAlgae Labs, which subsequently evolved into Algaentia BioTech Labs.',
+      'His research interests include molecular medicine, DNA damage and repair, marine biotechnology, algae-derived nanomaterials, biological communication, and the blue bioeconomy. His collaborative research on Algae Communication and the Internet of Algae integrates biochemistry, biological information processing, and communication-theoretic modeling.',
+      'He serves on the Editorial Reviewer Board of Biomedical Engineering and Computational Biology (SAGE).',
+      'His scientific vision is to bridge fundamental biological discovery with engineering and technological innovation for human health and environmental sustainability.',
+    ],
   },
   {
     name: 'Bige Deniz Ünlütürk',

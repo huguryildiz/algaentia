@@ -131,6 +131,13 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     </div>
     <h3 class="sub">Topics under development</h3>
     <ul class="chips">{EMERGING.map((t) => <li>{t}</li>)}</ul>
+    <!-- Scope note: what the models claim and what still needs experiments -->
+    <div class="scope rise">
+      <h3 class="scope-h">Scientific scope and validation</h3>
+      <p>Algaentia BioTech Labs investigates established biological signalling phenomena alongside theoretically proposed communication pathways in algal systems.</p>
+      <p>Our communication-theoretic frameworks provide testable models for molecular, electrical, and optical signalling. These models do not, by themselves, establish that every proposed channel functions as an evolved intercellular communication mechanism.</p>
+      <p>Experimental validation is central to distinguishing biological signalling, environmental responses, and engineered communication capabilities.</p>
+    </div>
   </div>
 </section>
 
@@ -139,6 +146,10 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     <div class="lab-head rise">
       <div><p class="lab-eyebrow">Interactive</p><div class="lab-title"><img class="lab-icon" src="/lab/lab-icon.svg" alt="" width="52" height="52"><h2>Internet of Algae Lab</h2></div></div>
       <div>
+        <p class="lab-tag">Exploring Living Networks. Decoding Biological Communication.</p>
+        <p class="lead">The Internet of Algae Lab is an interactive scientific research platform developed by Algaentia BioTech Labs to explore how algae generate, exchange, and process biological information.</p>
+        <p class="lead">By integrating biochemistry, algal biotechnology, molecular communication theory, and mathematical modeling, the platform provides an interactive environment for investigating the communication dynamics of living algal networks.</p>
+        <p class="lead">Our approach aims to bridge fundamental biological discovery, computational modeling, and future experimental validation, establishing scientific foundations for biological digital twins, communication-aware biotechnologies, and sustainable innovation.</p>
         <p class="lead">The channel models from our IEEE TMBMC paper and the multiplexing scheme from our ACM NanoCom paper, running live. Press Start to watch molecules, voltage pulses and photons travel from a transmitting cell to a receiving cell. Change distance, diffusion and wind, and see attenuation and delay respond.</p>
         <ul class="chans"><li>Quorum sensing</li><li>VOC &#183; airborne</li><li>Electrical &#183; cable</li><li>Optical &#183; bioluminescence</li><li>MTDM &#183; multiplexing</li></ul>
       </div>
@@ -147,6 +158,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
       <div class="lchrome"><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span><span class="lurl"><img src="/lab/lab-favicon.svg" alt="" width="14" height="14">internet-of-algae-lab.vercel.app</span><a class="lopen" href="https://internet-of-algae-lab.vercel.app/" target="_blank" rel="noopener">Open full lab <span aria-hidden="true">&#8599;</span></a></div>
       <div class="lscreen"><img src="/lab/lab-preview.jpg" alt="Preview of the Internet of Algae Lab with channel tabs and simulation controls" width="1440" height="900" loading="lazy"><a class="launch" href="https://internet-of-algae-lab.vercel.app/" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span>Launch live lab <span aria-hidden="true">&#8599;</span></span></a></div>
     </div>
+    <p class="lab-close rise">From Biological Signals to Digital Intelligence.</p>
   </div>
 </section>
 
@@ -187,8 +199,8 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 
 <section class="band tint" id="team">
   <div class="wrap">
-    <h2 class="rise">The people behind Algaentia</h2>
-    <p class="lead">A non-profit, interdisciplinary research and biotechnology innovation initiative operating across T&#252;rkiye and the United States.</p>
+    <h2 class="rise">Founding Scientific Team</h2>
+    <p class="lead">Bringing together expertise in molecular biochemistry, algal biotechnology, bio-nano communications, artificial intelligence, and digital twins to advance communication-aware biological systems. A non-profit, interdisciplinary research and biotechnology innovation initiative operating across T&#252;rkiye and the United States.</p>
     <ul class="team">
       {TEAM.map((m, i) => (
         <li class="rise"><button class="mcard" type="button" data-open={`p-${i}`} aria-haspopup="dialog"><span class="mphoto" data-photo><img src={m.photo} alt="" width="320" height="320" loading="lazy"></span><span class="mtext"><span class="mname">{fullName(m)}</span> <span class="mrole">{m.role} · {m.focus}</span> <span class="msum">{m.summary}</span> <span class="mmore">View profile <span aria-hidden="true">+</span></span></span></button><a class="orcid-badge" href={`https://orcid.org/${m.orcid}`} target="_blank" rel="noopener" aria-label={`ORCID profile of ${fullName(m)}`}><Orcid /></a></li>
