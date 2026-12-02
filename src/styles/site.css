@@ -635,3 +635,17 @@
     .rise, .rise.pre { transform: none; transition: none; }
     h2.rise, h2.rise.pre { -webkit-mask: none; mask: none; }
   }
+
+  /* Cookie consent banner: floating card at the bottom, equal-weight Accept and Decline */
+  .consent { position: fixed; z-index: 60; left: 50%; bottom: 1rem; transform: translateX(-50%); width: min(920px, calc(100% - 2rem)); display: flex; align-items: center; gap: 1.2rem 1.6rem; padding: 1.1rem 1.3rem 1.1rem 1.5rem; border-radius: 20px; background: var(--deep); color: var(--deep-ink); box-shadow: 0 24px 60px -24px rgba(13,27,74,.7); border: 1px solid rgba(255,255,255,.12); }
+  .consent[hidden] { display: none; }
+  .consent-t { margin: 0; font-size: .92rem; line-height: 1.55; }
+  .consent-t b { display: block; color: #ffffff; font-family: var(--display); font-size: 1.1rem; margin-bottom: .2rem; }
+  .consent-t a { color: #b9e59a; font-weight: 700; }
+  .consent-a { display: flex; gap: .6rem; flex: none; }
+  .consent-b { font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; padding: .65rem 1.3rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #ffffff; transition: background .3s, color .3s, border-color .3s; }
+  .consent:focus { outline: none; }
+  .consent-b:hover { background: #b9e59a; color: var(--deep); border-color: #b9e59a; }
+  .consent-b:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+  @media (max-width: 640px) { .consent { flex-direction: column; align-items: stretch; bottom: .6rem; } .consent-a .consent-b { flex: 1; } }
+  @media (prefers-reduced-motion: reduce) { .consent-b { transition: none; } }

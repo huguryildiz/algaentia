@@ -11,6 +11,8 @@ export const SITE = {
   formEndpoint: '',
   // Public LinkedIn company page
   linkedin: 'https://www.linkedin.com/company/algaentia/',
+  // Google Tag Manager container; it loads only after the visitor accepts analytics cookies
+  gtm: 'GTM-MM7QZKPP',
   // Other public social media accounts
   social: {
     instagram: 'https://www.instagram.com/algaentia/',

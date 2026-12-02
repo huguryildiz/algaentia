@@ -4,6 +4,7 @@ import '../styles/fonts.css';
 import '../styles/site.css';
 import { SITE } from '../site.config';
 import menuJs from '../scripts/menu.js?raw';
+import consentJs from '../scripts/consent.js?raw';
 import Social from '../components/Social.astro';
 
 // home: true on the one-page home, false on the legal pages (links then point back to the home page)
@@ -63,6 +64,8 @@ const year = new Date().getFullYear();
     <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <!-- Consent defaults run first; Tag Manager loads only after analytics cookies are accepted -->
+    <script is:inline set:html={`window.GTM_ID=${JSON.stringify(SITE.gtm)};\n${consentJs}`} />
   </head>
   <body>
     {home
@@ -91,11 +94,17 @@ const year = new Date().getFullYear();
     <footer>
       <div class="wrap foot">
         <span class="fbrand"><img src="/mark-sm.png" alt="" width="44" height="36"><span><b>{SITE.name}</b><br>Decoding Nature’s Communication. Engineering a Sustainable Future.</span></span>
-        <ul class="flinks-f"><li><a href={to('publications')}>Publications</a></li><li><a href={to('contact')}>Contact</a></li><li><button type="button" data-open="privacy" aria-haspopup="dialog">Privacy</button></li></ul>
+        <ul class="flinks-f"><li><a href={to('publications')}>Publications</a></li><li><a href={to('contact')}>Contact</a></li><li><button type="button" data-open="privacy" aria-haspopup="dialog">Privacy</button></li><li><button type="button" data-consent-open>Cookie settings</button></li></ul>
         <Social class="fsocial" />
         <span>© {year} {SITE.name}. All rights reserved.</span>
       </div>
     </footer>
+
+    <!-- Cookie consent banner; hidden until the visitor has to choose or opens Cookie settings -->
+    <div class="consent" id="consent" role="region" aria-label="Cookie consent" tabindex="-1" hidden>
+      <p class="consent-t"><b>Analytics cookies</b>We would like to use Google Analytics cookies to understand how visitors use this site. They are set only if you accept, and you can change your choice at any time under Cookie settings. <a href="/privacy/">Privacy Policy</a></p>
+      <div class="consent-a"><button type="button" class="consent-b" data-consent="decline">Decline</button><button type="button" class="consent-b" data-consent="accept">Accept</button></div>
+    </div>
 
     <!-- Page scripts first, then the shared phone menu -->
     <slot name="scripts" />
