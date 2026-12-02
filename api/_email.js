@@ -79,3 +79,56 @@ export function inquiryEmail(f) {
     '</td></tr>' +
     '</table></td></tr></table></body></html>';
 }
+
+// Confirmation sent to the visitor; it repeats only checked values, never free text,
+// so the form cannot be used to send someone else arbitrary content from our domain
+export function confirmEmail(f, contact) {
+  // Hidden preview text shown in the inbox list
+  const pre = 'We have received your message and will get back to you soon.';
+  // Summary rows: both values come from fixed lists in contact.js
+  const rows = [['Nature of inquiry', esc(f.inquiry)]];
+  if (f.area) rows.push(['Area of interest', esc(f.area)]);
+
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>We have received your message</title>' +
+    // Small-screen tweaks for clients that read <style>
+    '<style>@media (max-width:620px){.card{width:100%!important;border-radius:0!important}.pad{padding-left:24px!important;padding-right:24px!important}.h1{font-size:26px!important}}</style>' +
+    '</head><body style="margin:0;padding:0;background:' + C.bg + ';-webkit-text-size-adjust:100%;">' +
+    // Inbox preview text, hidden in the body
+    '<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">' + pre + '</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + C.bg + ';"><tr><td align="center" style="padding:32px 12px;">' +
+    // Card
+    '<table role="presentation" class="card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid ' + C.line + ';">' +
+    // Gradient accent line
+    '<tr><td style="height:4px;line-height:4px;font-size:0;background:' + C.leaf + ';background-image:linear-gradient(90deg,#2b8fd6,' + C.leaf + ');">&nbsp;</td></tr>' +
+    // Header: logo and brand name
+    '<tr><td class="pad" style="padding:28px 40px 24px;">' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
+    '<td style="vertical-align:middle;padding-right:14px;"><img src="' + SITE + '/mark.png" width="48" height="38" alt="Algaentia" style="display:block;border:0;width:48px;height:38px;"></td>' +
+    '<td style="vertical-align:middle;font:600 18px/1.2 ' + SERIF + ';color:' + C.deep + ';">Algaentia <span style="font-weight:400;color:' + C.muted + ';">BioTech Labs</span></td>' +
+    '</tr></table></td></tr>' +
+    // Hero band
+    '<tr><td class="pad" style="padding:40px 40px 38px;background:' + C.deep + ';background-image:linear-gradient(135deg,' + C.deep + ' 0%,' + C.navy + ' 100%);">' +
+    '<div style="font:700 11px/1 ' + SANS + ';letter-spacing:.16em;text-transform:uppercase;color:' + C.leaf + ';margin:0 0 14px;">Message received</div>' +
+    '<div class="h1" style="font:400 30px/1.2 ' + SERIF + ';color:#ffffff;margin:0;">Thank you for getting in touch.</div>' +
+    '</td></tr>' +
+    // Body text
+    '<tr><td class="pad" style="padding:36px 40px 8px;font:400 16px/1.7 ' + SANS + ';color:' + C.ink + ';">' +
+    '<p style="margin:0 0 16px;">We have received your message through the contact form, and it is now with our research team.</p>' +
+    '<p style="margin:0;">A member of the team will reply to you directly. If you would like to add anything in the meantime, write to <a href="mailto:' + contact + '" style="color:' + C.navy + ';font-weight:600;">' + contact + '</a>.</p>' +
+    '</td></tr>' +
+    // Summary of the checked fields
+    '<tr><td class="pad" style="padding:30px 40px 36px;">' +
+    '<div style="font:700 11px/1 ' + SANS + ';letter-spacing:.16em;text-transform:uppercase;color:' + C.green + ';margin:0 0 4px;">Your inquiry</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows.map(([k, v], i) => row(k, v, i === rows.length - 1)).join('') + '</table>' +
+    '</td></tr>' +
+    // Sign-off
+    '<tr><td class="pad" style="padding:0 40px 36px;font:400 16px/1.6 ' + SANS + ';color:' + C.ink + ';">' +
+    'Kind regards,<br><span style="font:600 17px/1.6 ' + SERIF + ';color:' + C.deep + ';">The Algaentia BioTech Labs team</span>' +
+    '</td></tr>' +
+    // Footer: why this was sent and what to do if it was not you
+    '<tr><td class="pad" style="padding:22px 40px;background:' + C.band + ';border-top:1px solid ' + C.line + ';font:400 12px/1.6 ' + SANS + ';color:' + C.muted + ';">' +
+    'You received this e-mail because this address was entered in the contact form on <a href="' + SITE + '" style="color:' + C.navy + ';text-decoration:none;font-weight:600;">algaentia.com</a>. If you did not send a message, you can ignore it.' +
+    '</td></tr>' +
+    '</table></td></tr></table></body></html>';
+}
