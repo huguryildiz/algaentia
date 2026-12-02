@@ -8,7 +8,7 @@
 
 Algal communication, the Internet of Algae, publications, an interactive lab, team, and collaboration.
 
-[![Astro](https://img.shields.io/badge/Astro-5-12314E?style=flat-square&logo=astro&logoColor=white)](https://astro.build) [![Node.js](https://img.shields.io/badge/Node.js-22-12314E?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org) [![Internet of Algae Lab](https://img.shields.io/badge/Internet%20of%20Algae-Lab-3F8F2A?style=flat-square&logo=vercel&logoColor=white)](https://internet-of-algae-lab.vercel.app/) [![algaentia.vercel.app](https://img.shields.io/badge/algaentia.vercel.app-LIVE-E09A6A?style=flat-square&labelColor=2b2b2b&logo=googlechrome&logoColor=white)](https://algaentia.vercel.app)
+[![Astro](https://img.shields.io/badge/Astro-5-12314E?style=flat-square&logo=astro&logoColor=white)](https://astro.build) [![Node.js](https://img.shields.io/badge/Node.js-22-12314E?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org) [![algaentia.com](https://img.shields.io/badge/algaentia.com-LIVE-E09A6A?style=flat-square&labelColor=2b2b2b&logo=googlechrome&logoColor=white)](https://algaentia.com)
 
 </div>
 
@@ -21,7 +21,7 @@ communication theory. It presents the research areas, the published papers, an
 interactive simulation lab, news, the founding team, and a collaboration form.
 
 The website is a single scrolling page built with Astro and served as static
-HTML. It is live at [algaentia.vercel.app](https://algaentia.vercel.app);
+HTML. It is live at [algaentia.com](https://algaentia.com);
 Vercel rebuilds and redeploys it on every push to `main`. A scroll-driven hero
 opens the page: it follows a lake surface down to algae that signal to each
 other through quorum sensing.
