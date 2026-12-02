@@ -128,7 +128,11 @@
     };
     // First load: first and last frame, then every 16th as a coarse fallback
     if (reduce) request(N - 1);
-    else { request(0); request(N - 1); for (let i = 16; i < N - 1; i += 16) request(i); }
+    else {
+      request(0); request(N - 1);
+      // Then fill the gaps in the background, coarse to fine, so the first scroll finds frames ready
+      for (const step of [16, 8, 4, 2, 1]) for (let i = step; i < N - 1; i += step) request(i);
+    }
     pump();
     // Later loads follow the scroll: frames within 12 of the current one
     const prefetch = (fi) => {
