@@ -492,8 +492,8 @@
   /* Paper-count pill in the top-right corner */
   .rpill { position: absolute; top: 1.6rem; right: 1.6rem; display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .95rem .45rem .7rem; border-radius: 999px; background: #fff; color: var(--head); font-size: .85rem; font-weight: 700; box-shadow: 0 10px 24px -12px rgba(0,0,0,.45); }
   .rpill-ico { color: var(--lagoon); font-size: .85rem; }
-  /* Title block: top-left on wide cards, centered with an icon on narrow cards */
-  .rhead { max-width: 30rem; padding-right: 9rem; }
+  /* Title block with icon: top-left on wide cards, centered on narrow cards */
+  .rhead { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; max-width: 30rem; padding-right: 9rem; }
   .rtitle { margin: 0; color: #fff; font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.05; text-shadow: 0 2px 24px rgba(4,12,30,.35); }
   .rnarrow .rhead { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; max-width: none; padding: 5.5rem 0 0; text-align: center; }
   .rico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .5s cubic-bezier(.2,.8,.2,1); }

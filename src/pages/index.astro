@@ -154,7 +154,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
             <img class="rbg" src={a.img} alt="" loading="lazy" decoding="async">
             <span class="rshade" aria-hidden="true"></span>
             <span class="rpill"><span class="rpill-ico" aria-hidden="true">✓</span>{n} related paper{n === 1 ? '' : 's'}</span>
-            <div class="rhead">{!a.wide && <span class="rico"><Icon name={a.icon} size={24} /></span>}<h3 class="rtitle">{a.title.replace('-', '\u2011')}</h3></div>
+            <div class="rhead"><span class="rico"><Icon name={a.icon} size={24} /></span><h3 class="rtitle">{a.title.replace('-', '\u2011')}</h3></div>
             {a.modes && <ul class="rsteps rmodes">{a.modes.map((s) => <li><span class="rstep-n" aria-hidden="true"><span class="rpulse"></span></span>{s}</li>)}</ul>}
             <span class="rfoot"><span class="rshort">{a.short}</span>{a.lab && <span class="rgo"><span class="rdot" aria-hidden="true"></span>Interactive lab <span aria-hidden="true">→</span></span>}</span>
           </Fragment>
