@@ -35,8 +35,6 @@ export const AREAS = [
     icon: 'sensing',
     img: '/research/sensing-buoy-dusk.webp',
     wide: true,
-    // Sensing modes shown as separate chips (no arrows)
-    modes: ['Optical', 'Electrochemical', 'Environmental'],
     title: 'Multimodal Sensing and Bio-Cyber Interfaces',
     short: 'Optical, electrochemical and environmental sensing.',
     body: [

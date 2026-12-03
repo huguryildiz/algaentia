@@ -498,11 +498,6 @@
   .rnarrow .rhead { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; max-width: none; padding: 5.5rem 0 0; text-align: center; }
   .rico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
   .rcard:hover .rico { transform: scale(1.08); }
-  /* Glass mode chips */
-  .rsteps { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.35rem; margin: 1.8rem 0 0; padding: 0; }
-  .rsteps li { position: relative; display: inline-flex; align-items: center; gap: .6rem; padding: .5rem .85rem .5rem .5rem; border-radius: 14px; font-size: .85rem; white-space: nowrap; font-weight: 700; background: rgba(13,27,74,.32); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .rstep-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-size: .75rem; background: rgba(255,255,255,.18); }
-  .rpulse { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); }
   /* Bottom row: short text and the lab link */
   .rfoot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.2rem; margin-top: auto; padding-top: 2rem; }
   .rshort { max-width: 26rem; font-size: 1.05rem; line-height: 1.55; color: rgba(255,255,255,.92); text-shadow: 0 1px 12px rgba(0,0,0,.35); }
@@ -511,7 +506,7 @@
   .rdot { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); animation: rping 2.2s infinite; }
   @keyframes rping { 0% { box-shadow: 0 0 0 0 rgba(121,192,67,.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(121,192,67,0); } }
   @media (max-width: 960px) { .rnarrow, .rwide { grid-column: span 12; } .rcard { min-height: 460px; } }
-  @media (max-width: 640px) { .rcard { min-height: 440px; padding: 1.6rem 1.4rem 1.5rem; border-radius: 22px; } .rpill { top: 1.2rem; right: 1.2rem; } .rhead { padding-right: 0; padding-top: 3.2rem; } .rnarrow .rhead { padding-top: 4rem; } .rfoot { flex-direction: column; align-items: flex-start; } .rsteps { gap: .5rem 1.4rem; } }
+  @media (max-width: 640px) { .rcard { min-height: 440px; padding: 1.6rem 1.4rem 1.5rem; border-radius: 22px; } .rpill { top: 1.2rem; right: 1.2rem; } .rhead { padding-right: 0; padding-top: 3.2rem; } .rnarrow .rhead { padding-top: 4rem; } .rfoot { flex-direction: column; align-items: flex-start; } }
   /* Live lab band */
   .lab { background: radial-gradient(80% 60% at 85% 0%, rgba(43,143,214,.18), transparent 60%), linear-gradient(180deg, #071a1c, #0b2326); color: #cfe0dc; }
   .lab h2 { color: #fff; margin: 0; }
