@@ -17,11 +17,19 @@ interface Raw { post: Post; body: Uint8Array }
 
 // Number of posts shown in the grid
 const COUNT = 9;
-// Graph API media list of the account that owns the token
-const API = 'https://graph.instagram.com/v27.0/me/media';
+// Graph API host for the system-user token from the Meta app's Unified login
+const API = 'https://graph.facebook.com/v27.0';
 const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-// Long-lived token from the Vercel environment; .env files reach import.meta.env in dev
+// Non-expiring token from the Vercel environment; .env files reach import.meta.env in dev
 const TOKEN = process.env.INSTAGRAM_TOKEN || import.meta.env.INSTAGRAM_TOKEN;
+
+// GET a Graph API path with the token and return the parsed JSON
+async function graph(path: string) {
+  const sep = path.includes('?') ? '&' : '?';
+  const r = await fetch(`${API}/${path}${sep}access_token=${encodeURIComponent(TOKEN)}`, { signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`${path.split('?')[0]} ${r.status}`);
+  return r.json();
+}
 
 // Caption without hashtags and extra whitespace, cut at a word boundary
 const clean = (s: string, max: number) => {
@@ -45,10 +53,12 @@ async function load(): Promise<Raw[]> {
     return [];
   }
   try {
-    const url = `${API}?fields=${FIELDS}&limit=${COUNT + 3}&access_token=${encodeURIComponent(TOKEN)}`;
-    const r = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    if (!r.ok) throw new Error(`media list ${r.status}`);
-    const { data = [] } = await r.json();
+    // The Instagram account assigned to the token's system user
+    const { data: accounts = [] } = await graph('me/assigned_instagram_accounts?fields=id');
+    const igId = accounts[0]?.id;
+    if (!igId) throw new Error('no Instagram account assigned to the token');
+    // Latest posts, with a few spare in case some have no usable image
+    const { data = [] } = await graph(`${igId}/media?fields=${FIELDS}&limit=${COUNT + 3}`);
     const out: Raw[] = [];
     for (const m of data) {
       if (out.length >= COUNT) break;

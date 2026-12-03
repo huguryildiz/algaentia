@@ -123,26 +123,33 @@ function, so locally the form always shows this fallback.
 ## Instagram feed
 
 The highlights section shows the latest nine posts of the Algaentia Instagram
-account. `src/lib/instagram.ts` fetches them during the build through the
-Instagram API with Instagram Login. It downloads each image, resizes it to WebP
-and serves it from `/instagram/<id>.webp`, so visitors never load anything from
-Instagram. Videos show their cover frame. If the token is missing or the API
-fails, the build still passes and the section is simply not shown.
+account. `src/lib/instagram.ts` fetches them during the build through the Graph
+API (graph.facebook.com). It looks up the Instagram account assigned to the
+token, downloads each image, resizes it to WebP and serves it from
+`/instagram/<id>.webp`, so visitors never load anything from Instagram. Videos
+show their cover frame. If the token is missing or the API fails, the build
+still passes and the section is simply not shown.
+
+The token comes from the Meta app's Unified login (Use cases > Instagram API >
+API setup with Unified login). The login configuration uses a system-user
+access token that does not expire, with the Instagram account as its only
+asset and only the `instagram_basic` and `instagram_manage_messages`
+permissions; Meta does not let the configuration drop the messaging one. The
+site only reads posts. To get a new token, open the configuration's Login URL,
+approve with the Algaentia account, and exchange the `code` from the redirect
+address (`https://algaentia.com/?code=...`) at
+`https://graph.facebook.com/oauth/access_token` with the app ID, app secret and
+redirect URL. The code expires within minutes.
 
 `api/instagram-refresh.js` runs every day as a Vercel cron job. It calls a
-deploy hook, so a new build picks up new posts. On Mondays it also renews the
-token, which otherwise expires after 60 days, and writes the new one back to
-the project's environment variables.
+deploy hook, so a new build picks up new posts.
 
 The Vercel project needs these environment variables:
 
 | Variable | Value |
 |---|---|
-| `INSTAGRAM_TOKEN` | Long-lived token from the Meta app (Instagram > API setup with Instagram login > Generate token) |
+| `INSTAGRAM_TOKEN` | System-user token from the Unified login configuration |
 | `INSTAGRAM_DEPLOY_HOOK` | Deploy hook URL for `main` (Project Settings > Git > Deploy Hooks) |
-| `VERCEL_API_TOKEN` | Vercel access token that may edit this project's environment variables |
-| `VERCEL_PROJECT` | Project name or ID |
-| `VERCEL_TEAM` | Team ID, only if the project belongs to a team |
 | `CRON_SECRET` | Any long random string; Vercel sends it to the cron function |
 
 In `npm run dev` without a token, the section shows sample posts made from the
