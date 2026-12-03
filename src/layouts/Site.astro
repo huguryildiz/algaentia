@@ -8,7 +8,7 @@ import consentJs from '../scripts/consent.js?raw';
 import Social from '../components/Social.astro';
 
 // home: true on the one-page home, false on the legal pages (links then point back to the home page)
-const { title = null, description = SITE.description, home = false } = Astro.props;
+const { title = null, description = SITE.description, home = false, noindex = false } = Astro.props;
 // Full title: page name followed by the organization name
 // The home page adds the research focus so search results show what the group does
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Algal Communication & Internet of Algae`;
@@ -45,7 +45,7 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>{fullTitle}</title>
     <meta name="description" content={description}>
-    <link rel="canonical" href={canonical}>
+    {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -71,7 +71,7 @@ const year = new Date().getFullYear();
   </head>
   <body>
     {home
-      ? <a class="skip" href="#about">Skip the intro animation</a>
+      ? <a class="skip" href="#intro">Skip the intro animation</a>
       : <a class="skip" href="#main">Skip to content</a>}
     <header class="top" id="top">
       <div class="wrap bar">
@@ -91,7 +91,9 @@ const year = new Date().getFullYear();
       </div>
     </header>
 
-    <slot />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
 
     <footer>
       <div class="wrap foot">

@@ -71,7 +71,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   </div>
 </section>
 
-<section class="intro">
+<section class="intro" id="intro" tabindex="-1">
   <div class="wrap">
     <div class="card-lg" data-tilt>
       <p class="motto">Decoding Nature&#8217;s Communication. Engineering a Sustainable Future.</p>
@@ -137,7 +137,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     <div class="st-cols">
       <div class="st-col m rise"><p class="st-head"><span class="st-lbl">Modeled</span><span class="st-chip">Published</span></p><ul><li>End-to-end channel models for four algal signaling modes: quorum sensing, VOCs, electrical and optical (IEEE TMBMC, 2026).</li><li>Molecular type division multiplexing over algal VOCs (ACM NanoCom, 2026).</li><li>An interactive lab that runs these channel models in the browser.</li></ul></div>
       <div class="st-col x rise"><p class="st-head"><span class="st-lbl">Measured</span><span class="st-chip">Not yet</span></p><ul><li>No experimental measurements have been published yet.</li><li>The current models are deterministic and have not yet been tested against living algal cultures.</li></ul></div>
-      <div class="st-col p rise"><p class="st-head"><span class="st-lbl">Planned</span><span class="st-chip">Next</span></p><ul><li>A laboratory set-up to test the channel models on algal cultures.</li><li>Noise, capacity and cross-modal interference analysis.</li><li>Communication-aware digital twins of algal cultures.</li></ul></div>
+      <div class="st-col p rise"><p class="st-head"><span class="st-lbl">Planned</span><span class="st-chip">Next</span></p><ul><li>A laboratory setup to test the channel models on algal cultures.</li><li>Noise, capacity and cross-modal interference analysis.</li><li>Communication-aware digital twins of algal cultures.</li></ul></div>
     </div>
   </div>
 </section>
@@ -312,23 +312,24 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     <div class="cf-panel rise">
       <h3>Collaborate With Us</h3>
       <p class="cf-sub">Connect with our scientific team to explore research partnerships, technological innovation, and interdisciplinary collaboration.</p>
-      <form class="cf-form" data-cf novalidate>
+      <form class="cf-form" data-cf method="post" action="/api/contact" novalidate>
         <div class="cf-row">
-          <label class="cf-f"><span>Full Name <span class="cf-req" aria-hidden="true">*</span></span><input name="name" autocomplete="name" placeholder="Your full name" aria-required="true" aria-describedby="err-name"><span class="cf-err" id="err-name">Please enter your full name.</span></label>
-          <label class="cf-f"><span>Professional E-mail <span class="cf-req" aria-hidden="true">*</span></span><input name="email" type="email" autocomplete="email" placeholder="name@institution.edu" aria-required="true" aria-describedby="err-email"><span class="cf-err" id="err-email">Please enter a valid e-mail address.</span></label>
+          <label class="cf-f"><span>Full Name <span class="cf-req" aria-hidden="true">*</span></span><input name="name" maxlength="200" autocomplete="name" placeholder="Your full name" aria-required="true" aria-describedby="err-name"><span class="cf-err" id="err-name">Please enter your full name.</span></label>
+          <label class="cf-f"><span>Professional E-mail <span class="cf-req" aria-hidden="true">*</span></span><input name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@institution.edu" aria-required="true" aria-describedby="err-email"><span class="cf-err" id="err-email">Please enter a valid e-mail address.</span></label>
         </div>
         <div class="cf-row">
-          <label class="cf-f"><span>Institution / Organization <span class="cf-req" aria-hidden="true">*</span></span><input name="org" autocomplete="organization" placeholder="University, research institute or company" aria-required="true" aria-describedby="err-org"><span class="cf-err" id="err-org">Please enter your institution or organization.</span></label>
-          <label class="cf-f"><span>Position / Title</span><input name="position" autocomplete="organization-title" placeholder="Professor, Researcher, R&amp;D Director, etc."></label>
+          <label class="cf-f"><span>Institution / Organization <span class="cf-req" aria-hidden="true">*</span></span><input name="org" maxlength="300" autocomplete="organization" placeholder="University, research institute or company" aria-required="true" aria-describedby="err-org"><span class="cf-err" id="err-org">Please enter your institution or organization.</span></label>
+          <label class="cf-f"><span>Position / Title</span><input name="position" maxlength="200" autocomplete="organization-title" placeholder="Professor, Researcher, R&amp;D Director, etc."></label>
         </div>
         <fieldset class="cf-f cf-chips"><legend>Nature of Inquiry <span class="cf-req" aria-hidden="true">*</span></legend><div class="cf-set"><label class="cf-chip"><input type="radio" name="inquiry" value="Academic &amp; Research Collaboration" checked><span>Academic &amp; Research Collaboration</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Industry Partnership"><span>Industry Partnership</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Technology Development &amp; Licensing"><span>Technology Development &amp; Licensing</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Funding &amp; Investment Opportunities"><span>Funding &amp; Investment Opportunities</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Scientific Events &amp; Media Inquiries"><span>Scientific Events &amp; Media Inquiries</span></label><label class="cf-chip"><input type="radio" name="inquiry" value="Other Inquiry"><span>Other Inquiry</span></label></div></fieldset>
         <label class="cf-f"><span>Area of Interest</span><select name="area"><option value="">Select a research area (optional)</option><option>Algal Communication Networks</option><option>Internet of Algae</option><option>Multimodal Sensing and Bio-Cyber Interfaces</option><option>Sustainable Algal Biotechnology</option><option>Other</option></select></label>
-        <label class="cf-f"><span>Message / Collaboration Proposal <span class="cf-req" aria-hidden="true">*</span></span><textarea name="message" rows="5" placeholder="Briefly describe your inquiry or proposal." aria-required="true" aria-describedby="err-message"></textarea><span class="cf-err" id="err-message">Please describe your inquiry.</span></label>
-        <label class="cf-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="cf-f"><span>Message / Collaboration Proposal <span class="cf-req" aria-hidden="true">*</span></span><textarea name="message" rows="5" maxlength="10000" placeholder="Briefly describe your inquiry or proposal." aria-required="true" aria-describedby="err-message"></textarea><span class="cf-err" id="err-message">Please describe your inquiry.</span></label>
+        <div class="cf-hp" aria-hidden="true" inert><label>Leave this field empty<input name="cf_hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="cf-notice"><strong>Confidentiality notice:</strong> Please do not submit confidential research data, unpublished patent details, or proprietary information through this form.</p>
         <div class="cf-check"><input type="checkbox" id="cf-privacy" name="privacy" aria-required="true" aria-describedby="err-privacy" aria-labelledby="cfp-a cfp-b cfp-c"><span><label for="cf-privacy" id="cfp-a">I have read the</label> <button class="cf-link" id="cfp-b" type="button" data-open="privacy" aria-haspopup="dialog">Privacy Policy</button> <label for="cf-privacy" id="cfp-c">and acknowledge the processing of my personal data for the purpose of responding to my inquiry.</label> <span class="cf-req" aria-hidden="true">*</span></span></div>
         <span class="cf-err" id="err-privacy" data-privacy-err>Please confirm that you have read the Privacy Policy.</span>
-        <button class="cf-submit" type="submit" data-submit><span data-label>Send inquiry</span> <span class="cf-ar" aria-hidden="true">&#8594;</span></button>
+        <noscript><p class="cf-notice">This form needs JavaScript. You can also write to us directly at info at algaentia dot com.</p></noscript>
+        <button class="cf-submit" type="submit" data-submit disabled><span data-label>Send inquiry</span> <span class="cf-ar" aria-hidden="true">&#8594;</span></button>
         <div class="cf-done" data-done hidden role="status">
           <p>Your inquiry could not be sent automatically. Please send it from your e-mail program instead.</p>
           <div class="cf-actions"><a data-mailto href="#contact">Open in e-mail</a><button type="button" data-copy-msg>Copy message</button></div>
@@ -339,7 +340,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         <p class="cf-kicker">Inquiry sent</p>
         <h3 tabindex="-1" data-sent-title>Thank you for getting in touch.</h3>
         <p class="cf-sub">Your message is now with our research team. A member of the team will reply to you directly.</p>
-        <p class="cf-note">A confirmation has been sent to <strong data-sent-email></strong>. If it does not arrive within a few minutes, please check your spam folder.</p>
+        <p class="cf-note">Your inquiry has been received. A confirmation e-mail will also go to <strong data-sent-email></strong>; if it does not arrive within a few minutes, please check your spam folder.</p>
         <button class="cf-again" type="button" data-again>Send another inquiry</button>
       </div>
     </div>

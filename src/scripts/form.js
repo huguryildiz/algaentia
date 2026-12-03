@@ -10,6 +10,8 @@
     const intro = [panel.querySelector(':scope > h3'), panel.querySelector(':scope > .cf-sub')];
     let text = '';
     let busy = false;
+    // The button starts disabled so a page without this script never submits the form
+    btn.disabled = false;
     // Show or hide the error line of a field
     const mark = (el, bad) => { const box = el.closest('.cf-f'); if (box) box.classList.toggle('bad', bad); el.setAttribute('aria-invalid', String(bad)); };
     // Any edit clears that field's error and hides earlier results, which no longer match the form
@@ -37,7 +39,7 @@
       // Focus the first invalid control, the privacy box included; hide earlier results
       if (!ok) { done.hidden = true; const first = form.querySelector('.bad input, .bad textarea') || (priv.checked ? null : priv); if (first) first.focus(); return; }
       // A filled honeypot means a bot: do nothing
-      if (form.elements.website.value) return;
+      if (form.elements.cf_hp.value) return;
       const d = new FormData(form);
       // Lock the button while the request runs
       busy = true; btn.disabled = true; label.textContent = 'Sending…'; done.hidden = true;
@@ -46,7 +48,9 @@
         const r = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: d.get('name'), email: d.get('email'), org: d.get('org'), position: d.get('position'), inquiry: d.get('inquiry'), area: d.get('area'), message: d.get('message'), website: d.get('website'), privacy: priv.checked }),
+          // Longer than the server's two mail calls together, so a slow send is not reported as failed
+          signal: AbortSignal.timeout(30000),
+          body: JSON.stringify({ name: d.get('name'), email: d.get('email'), org: d.get('org'), position: d.get('position'), inquiry: d.get('inquiry'), area: d.get('area'), message: d.get('message'), cf_hp: d.get('cf_hp'), privacy: priv.checked }),
         });
         delivered = r.ok && (await r.json()).ok === true;
       } catch { delivered = false; }

@@ -40,6 +40,8 @@
   .skip { position: absolute; left: 1rem; top: -100px; z-index: 1000; padding: .7rem 1.1rem; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
   .skip:focus { top: 1rem; }
   .skip:hover { color: #fff; }
+  /* Skip-link targets take focus without drawing a ring around a whole section */
+  #main:focus, #intro:focus { outline: none; }
   /* Print: show headings and blocks that have not yet animated in */
   @media print {
     .rise, .rise.pre, .line > span { transform: none !important; }
@@ -261,14 +263,14 @@
   .vis-step { padding: clamp(2rem, 4vw, 2.8rem) 0; border-top: 1px solid var(--line); }
   .vis-k { margin: 0 0 1rem; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
   .vis-t { margin: 0; max-width: 40ch; font-family: var(--display); font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.45; color: var(--head); letter-spacing: -.005em; }
-  /* Word-by-word fill: words start faint and reach full ink as the statement crosses the viewport */
-  .vis-t .w { opacity: .26; transition: opacity .45s ease; }
-  .vis-t .w.on { opacity: 1; }
+  /* Word-by-word fill: words start in the muted text color and reach full ink as the statement crosses the viewport */
+  .vis-t .w { color: var(--muted); transition: color .45s ease; }
+  .vis-t .w.on { color: var(--head); }
   @media (max-width: 820px) {
     .vis-side { position: static; }
     .vis-rail, .vis-index { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .vis-t .w { opacity: 1; transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .vis-t .w { color: var(--head); transition: none; } }
 
   /* Highlights */
   .feature { display: grid; gap: .5rem; margin: 2rem 0; padding: 1.8rem; border-radius: var(--radius); background: var(--deep); color: var(--deep-ink); }

@@ -58,10 +58,11 @@
       let opener = null;
       // Open from Cookie settings: move focus to the banner itself, not to either choice
       const show = (e) => { opener = e && e.currentTarget; bar.hidden = false; bar.focus({ preventScroll: true }); };
-      // Close: return focus to the control that opened it, or to Cookie settings
+      // Close: return focus to the control that opened it; after a first-visit choice, move it to the header logo instead of the footer
       const hide = () => {
+        const inside = bar.contains(document.activeElement);
         bar.hidden = true;
-        const back = opener || document.querySelector('[data-consent-open]');
+        const back = opener || (inside ? document.querySelector('#top .brand') : null);
         if (back) back.focus({ preventScroll: true });
         opener = null;
       };

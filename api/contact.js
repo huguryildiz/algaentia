@@ -15,10 +15,18 @@ const INQUIRIES = ['Academic & Research Collaboration', 'Industry Partnership', 
 const AREAS = ['', 'Algal Communication Networks', 'Internet of Algae', 'Multimodal Sensing and Bio-Cyber Interfaces', 'Sustainable Algal Biotechnology', 'Other'];
 // Same e-mail pattern as the form script
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Pages allowed to post the form: the site, its Vercel alias, and this deployment's own preview addresses
+const ORIGINS = ['https://algaentia.com', 'https://www.algaentia.com', 'https://algaentia.vercel.app',
+  ...[process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL].filter(Boolean).map((h) => 'https://' + h)];
+// Longest wait for the team mail and for the visitor confirmation
+const TIMEOUT = 10000;
+const TIMEOUT_CONFIRM = 5000;
+// Field limits, the same as the maxlength values in the form
+const MAX = { name: 200, email: 254, org: 300, position: 200, inquiry: 100, area: 100, message: 10000 };
 
-// Trim a field, cap its length, and drop line breaks from one-line fields
-const clean = (v, max, oneLine = true) => {
-  let s = typeof v === 'string' ? v.trim().slice(0, max) : '';
+// Trim a field and drop line breaks from one-line fields; non-text values become empty
+const clean = (v, oneLine = true) => {
+  let s = typeof v === 'string' ? v.trim() : '';
   if (oneLine) s = s.replace(/[\r\n]+/g, ' ');
   return s;
 };
@@ -26,24 +34,31 @@ const clean = (v, max, oneLine = true) => {
 export default async function handler(req, res) {
   // Only form posts are accepted
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false }); }
+  // Only the site's own pages may post; browsers always send Origin on a POST
+  if (!ORIGINS.includes(req.headers.origin)) return res.status(403).json({ ok: false, error: 'origin' });
+  // The form script sends JSON; anything else is not from the form
+  if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return res.status(415).json({ ok: false, error: 'type' });
   // Vercel parses JSON bodies; fall back to parsing a raw string
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
-  b = b || {};
+  if (!b || typeof b !== 'object' || Array.isArray(b)) b = {};
 
   // A filled honeypot means a bot: report success and send nothing
-  if (b.website) return res.status(200).json({ ok: true });
+  if (b.cf_hp) return res.status(200).json({ ok: true });
 
-  // Read and limit every field
+  // Read every field; the message keeps its line breaks
   const f = {
-    name: clean(b.name, 200),
-    email: clean(b.email, 254),
-    org: clean(b.org, 300),
-    position: clean(b.position, 200),
-    inquiry: clean(b.inquiry, 100),
-    area: clean(b.area, 100),
-    message: clean(b.message, 10000, false),
+    name: clean(b.name),
+    email: clean(b.email),
+    org: clean(b.org),
+    position: clean(b.position),
+    inquiry: clean(b.inquiry),
+    area: clean(b.area),
+    message: clean(b.message, false),
   };
+
+  // A field over its limit is refused rather than cut short
+  if (Object.keys(MAX).some((k) => f[k].length > MAX[k])) return res.status(400).json({ ok: false, error: 'too_long' });
 
   // Reject missing or unknown values
   const bad = !f.name || !EMAIL.test(f.email) || !f.org || !f.message || !INQUIRIES.includes(f.inquiry) || !AREAS.includes(f.area) || b.privacy !== true;
@@ -63,6 +78,7 @@ export default async function handler(req, res) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(TIMEOUT),
       body: JSON.stringify({ from: FROM, to: TO, reply_to: f.email, subject: '[Algaentia – ' + f.inquiry + '] ' + f.name + ', ' + f.org, text, html }),
     });
     // Log the provider's answer on failure, without the message content
@@ -79,6 +95,7 @@ export default async function handler(req, res) {
     const c = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(TIMEOUT_CONFIRM),
       body: JSON.stringify({ from: FROM_CONFIRM, to: [f.email], reply_to: CONTACT, subject: 'We have received your message – Algaentia BioTech Labs', text: ctext, html: confirmEmail(f, CONTACT) }),
     });
     if (!c.ok) console.error('Resend confirmation error', c.status, await c.text());

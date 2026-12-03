@@ -5,8 +5,8 @@
 
   // Two frame sets: full width for landscape screens, a center crop for phones
   const SETS = {
-    d: { dir: 'hero/d', iw: 1280, x0: 0 },
-    m: { dir: 'hero/m', iw: 820, x0: 240 },
+    d: { dir: '/hero/d', iw: 1280, x0: 0 },
+    m: { dir: '/hero/m', iw: 820, x0: 240 },
   };
   const N = 142;                       // frames per set
   const FW = 1280, FH = 548;           // full frame size; cluster positions use this space
@@ -135,19 +135,29 @@
       if (at >= 0) { if (!urgent) return; queue.splice(at, 1); }
       if (urgent) queue.unshift(i); else queue.push(i);
     };
-    // First load: first and last frame, then every 16th as a coarse fallback
+    // Data saver on: load only what the scroll position needs
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    // First load: first and last frame, then every 16th as a coarse fallback (about 11 frames)
     if (reduce) request(N - 1);
     else {
       request(0); request(N - 1);
-      // Then fill the gaps in the background, coarse to fine, so the first scroll finds frames ready
-      for (const step of [16, 8, 4, 2, 1]) for (let i = step; i < N - 1; i += step) request(i);
+      for (let i = 16; i < N - 1; i += 16) request(i);
     }
     pump();
-    // Later loads follow the scroll: frames within 12 of the current one
+    // The rest fills in coarse to fine only after the visitor starts scrolling through the hero
+    let filled = reduce || saveData;
+    const fill = () => {
+      if (filled) return;
+      filled = true;
+      for (const step of [8, 4, 2, 1]) for (let i = step; i < N - 1; i += step) request(i);
+      pump();
+    };
+    // Later loads follow the scroll: frames near the current one (fewer with data saver on)
+    const AHEAD = saveData ? 4 : 12;
     const prefetch = (fi) => {
       if (reduce) return;
       const c = Math.round(fi);
-      for (let d = 12; d >= 0; d--) { request(c + d, true); request(c - d, true); }
+      for (let d = AHEAD; d >= 0; d--) { request(c + d, true); request(c - d, true); }
       pump();
     };
 
@@ -390,6 +400,8 @@
       const r = track.getBoundingClientRect();
       target = clamp(-r.top / (r.height - innerHeight), 0, 1);
       dirty = true;
+      // Scrolling inside the hero starts the background fill of the remaining frames
+      if (target > 0 && target < 1) fill();
     };
     const qp = new URLSearchParams(location.search).get('p');   // ?p=0.7 freezes a progress for checks
     const forced = qp === null ? null : +qp;

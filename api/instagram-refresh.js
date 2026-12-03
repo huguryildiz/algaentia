@@ -1,5 +1,7 @@
 // Daily Vercel cron: renews the Instagram token once a week and rebuilds the site so the feed shows the latest posts
 
+// Longest wait for each outside call
+const TIMEOUT = 15000;
 // Instagram endpoint that turns a long-lived token into a fresh 60-day one
 const REFRESH = 'https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=';
 
@@ -13,6 +15,7 @@ async function saveToken(token) {
     method: 'POST',
     headers: { Authorization: `Bearer ${VERCEL_API_TOKEN}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ key: 'INSTAGRAM_TOKEN', value: token, type: 'encrypted', target: ['production', 'preview'] }),
+    signal: AbortSignal.timeout(TIMEOUT),
   });
   if (!r.ok) throw new Error(`env update ${r.status}`);
   // A 201 can still carry per-variable failures
@@ -31,7 +34,7 @@ export default async function handler(req, res) {
   // Mondays only: a token must be at least a day old to refresh, and weekly keeps it far from the 60-day limit
   if (token && new Date().getUTCDay() === 1) {
     try {
-      const r = await fetch(REFRESH + encodeURIComponent(token));
+      const r = await fetch(REFRESH + encodeURIComponent(token), { signal: AbortSignal.timeout(TIMEOUT) });
       const j = await r.json();
       if (!r.ok || !j.access_token) throw new Error(`refresh ${r.status}`);
       await saveToken(j.access_token);
@@ -43,12 +46,19 @@ export default async function handler(req, res) {
     }
   }
 
-  // A new production build fetches the latest posts
+  // A new production build fetches the latest posts; skipped when the token refresh just failed
   const hook = process.env.INSTAGRAM_DEPLOY_HOOK;
-  if (hook) {
-    const r = await fetch(hook, { method: 'POST' });
-    out.rebuilt = r.ok;
-    if (!r.ok) console.error('[instagram] deploy hook failed:', r.status);
+  if (hook && !out.error) {
+    try {
+      const r = await fetch(hook, { method: 'POST', signal: AbortSignal.timeout(TIMEOUT) });
+      out.rebuilt = r.ok;
+      if (!r.ok) { console.error('[instagram] deploy hook failed:', r.status); out.error = `hook ${r.status}`; }
+    } catch (e) {
+      // The hook address is secret, so only the error name is logged
+      console.error('[instagram] deploy hook request failed:', e.name);
+      out.error = 'hook request failed';
+    }
   }
-  return res.status(200).json(out);
+  // A failure returns 500 so it shows in the cron log
+  return res.status(out.error ? 500 : 200).json(out);
 }

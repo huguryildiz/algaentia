@@ -17,7 +17,7 @@ images:
     pos: center 8%
 ---
 
-Prof. Eyup Ilker Saygili, co-founder of Algaentia BioTech Labs, presented at the pavilion of Türkiye's Council of Higher Education (YÖK) at COP31, the United Nations climate change conference held in Antalya, Türkiye, from 9 to November 20, 2026.
+Prof. Eyup Ilker Saygili, co-founder of Algaentia BioTech Labs, presented at the pavilion of Türkiye's Council of Higher Education (YÖK) at COP31, the United Nations climate change conference held in Antalya, Türkiye, November 9–20, 2026.
 
 His poster, *From the Biodiversity of Karacadağ Honey to a Functional Natural Product*, reports a preclinical study on the protective potential of Karacadağ honey in experimental colitis. The project was funded by the SANKO University Scientific Research Projects Unit (grant TF-AP-2024-01), with Prof. Saygili as principal investigator.
 
