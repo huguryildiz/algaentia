@@ -19,7 +19,7 @@ export const AREAS = [
     // The card links to the interactive lab section
     lab: true,
     icon: 'globe',
-    img: '/research/ioa.webp',
+    img: '/research/ioa-v2.webp',
     wide: true,
     // Scale chain shown as linked steps on the card
     steps: ['Cell', 'Population', 'Photobioreactor', 'Ecosystem'],
@@ -35,7 +35,7 @@ export const AREAS = [
   {
     slug: 'multimodal-sensing',
     icon: 'sensing',
-    img: '/research/sensing.webp',
+    img: '/research/sensing-v2.webp',
     wide: true,
     // Sensing modes shown as separate chips (no arrows)
     modes: ['Optical', 'Electrochemical', 'Environmental'],
@@ -50,7 +50,7 @@ export const AREAS = [
   {
     slug: 'sustainable-biotechnology',
     icon: 'leaf',
-    img: '/research/sustain.webp',
+    img: '/research/sustain-v2.webp',
     wide: false,
     title: 'Sustainable Algal Biotechnology',
     short: 'Biopolymers, carbon capture and environmental applications.',
