@@ -1,18 +1,12 @@
   // Lab section: load the live lab into its frame, shrink cards as the next one covers them, draw the closing wave
   (function () {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const wide = window.matchMedia('(min-width: 861px)');
     const LAB = 'https://ioa-lab.algaentia.com';
 
-    // Live lab on wide screens; phones play the looping recording only while it is on screen
+    // Live lab on every screen size
     const panel = document.querySelector('[data-lpanel]');
     const frame = panel && panel.querySelector('[data-lembed]');
-    const demo = panel && panel.querySelector('[data-ldemo]');
-    if (demo && !wide.matches) {
-      if (!still && 'IntersectionObserver' in window) {
-        new IntersectionObserver(([e]) => { if (e.isIntersecting) demo.play().catch(() => {}); else demo.pause(); }, { threshold: 0.25 }).observe(demo);
-      }
-    } else if (frame) {
+    if (frame) {
       const load = () => {
         if (frame.src) return;
         frame.src = LAB + '/?embed=qs';

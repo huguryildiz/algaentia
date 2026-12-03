@@ -203,10 +203,9 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         <ul class="chans"><li>Quorum sensing</li><li>VOC &#183; airborne</li><li>Electrical &#183; cable</li><li>Optical &#183; bioluminescence</li><li>MTDM &#183; multiplexing</li></ul>
         <div class="lcta"><a class="lbtn" href="https://ioa-lab.algaentia.com/" target="_blank" rel="noopener">Launch live lab <span aria-hidden="true">&#8599;</span></a></div>
       </div>
-      <!-- Wide screens load the live quorum-sensing tab when the panel nears the viewport; phones play a looping screen recording instead -->
+      <!-- The live quorum-sensing tab loads when the panel nears the viewport -->
       <div class="lpanel rise" data-lpanel>
         <img class="lposter" src="/lab/demo/lab-demo-poster.jpg" alt="" width="1280" height="800">
-        <video class="ldemo" data-ldemo muted loop playsinline preload="none" poster="/lab/demo/lab-demo-poster.jpg" width="1280" height="800" aria-label="Screen recording of the Internet of Algae Lab: signaling molecules diffuse from a transmitting colony to a receiving cell"><source src="/lab/demo/lab-demo.mp4" type="video/mp4"></video>
         <iframe data-lembed title="Internet of Algae Lab: live quorum-sensing channel with adjustable parameters" loading="lazy"></iframe>
         <p class="lhint"><span class="lhint-dot" aria-hidden="true"></span>Live &#183; move the sliders</p>
       </div>
