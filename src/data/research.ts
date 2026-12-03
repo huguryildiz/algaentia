@@ -4,7 +4,7 @@ export const AREAS = [
     slug: 'algal-communication',
     icon: 'network',
     // Background photo and card width in the bento grid
-    img: '/research/comm-network.webp',
+    img: '/research/comm-radial.webp',
     wide: false,
     title: 'Algal Communication Networks',
     short: 'Chemical, electrical, optical, mechanical and VOC-mediated signaling.',
@@ -19,7 +19,7 @@ export const AREAS = [
     // The card links to the interactive lab section
     lab: true,
     icon: 'globe',
-    img: '/research/ioa-v2.webp',
+    img: '/research/ioa-network.webp',
     wide: true,
     // Scale chain shown as linked steps on the card
     steps: ['Cell', 'Population', 'Photobioreactor', 'Ecosystem'],
@@ -35,7 +35,7 @@ export const AREAS = [
   {
     slug: 'multimodal-sensing',
     icon: 'sensing',
-    img: '/research/sensing-v2.webp',
+    img: '/research/sensing-buoy.webp',
     wide: true,
     // Sensing modes shown as separate chips (no arrows)
     modes: ['Optical', 'Electrochemical', 'Environmental'],
@@ -50,7 +50,7 @@ export const AREAS = [
   {
     slug: 'sustainable-biotechnology',
     icon: 'leaf',
-    img: '/research/sustain-v2.webp',
+    img: '/research/sustain-coast.webp',
     wide: false,
     title: 'Sustainable Algal Biotechnology',
     short: 'Biopolymers, carbon capture and environmental applications.',
