@@ -593,15 +593,11 @@
   /* Closing statement with a wave that turns into a digital signal */
   .lfuture { margin-top: 6rem; text-align: center; }
   .lwave { display: block; width: min(560px, 90%); height: 60px; margin: 0 auto 1.6rem; overflow: visible; }
-  .lwave path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 700; stroke-dashoffset: 0; }
+  /* lab.js draws the strokes by moving their dash offset, with the dot as the pen tip */
+  .lwave path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
   .lw-bio { stroke: #5fe0a8; }
   .lw-dig { stroke: #7cc4f5; }
   .lw-dot { fill: #fff; filter: drop-shadow(0 0 6px #5fe0a8); }
-  .lfuture.go .lw-bio { animation: ldraw 1.6s cubic-bezier(.4,0,.2,1) both; }
-  .lfuture.go .lw-dig { animation: ldraw 1.6s .9s cubic-bezier(.4,0,.2,1) both; }
-  .lfuture.go .lw-dot { animation: lglow 2.4s 1.4s ease-in-out infinite; }
-  @keyframes ldraw { from { stroke-dashoffset: 700; } to { stroke-dashoffset: 0; } }
-  @keyframes lglow { 50% { r: 7; } }
   .lab .lab-close { margin: 0 auto; max-width: 18ch; font-size: clamp(2.2rem, 5.4vw, 4.4rem); line-height: 1.05; letter-spacing: -.025em; color: #f2fbf7; }
   @media (max-width: 860px) {
     .lsplit { grid-template-columns: 1fr; gap: 2rem; }
@@ -611,7 +607,7 @@
     .lnum { font-size: 2.4rem; margin-bottom: .8rem; }
     .lfuture { margin-top: 4rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .lcard { transform: none; filter: none; } .lhint-dot, .lfuture.go path, .lfuture.go .lw-dot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .lcard { transform: none; filter: none; } .lhint-dot { animation: none; } }
 
   /* Collaboration form inside the contact band */
   .cf-panel { background: #fff; color: var(--ink); border-radius: 24px; padding: clamp(1.4rem, 3.5vw, 2.4rem); box-shadow: 0 40px 80px -40px rgba(0,0,0,.55); }

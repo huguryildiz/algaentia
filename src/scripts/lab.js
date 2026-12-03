@@ -25,12 +25,44 @@
       } else { load(); }
     }
 
-    // Draw the closing wave once when the statement comes into view
+    // Closing wave: a pen dot draws the green wave, then the blue digital signal, holds, fades and repeats
     const future = document.querySelector('.lfuture');
-    if (future && 'IntersectionObserver' in window) {
-      const fo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { future.classList.add('go'); fo.disconnect(); } }), { threshold: 0.4 });
-      fo.observe(future);
-    } else if (future) { future.classList.add('go'); }
+    const wave = future && future.querySelector('.lwave');
+    if (wave && !still && 'IntersectionObserver' in window) {
+      const bio = wave.querySelector('.lw-bio');
+      const dig = wave.querySelector('.lw-dig');
+      const dot = wave.querySelector('.lw-dot');
+      const bioLen = bio.getTotalLength();
+      const digLen = dig.getTotalLength();
+      // Phase lengths in ms: draw wave, draw digital, hold, fade out, pause
+      const T1 = 1600, T2 = 1500, HOLD = 1800, FADE = 500, GAP = 400;
+      const CYCLE = T1 + T2 + HOLD + FADE + GAP;
+      const ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      let start = 0, raf = 0;
+      // Start blank so the first view shows the line being drawn
+      bio.style.strokeDashoffset = 1; dig.style.strokeDashoffset = 1; dot.setAttribute('cx', 0);
+      // Place the dot on a path at fraction f
+      const tip = (path, len, f) => { const p = path.getPointAtLength(len * f); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); };
+      function frame(now) {
+        if (!start) start = now;
+        const t = (now - start) % CYCLE;
+        // Drawn fraction of each stroke
+        const a = Math.min(1, t / T1), b = Math.min(1, Math.max(0, (t - T1) / T2));
+        const ea = ease(a), eb = ease(b);
+        bio.style.strokeDashoffset = 1 - ea;
+        dig.style.strokeDashoffset = 1 - eb;
+        if (t < T1) tip(bio, bioLen, ea); else tip(dig, digLen, eb);
+        // Fade the whole line out at the end of the cycle
+        const f = t - T1 - T2 - HOLD;
+        wave.style.opacity = f <= 0 ? 1 : Math.max(0, 1 - f / FADE);
+        raf = requestAnimationFrame(frame);
+      }
+      // Run only while the statement is on screen, restarting from a blank line
+      new IntersectionObserver(([e]) => {
+        cancelAnimationFrame(raf);
+        if (e.isIntersecting) { start = 0; raf = requestAnimationFrame(frame); }
+      }, { threshold: 0.3 }).observe(future);
+    }
 
     // Cards: each one shrinks as the next card slides over it (desktop only)
     const cards = Array.from(document.querySelectorAll('.lcard'));
