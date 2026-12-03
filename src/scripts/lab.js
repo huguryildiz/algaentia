@@ -16,7 +16,7 @@
       window.addEventListener('message', (e) => {
         if (e.origin !== LAB || !e.data || e.data.type !== 'ioa-embed-height') return;
         const h = Math.round(Number(e.data.height));
-        if (h > 0 && h < 4000) frame.style.height = h + 'px';
+        if (h > 0 && h < 4000) { frame.style.height = h + 'px'; panel.classList.add('sized'); }
       });
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '400px 0px' });

@@ -573,10 +573,11 @@
   .lbtn:hover { color: #04201a; background: #d9fbe9; transform: translateY(-2px); }
   /* Glass frame that holds the lab */
   .lpanel { grid-column: 1 / -1; position: relative; margin-top: 1rem; border-radius: 22px; overflow: hidden; border: 1px solid rgba(140,240,210,.22); background: rgba(4,14,18,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 50px 110px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.08); }
-  .lposter { display: block; width: 100%; height: auto; opacity: .55; transition: opacity .6s; }
+  /* Hold a 16:10 space until the lab reports its own height; without a report the lab scrolls inside it */
+  .lpanel:not(.sized) { aspect-ratio: 1280 / 800; }
   .lpanel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity .6s; background: transparent; }
-  .lpanel.ready .lposter { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; }
-  .lpanel.ready iframe { position: relative; opacity: 1; }
+  .lpanel.ready iframe { opacity: 1; }
+  .lpanel.sized iframe { position: relative; }
   .lhint { position: absolute; z-index: 2; right: 1rem; bottom: .9rem; margin: 0; display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .75rem; border-radius: 999px; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .72rem; color: #d9fbe9; background: rgba(4,20,22,.75); border: 1px solid rgba(95,224,168,.3); pointer-events: none; opacity: 0; transition: opacity .6s .4s; }
   .lpanel.ready .lhint { opacity: 1; }
   .lhint-dot { width: 7px; height: 7px; border-radius: 50%; background: #5fe0a8; animation: lpulse 1.8s infinite; }
