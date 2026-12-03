@@ -4,13 +4,18 @@
     const wide = window.matchMedia('(min-width: 861px)');
     const LAB = 'https://ioa-lab.algaentia.com';
 
-    // Live lab: the full quorum-sensing tab on wide screens, the compact summary on phones
+    // Live lab on wide screens; phones play the looping recording only while it is on screen
     const panel = document.querySelector('[data-lpanel]');
     const frame = panel && panel.querySelector('[data-lembed]');
-    if (frame) {
+    const demo = panel && panel.querySelector('[data-ldemo]');
+    if (demo && !wide.matches) {
+      if (!still && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => { if (e.isIntersecting) demo.play().catch(() => {}); else demo.pause(); }, { threshold: 0.25 }).observe(demo);
+      }
+    } else if (frame) {
       const load = () => {
         if (frame.src) return;
-        frame.src = LAB + '/?embed=' + (wide.matches ? 'qs' : 'compact');
+        frame.src = LAB + '/?embed=qs';
         frame.addEventListener('load', () => panel.classList.add('ready'), { once: true });
       };
       // The embed reports its content height; size the frame to it so it never scrolls inside
@@ -64,7 +69,7 @@
       }, { threshold: 0.3 }).observe(future);
     }
 
-    // Cards: each one shrinks as the next card slides over it (desktop only)
+    // Cards: each one shrinks as the next card slides over it
     const cards = Array.from(document.querySelectorAll('.lcard'));
     if (still || !cards.length) return;
     let ticking = false;
@@ -73,7 +78,7 @@
       cards.forEach((c, i) => {
         const next = cards[i + 1];
         let k = 0;
-        if (next && wide.matches) {
+        if (next) {
           const a = c.getBoundingClientRect();
           const b = next.getBoundingClientRect();
           k = Math.min(Math.max(1 - (b.top - a.top) / a.height, 0), 1);
