@@ -89,6 +89,15 @@
     });
   });
 
+  // Each puff also carries single molecules: fixed Gaussian offsets that scale with the cloud width
+  puffs.forEach((pf) => {
+    pf.mols = Array.from({ length: 56 }, () => ({ ux: gauss(), uy: gauss(), ph: rnd() * 6.28, f: 0.5 + rnd() }));
+  });
+  // Ambient release once the network is up: each cluster keeps emitting small molecule bursts
+  const AMB_P = 3.4;     // seconds between bursts of one cluster
+  const AMB_D = 900;     // display diffusion for the ambient bursts (px² per second)
+  const amb = CLUSTERS.map(() => Array.from({ length: 40 }, () => ({ ux: gauss(), uy: gauss(), ph: rnd() * 6.28, f: 0.5 + rnd() })));
+
   const track = document.querySelector('[data-sh]');
   if (track) {
     const cv = track.querySelector('canvas');
@@ -242,8 +251,9 @@
         if (j < 0 || t < act[i]) return;
         const g = smooth(act[i], act[i] + 0.06, t);
         const s0 = CLUSTERS[j];
-        ctx.strokeStyle = `rgba(212,240,138,${(0.5 + 0.35 * smooth(0.8, 1, t)) * fadeIn})`;
-        ctx.lineWidth = 1.6;
+        // Links stay faint; the molecules carry the message
+        ctx.strokeStyle = `rgba(212,240,138,${0.38 * (1 - 0.55 * smooth(0.8, 1, t)) * fadeIn})`;
+        ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.moveTo(X(s0.x), Y(s0.y));
         ctx.lineTo(X(s0.x + (k.x - s0.x) * g), Y(s0.y + (k.y - s0.y) * g)); ctx.stroke();
       });
@@ -285,6 +295,49 @@
         ctx.drawImage(cloud, 0, 0, cw * Q4, ch * Q4);
         ctx.globalCompositeOperation = 'source-over';
       }
+
+      // Molecules: dots spread like the cloud, with a little Brownian jitter
+      const dot = Math.max(1, 1.5 * s);
+      // Draw a set of molecules around (x0, y0) with spread sig, rotated by rot
+      const molecules = (k, list, n, sig, rot, alpha) => {
+        if (alpha < 0.02) return;
+        const cr = Math.cos(rot), sr = Math.sin(rot);
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        for (let m = 0; m < n; m++) {
+          const q = list[m];
+          // Jitter: each molecule wanders a little around its sampled place
+          const jx = q.ux + 0.14 * Math.sin(wob * q.f * 1.7 + q.ph), jy = q.uy + 0.14 * Math.cos(wob * q.f * 1.3 + q.ph);
+          const x = X(k.x + (jx * cr - jy * sr) * sig), y = Y(k.y + (jx * sr + jy * cr) * sig);
+          ctx.moveTo(x + dot, y); ctx.arc(x, y, dot, 0, 6.283);
+        }
+        ctx.fill();
+      };
+      ctx.fillStyle = 'rgb(200,244,230)';
+      // Scroll-driven puffs: molecule spread follows σ = √(2Dτ), fewer survive as the signal decays
+      puffs.forEach((pf) => {
+        const k = CLUSTERS[pf.i];
+        const tau = t - (act[pf.i] + pf.lag);
+        if (tau <= 0) return;
+        const sig = 0.8 * Math.sqrt(2 * D * tau);
+        const life = Math.exp(-DELTA * tau) * smooth(0, 0.015, tau) * (1 - smooth(0.5, 1.1, tau));
+        const n = Math.round(pf.mols.length * Math.min(1, 0.6 * k.w) * (0.4 + 0.6 * life));
+        molecules(k, pf.mols, n, sig, 0, 0.85 * life * fadeIn * endFade);
+      });
+      // Ambient bursts keep the finished network alive (not under reduced motion)
+      const ambOn = reduce ? 0 : smooth(0.76, 0.9, t);
+      if (ambOn > 0) {
+        CLUSTERS.forEach((k, i) => {
+          if (t < act[i]) return;
+          const clock = wob + i * 1.13;
+          const age = clock % AMB_P, cycle = Math.floor(clock / AMB_P);
+          const sig = Math.sqrt(2 * AMB_D * k.w * age) + 2;
+          const a = (1 - age / AMB_P) ** 1.6 * smooth(0, 0.2, age);
+          const n = Math.round(amb[i].length * Math.min(1, 0.7 * k.w));
+          molecules(k, amb[i], n, sig, cycle * 2.4, 0.8 * a * ambOn * fadeIn);
+        });
+      }
+      ctx.globalAlpha = 1;
 
       // Clusters: a threshold ring fills with the local level, then the cluster lights up
       CLUSTERS.forEach((k, i) => {
@@ -348,7 +401,7 @@
       const p = forced ?? cur;
       prefetch(frameIndex(p));
       // The overlay animates on its own while it is on screen, so keep drawing then (not under reduced motion)
-      const live = !reduce && p > QS_START && p < 1;
+      const live = !reduce && p > QS_START;
       if (!easing && !dirty && !live) return;
       dirty = false;
       draw(p, now);
