@@ -561,8 +561,8 @@
   .lab.band { padding-top: 0; }
   .lab { position: relative; }
   .lhero { position: relative; padding: clamp(4rem, 8vw, 6.5rem) 0 clamp(3rem, 6vw, 4.5rem); }
-  /* Photo runs past the hero and fades out, so hero and the about block share one surface */
-  .lbg { position: absolute; left: 0; right: 0; top: 0; bottom: -16rem; pointer-events: none; background: #061517 url('/lab/bg/lab-bg.jpg') center top / 100% auto no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 100%); }
+  /* Photo runs past the hero at both ends and fades, so the cards above, the hero and the closing statement share one surface */
+  .lbg { position: absolute; left: 0; right: 0; top: -12rem; bottom: -16rem; pointer-events: none; background: #061517 url('/lab/bg/lab-bg.jpg') center top / 100% auto no-repeat; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 64%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 64%, transparent 100%); }
   .lbg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 60%, rgba(4,14,18,.55), transparent 70%); }
   .lab > .wrap { position: relative; z-index: 1; }
   .lhero-in { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem 3.5rem; align-items: end; }
@@ -594,7 +594,7 @@
     .lhint { display: none; }
   }
   /* Pinned tagline beside the card stack */
-  .lsplit { display: grid; grid-template-columns: 1fr 1.35fr; gap: 4rem; margin-top: 7rem; }
+  .lsplit { display: grid; grid-template-columns: 1fr 1.35fr; gap: 4rem; margin-top: clamp(4rem, 8vw, 6.5rem); }
   .lpin { position: sticky; top: 130px; align-self: start; }
   .lab .lab-tag { margin: 0; font-family: var(--display); font-style: normal; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08; letter-spacing: -.02em; color: #f2fbf7; }
   .lab-tag em, .lab-close em { font-style: italic; background: linear-gradient(90deg, #5fe0a8, #7cc4f5); -webkit-background-clip: text; background-clip: text; color: transparent; }

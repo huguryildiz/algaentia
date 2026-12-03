@@ -187,7 +187,18 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 </section>
 
 <section class="band lab" id="lab">
-  <!-- Lab hero: still photo background that fades into the section below, copy above, the live lab panel below -->
+  <div class="wrap">
+    <!-- About the lab: tagline stays pinned while the cards stack on scroll -->
+    <div class="lsplit">
+      <div class="lpin"><p class="lab-tag">Exploring Living Networks. <em>Decoding Biological Communication.</em></p></div>
+      <ol class="lstack">
+        <li class="lcard"><span class="lnum" aria-hidden="true">01</span><p class="lkick">The platform</p><p>The Internet of Algae Lab is an interactive scientific research platform developed by Algaentia BioTech Labs to explore how algae generate, exchange, and process biological information.</p></li>
+        <li class="lcard"><span class="lnum" aria-hidden="true">02</span><p class="lkick">Integrated disciplines</p><p>By integrating biochemistry, algal biotechnology, molecular communication theory, and mathematical modeling, the platform provides an interactive environment for investigating the communication dynamics of living algal networks.</p></li>
+        <li class="lcard"><span class="lnum" aria-hidden="true">03</span><p class="lkick">Our approach</p><p>Our approach aims to bridge fundamental biological discovery, computational modeling, and future experimental validation, establishing scientific foundations for biological digital twins, communication-aware biotechnologies, and sustainable innovation.</p></li>
+      </ol>
+    </div>
+  </div>
+  <!-- Lab hero: still photo background that fades in from the cards and out into the closing statement, copy above, the live lab panel below -->
   <div class="lhero">
     <div class="lbg" aria-hidden="true"></div>
     <div class="wrap lhero-in">
@@ -207,15 +218,6 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     </div>
   </div>
   <div class="wrap">
-    <!-- About the lab: tagline stays pinned while the cards stack on scroll -->
-    <div class="lsplit">
-      <div class="lpin"><p class="lab-tag">Exploring Living Networks. <em>Decoding Biological Communication.</em></p></div>
-      <ol class="lstack">
-        <li class="lcard"><span class="lnum" aria-hidden="true">01</span><p class="lkick">The platform</p><p>The Internet of Algae Lab is an interactive scientific research platform developed by Algaentia BioTech Labs to explore how algae generate, exchange, and process biological information.</p></li>
-        <li class="lcard"><span class="lnum" aria-hidden="true">02</span><p class="lkick">Integrated disciplines</p><p>By integrating biochemistry, algal biotechnology, molecular communication theory, and mathematical modeling, the platform provides an interactive environment for investigating the communication dynamics of living algal networks.</p></li>
-        <li class="lcard"><span class="lnum" aria-hidden="true">03</span><p class="lkick">Our approach</p><p>Our approach aims to bridge fundamental biological discovery, computational modeling, and future experimental validation, establishing scientific foundations for biological digital twins, communication-aware biotechnologies, and sustainable innovation.</p></li>
-      </ol>
-    </div>
     <!-- Closing statement: a biological wave turns into a digital signal -->
     <div class="lfuture rise">
       <svg class="lwave" viewBox="0 0 600 60" aria-hidden="true" preserveAspectRatio="none"><path class="lw-bio" d="M0 30 C25 5 50 5 75 30 S125 55 150 30 S200 5 225 30 S275 55 300 30"/><path class="lw-dig" d="M300 30 H320 V8 H360 V52 H400 V8 H420 V52 H470 V8 H510 V30 H600"/><circle class="lw-dot" r="4" cx="300" cy="30"/></svg>
