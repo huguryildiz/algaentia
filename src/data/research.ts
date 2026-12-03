@@ -4,7 +4,7 @@ export const AREAS = [
     slug: 'algal-communication',
     icon: 'network',
     // Background photo and card width in the bento grid
-    img: '/research/comm.webp',
+    img: '/research/comm-network.webp',
     wide: false,
     title: 'Algal Communication Networks',
     short: 'Chemical, electrical, optical, mechanical and VOC-mediated signaling.',
