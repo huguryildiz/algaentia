@@ -116,7 +116,6 @@
   /* Frosted brand chip above the hero title, legible on sky and on dark water */
   /* Hero label with a leaf dot, matching the section labels */
   .sh-dot { display: flex; align-items: center; gap: .6rem; }
-  .sh-eyebrow { font-size: .75rem !important; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 1.1rem !important; opacity: .85; }
   .sh-under { bottom: 12vh; }
   .sh-qs { top: 8vh; max-width: 560px; }
   .sh-net { top: 8vh; }
@@ -181,7 +180,6 @@
   .btn.ghost { color: var(--navy); background: transparent; }
 
   /* Small label with a leading dot */
-  .dot-eyebrow { margin: 0 0 2rem; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
   /* Large, light display headline with tight tracking */
   .display { font-weight: 400; font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 1.04; letter-spacing: -.028em; margin: 0; max-width: 16ch; }
   .display.sm { font-size: clamp(2.2rem, 4.2vw, 3.6rem); max-width: 20ch; }
@@ -230,10 +228,8 @@
   .scope { position: relative; overflow: hidden; margin: 3.5rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); padding: clamp(1.8rem, 4.5vw, 3.4rem); border-radius: 28px; border: 1px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, var(--navy), var(--lagoon) 50%, var(--leaf)) border-box; box-shadow: 0 40px 80px -50px rgba(13,27,74,.55), 0 2px 6px -2px rgba(13,27,74,.08); }
   .scope > * { position: relative; }
   @media (max-width: 860px) { .scope { grid-template-columns: 1fr; } }
-  .scope .st-eyebrow { margin-bottom: 1rem; }
   /* Title: large serif with an italic green second half */
   .scope-h { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.08; margin: 0 0 1.2rem; letter-spacing: -.01em; }
-  .scope-h em { font-style: italic; font-weight: 500; color: var(--green); }
   .scope-lead { margin: 0; font-family: var(--display); font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.5; color: var(--ink); }
   /* Numbered points separated by hairlines */
   .scope-pts { list-style: none; margin: 0; padding: 0; display: grid; align-content: center; }
@@ -442,7 +438,6 @@
   @media (prefers-reduced-motion: reduce) { .ncard, .ncover img, .ngal img, .nart .icon, .nmore span { transition: none; } .nglow { animation: none; } }
 
   /* Where we are: modeled, measured, planned */
-  .st-eyebrow { margin: 0 0 .6rem; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
   .st-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
   @media (max-width: 860px) { .st-cols { grid-template-columns: 1fr; } }
   .st-col { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem 1.6rem; }
@@ -518,7 +513,6 @@
   .lab-title { display: flex; align-items: center; gap: 1rem; }
   .lab-icon { flex: none; width: 52px; height: 52px; }
   .lurl img { width: 14px; height: 14px; margin-right: .45rem; vertical-align: -2px; }
-  .lab-eyebrow { margin: 0 0 .6rem; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #5fe0a8; }
   .lab .lead { color: #b8ccc8; margin: 0 0 1.2rem; }
   /* Lab tagline under the title and closing line under the preview */
   .lab-tag { margin: 0 0 1rem; font-family: var(--display); font-style: italic; font-size: 1.25rem; color: #e6f4ee; }
@@ -560,8 +554,7 @@
   .lab > .wrap { position: relative; z-index: 1; }
   .lhero-in { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem 3.5rem; align-items: end; }
   .lhero-text { display: contents; }
-  .lhero-text > .lab-eyebrow, .lhero-text > .lab-title { grid-column: 1; }
-  .lhero-text > .lab-eyebrow { align-self: end; margin-bottom: -1rem; }
+  .lhero-text > .lab-title { grid-column: 1; grid-row: 1 / span 2; align-self: end; }
   .lhero-text > .lead { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
   .lhero-text > .chans { grid-column: 1 / -1; grid-row: 3; }
   .lhero-text > .lcta { grid-column: 1 / -1; grid-row: 3; justify-self: end; }
@@ -582,7 +575,6 @@
     /* Phones: scale the photo by height so its dark lower edge, not a bright band, meets the section color */
     .lbg { background-size: auto 760px; background-position: 40% top; }
     .lhero-text > * { grid-column: 1 !important; grid-row: auto !important; }
-    .lhero-text > .lab-eyebrow { margin-bottom: 0; }
     .lhero-text > .lcta { justify-self: start; }
     .lhint { display: none; }
   }
@@ -590,7 +582,6 @@
   .lsplit { display: grid; grid-template-columns: 1fr 1.35fr; gap: 4rem; }
   .lpin { position: sticky; top: 130px; align-self: start; }
   .lab .lab-tag { margin: 0; font-family: var(--display); font-style: normal; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.08; letter-spacing: -.02em; color: #f2fbf7; }
-  .lab-tag em, .lab-close em { font-style: italic; color: #5fe0a8; }
   .lstack { list-style: none; margin: 0; padding: 0 0 2rem; display: grid; gap: 2.2rem; }
   .lcard { position: sticky; top: calc(120px + var(--i, 0) * 22px); min-height: 290px; padding: 2.2rem 2.3rem 2.4rem; border-radius: 24px; background: linear-gradient(160deg, #123236, #0a1d20 60%); border: 1px solid rgba(95,224,168,.2); box-shadow: 0 30px 60px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06); transform-origin: 50% 0; transform: scale(calc(1 - var(--k, 0) * .06)); filter: brightness(calc(1 - var(--k, 0) * .35)); overflow: hidden; }
   .lcard:nth-child(2) { --i: 1; }
@@ -686,7 +677,6 @@
   .cgrid.cf-layout { align-items: start; grid-template-columns: 1fr 1.35fr; }
   @media (max-width: 900px) { .cgrid.cf-layout { grid-template-columns: 1fr; } }
   /* Contact intro: editorial headline, lead paragraph, threaded body, glass inquiry card */
-  .contact h2 .cbrand { font-style: italic; color: #b9e59a; }
   .csubhead { display: flex; align-items: center; gap: .9rem; font-family: var(--display); font-style: italic; color: #b9e59a; font-size: 1.12rem; line-height: 1.45; margin: 0 0 1.8rem; }
   .csubhead::before { content: ''; flex: none; width: 2.2rem; height: 1px; background: linear-gradient(90deg, #79c043, transparent); }
   .cintro .cbody p { color: #c3d2e1; font-size: .98rem; line-height: 1.75; margin: 0; }
@@ -719,7 +709,6 @@
   .contact > .cgrid { z-index: 2; }
   .cgrid { position: relative; display: grid; grid-template-columns: 1fr 1.05fr; gap: 3.5rem; align-items: center; }
   @media (max-width: 900px) { .cgrid { grid-template-columns: 1fr; gap: 2rem; } }
-  .ceyebrow { margin: 0 0 .8rem; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a6dc7a; }
   .contact h2 { color: #ffffff; margin: 0 0 1rem; }
   .contact .lead { color: #cfdbe8; margin: 0 0 1.6rem; }
   /* Routing panel: frosted card with three action rows */
