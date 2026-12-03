@@ -21,6 +21,7 @@ import flowJs from '../scripts/flow.js?raw';
 import labJs from '../scripts/lab.js?raw';
 import molJs from '../scripts/molecules.js?raw';
 import visionJs from '../scripts/vision.js?raw';
+import tiltJs from '../scripts/tilt.js?raw';
 
 // Two-digit card numbers: 01, 02, ...
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -40,7 +41,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     <canvas class="sh-canvas" aria-hidden="true"></canvas>
 
     <div class="sh-beat sh-hero" data-in="0" data-out=".09">
-      <p class="sh-eyebrow sh-dot">BioTech Labs</p>
+      <p class="sh-eyebrow">BioTech Labs</p>
       <h1>Engineering Communication-Aware Technologies for Living Algal Networks</h1>
     </div>
 
@@ -75,7 +76,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 
 <section class="intro">
   <div class="wrap">
-    <div class="card-lg">
+    <div class="card-lg" data-tilt>
       <p class="motto">Decoding Nature&#8217;s Communication. Engineering a Sustainable Future.</p>
       <p class="lead">Algaentia BioTech Labs develops communication-theoretic models of how algae sense and signal, and works toward multimodal sensing systems and digital twins built on them. Our work integrates algal biotechnology, molecular communication, artificial intelligence, and next-generation bio-cyber systems.</p>
       <ul class="pills"><li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2"/><circle cx="10" cy="18" r="3"/><path d="M8.4 6.4l7.6 1.2M6.9 8.3l1.9 6.9M12.4 16.2l4.4-6.5"/></svg>Molecular Communication</li><li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4l-5.1-10.2a2 2 0 0 1-.2-.9V2M8.5 2h7M7 16h10"/></svg>Algae Biotechnology</li><li><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></svg>Sustainability</li></ul>
@@ -230,27 +231,26 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 
 <section class="band tint vis" data-vis>
   <!-- Vision: sticky label with a progress rail, headline, then three statements that light up word by word on scroll -->
-  <div class="vis-glow" aria-hidden="true"></div>
   <div class="wrap split">
     <div class="vis-side">
       <p class="side">Our vision</p>
       <div class="vis-rail" aria-hidden="true"><span class="vis-fill"></span></div>
-      <ol class="vis-index" aria-hidden="true"><li><span>01</span>Envision</li><li><span>02</span>Investigate</li><li><span>03</span>Translate</li></ol>
+      <ol class="vis-index" aria-hidden="true"><li>Envision</li><li>Investigate</li><li>Translate</li></ol>
     </div>
     <div>
       <h2 class="display sm lr rise"><span class="line"><span>From living signals</span></span> <span class="line"><span>to tested models,</span></span> <span class="line"><span><em>then to applications.</em></span></span></h2>
       <p class="support rise">We study how algae sense, signal and respond. We pursue an application only where it can be tested against measurements.</p>
       <div class="vis-steps">
         <div class="vis-step" data-vstep>
-          <p class="vis-k"><span>01</span>Envision</p>
+          <p class="vis-k">Envision</p>
           <p class="vis-t">At Algaentia BioTech Labs, we envision a future in which science and technology foster a more sustainable and harmonious relationship between humanity and nature. Our interdisciplinary research integrates algal biotechnology, molecular and biological communication, advanced sensing, artificial intelligence, and digital technologies.</p>
         </div>
         <div class="vis-step" data-vstep>
-          <p class="vis-k"><span>02</span>Investigate</p>
+          <p class="vis-k">Investigate</p>
           <p class="vis-t">We investigate algae as dynamic living systems capable of sensing environmental changes, exchanging molecular signals, adapting to stress, and coordinating biological responses. By translating these complex biological processes into measurable, predictive, and communication-theoretic models, we seek to unlock new opportunities in environmental monitoring, carbon capture, sustainable food systems, health technologies, biomaterials, and climate-resilient biotechnology.</p>
         </div>
         <div class="vis-step" data-vstep>
-          <p class="vis-k"><span>03</span>Translate</p>
+          <p class="vis-k">Translate</p>
           <p class="vis-t">Grounded in testable hypotheses and interdisciplinary collaboration, our mission is to advance the fundamental understanding of algal systems and translate scientific discoveries into validated, scalable, and environmentally responsible technologies.</p>
         </div>
       </div>
@@ -366,5 +366,6 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   <script is:inline set:html={labJs} />
   <script is:inline set:html={molJs} />
   <script is:inline set:html={visionJs} />
+  <script is:inline set:html={tiltJs} />
 </Fragment>
 </Site>
