@@ -20,6 +20,7 @@ import formJs from '../scripts/form.js?raw';
 import flowJs from '../scripts/flow.js?raw';
 import labJs from '../scripts/lab.js?raw';
 import molJs from '../scripts/molecules.js?raw';
+import visionJs from '../scripts/vision.js?raw';
 
 // Two-digit card numbers: 01, 02, ...
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -225,17 +226,32 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
 </section>
 
 
-<section class="band tint">
+<section class="band tint vis" data-vis>
+  <!-- Vision: sticky label with a progress rail, headline, then three statements that light up word by word on scroll -->
+  <div class="vis-glow" aria-hidden="true"></div>
   <div class="wrap split">
-    <p class="side">Our vision</p>
+    <div class="vis-side">
+      <p class="side">Our vision</p>
+      <div class="vis-rail" aria-hidden="true"><span class="vis-fill"></span></div>
+      <ol class="vis-index" aria-hidden="true"><li><span>01</span>Envision</li><li><span>02</span>Investigate</li><li><span>03</span>Translate</li></ol>
+    </div>
     <div>
       <h2 class="display sm lr rise"><span class="line"><span>From living signals</span></span> <span class="line"><span>to tested models,</span></span> <span class="line"><span><em>then to applications.</em></span></span></h2>
       <p class="support rise">We study how algae sense, signal and respond. We pursue an application only where it can be tested against measurements.</p>
-      <details class="vmore"><summary>Read our full vision</summary><div class="prose">
-      <p>At Algaentia BioTech Labs, we envision a future in which science and technology foster a more sustainable and harmonious relationship between humanity and nature. Our interdisciplinary research integrates algal biotechnology, molecular and biological communication, advanced sensing, artificial intelligence, and digital technologies.</p>
-      <p>We investigate algae as dynamic living systems capable of sensing environmental changes, exchanging molecular signals, adapting to stress, and coordinating biological responses. By translating these complex biological processes into measurable, predictive, and communication-theoretic models, we seek to unlock new opportunities in environmental monitoring, carbon capture, sustainable food systems, health technologies, biomaterials, and climate-resilient biotechnology.</p>
-      <p>Grounded in testable hypotheses and interdisciplinary collaboration, our mission is to advance the fundamental understanding of algal systems and translate scientific discoveries into validated, scalable, and environmentally responsible technologies.</p>
-      </div></details>
+      <div class="vis-steps">
+        <div class="vis-step" data-vstep>
+          <p class="vis-k"><span>01</span>Envision</p>
+          <p class="vis-t">At Algaentia BioTech Labs, we envision a future in which science and technology foster a more sustainable and harmonious relationship between humanity and nature. Our interdisciplinary research integrates algal biotechnology, molecular and biological communication, advanced sensing, artificial intelligence, and digital technologies.</p>
+        </div>
+        <div class="vis-step" data-vstep>
+          <p class="vis-k"><span>02</span>Investigate</p>
+          <p class="vis-t">We investigate algae as dynamic living systems capable of sensing environmental changes, exchanging molecular signals, adapting to stress, and coordinating biological responses. By translating these complex biological processes into measurable, predictive, and communication-theoretic models, we seek to unlock new opportunities in environmental monitoring, carbon capture, sustainable food systems, health technologies, biomaterials, and climate-resilient biotechnology.</p>
+        </div>
+        <div class="vis-step" data-vstep>
+          <p class="vis-k"><span>03</span>Translate</p>
+          <p class="vis-t">Grounded in testable hypotheses and interdisciplinary collaboration, our mission is to advance the fundamental understanding of algal systems and translate scientific discoveries into validated, scalable, and environmentally responsible technologies.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -347,5 +363,6 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   <script is:inline set:html={flowJs} />
   <script is:inline set:html={labJs} />
   <script is:inline set:html={molJs} />
+  <script is:inline set:html={visionJs} />
 </Fragment>
 </Site>

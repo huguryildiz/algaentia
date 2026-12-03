@@ -251,11 +251,34 @@
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 3rem; align-items: start; }
   @media (max-width: 820px) { .split { grid-template-columns: 1fr; gap: 1rem; } }
   .side { font-family: var(--display); font-size: 1.6rem; color: var(--head); margin: 0; }
-  /* Full vision text, folded under the statement */
-  .vmore { margin-top: 1.4rem; max-width: 68ch; }
-  .vmore summary { cursor: pointer; font-weight: 700; color: var(--navy); }
-  .vmore summary:hover { color: var(--green); }
-  .vmore .prose { margin-top: 1rem; color: var(--muted); }
+  /* Vision story: soft drifting glow behind the section */
+  .vis { position: relative; overflow: clip; }
+  .vis > .wrap { position: relative; z-index: 1; }
+  .vis-glow { position: absolute; inset: -20% -10%; pointer-events: none; background: radial-gradient(38% 30% at 78% 30%, rgba(121,192,67,.16), transparent 70%), radial-gradient(34% 28% at 18% 75%, rgba(43,143,214,.12), transparent 70%); transform: translate3d(0, calc(var(--vp, .5) * -12%), 0); will-change: transform; }
+  /* Left column stays in view while the statements scroll past */
+  .vis-side { position: sticky; top: 7rem; display: grid; gap: 1.6rem; }
+  /* Thin rail that fills with section progress */
+  .vis-rail { position: relative; width: 2px; height: 140px; margin-left: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .vis-fill { position: absolute; inset: 0; background: linear-gradient(180deg, var(--lagoon), var(--leaf)); transform-origin: top; transform: scaleY(var(--vp, 1)); }
+  /* Chapter index: the active statement's name turns dark */
+  .vis-index { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--muted) 55%, transparent); }
+  .vis-index li { display: flex; gap: .8rem; align-items: baseline; transition: color .5s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .vis-index span { font-family: var(--display); font-size: .95rem; letter-spacing: 0; color: var(--leaf); }
+  .vis-index li.on { color: var(--head); transform: translateX(6px); }
+  /* Three statements separated by hairlines */
+  .vis-steps { margin-top: clamp(3rem, 7vw, 5rem); display: grid; }
+  .vis-step { padding: clamp(2rem, 4vw, 2.8rem) 0; border-top: 1px solid var(--line); }
+  .vis-k { display: flex; gap: .9rem; align-items: baseline; margin: 0 0 1rem; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+  .vis-k span { font-family: var(--display); font-size: 1.5rem; font-weight: 600; letter-spacing: 0; line-height: 1; color: transparent; background: linear-gradient(160deg, var(--navy), var(--lagoon) 55%, var(--leaf)); -webkit-background-clip: text; background-clip: text; }
+  .vis-t { margin: 0; max-width: 40ch; font-family: var(--display); font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.45; color: var(--head); letter-spacing: -.005em; }
+  /* Word-by-word fill: words start faint and reach full ink as the statement crosses the viewport */
+  .vis-t .w { opacity: .26; transition: opacity .45s ease; }
+  .vis-t .w.on { opacity: 1; }
+  @media (max-width: 820px) {
+    .vis-side { position: static; }
+    .vis-rail, .vis-index { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .vis-t .w { opacity: 1; transition: none; } .vis-glow { transform: none; } }
 
   /* Highlights */
   .feature { display: grid; gap: .5rem; margin: 2rem 0; padding: 1.8rem; border-radius: var(--radius); background: var(--deep); color: var(--deep-ink); }
