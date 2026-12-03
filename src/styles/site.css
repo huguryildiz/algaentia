@@ -844,10 +844,10 @@
   .m-pulse.d2 { animation-delay: 2s; } .m-pulse.d3 { animation-delay: 4s; }
   @keyframes m-pulse { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(4.75); opacity: 0; } }
   .m-cell { fill: var(--green); filter: drop-shadow(0 0 14px rgba(121, 192, 67, .7)); }
-  /* Small listener cells drifting on the outer rings */
-  .m-sat { fill: var(--navy); opacity: .75; animation: m-bob 7s ease-in-out infinite; }
-  .m-sat.s2 { fill: var(--lagoon); animation-delay: -2.5s; } .m-sat.s3 { fill: var(--leaf); animation-delay: -4.5s; }
-  @keyframes m-bob { 50% { transform: translateY(-8px); } }
+  /* Signal molecules moved by molecules.js, with bonds between touching pairs */
+  .m-mol { fill: var(--navy); opacity: .8; }
+  .m-mol.k2 { fill: var(--lagoon); } .m-mol.k3 { fill: var(--leaf); opacity: .95; }
+  .m-bond { fill: none; stroke: var(--green); stroke-width: 1; opacity: .35; stroke-linecap: round; }
   /* Body: large lede left, name anatomy right, split by a hairline */
   .m-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
   .m-lede { margin: 0; font-family: var(--display); font-size: clamp(1.55rem, 2.5vw, 2.15rem); line-height: 1.28; letter-spacing: -.012em; color: var(--head); max-width: 24ch; }
@@ -865,4 +865,4 @@
     .m-waves { display: none; }
     .m-body { grid-template-columns: 1fr; }
   }
-  @media (prefers-reduced-motion: reduce) { .m-pulse, .m-sat { animation: none; } .m-name li { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .m-pulse { animation: none; } .m-name li { transition: none; } }

@@ -20,6 +20,7 @@ import formJs from '../scripts/form.js?raw';
 import flowJs from '../scripts/flow.js?raw';
 import labJs from '../scripts/lab.js?raw';
 import labBgJs from '../scripts/labbg.js?raw';
+import molJs from '../scripts/molecules.js?raw';
 
 // Two-digit card numbers: 01, 02, ...
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -90,7 +91,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         <p class="dot-eyebrow">Mission</p>
         <h2 class="display lr rise"><span class="line"><span>Algae are talking.</span></span> <span class="line"><span>We build the models</span></span> <span class="line"><span><em>to listen.</em></span></span></h2>
       </div>
-      <!-- Concentric rings spreading from a single cell: the signal the headline talks about -->
+      <!-- Concentric rings spreading from a single cell, with signal molecules that cluster and disperse -->
       <svg class="m-waves" viewBox="0 0 400 400" aria-hidden="true">
         <circle class="m-ring" cx="200" cy="200" r="190"/>
         <circle class="m-ring" cx="200" cy="200" r="150"/>
@@ -100,9 +101,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
         <circle class="m-pulse d2" cx="200" cy="200" r="40"/>
         <circle class="m-pulse d3" cx="200" cy="200" r="40"/>
         <circle class="m-cell" cx="200" cy="200" r="16"/>
-        <circle class="m-sat" cx="350" cy="130" r="6"/>
-        <circle class="m-sat s2" cx="95" cy="310" r="4.5"/>
-        <circle class="m-sat s3" cx="300" cy="345" r="3.5"/>
+        <g data-mol></g>
       </svg>
     </div>
     <div class="m-body">
@@ -349,5 +348,6 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   <script is:inline set:html={flowJs} />
   <script is:inline set:html={labJs} />
   <script is:inline set:html={labBgJs} />
+  <script is:inline set:html={molJs} />
 </Fragment>
 </Site>
