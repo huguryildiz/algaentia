@@ -10,6 +10,7 @@ export const PUBLICATIONS = [
     title: 'Molecular Type Division Multiplexing via Algae Volatile Organic Compounds',
     venue: 'ACM NanoCom 2026, Association for Computing Machinery, New York, NY, USA',
     year: 2026,
+    pages: '127–128',
     doi: '10.1145/3818305.3830272',
     // Figure from the paper, shown under the finding
     fig: { src: '/papers/mtdm-fig1.jpg', w: 1200, h: 744, alt: 'Diagram of molecular type division multiplexing: N algal VOC species are released together, diffuse with different coefficients and are decoded by one selective receptor each.', credit: 'Fig. 1 from the paper. © ACM.' },
@@ -28,6 +29,7 @@ export const PUBLICATIONS = [
       'The Internet of Algae: End-to-End Communication-Theoretic Models for Photosynthetic Molecular Networks',
     venue: 'IEEE Transactions on Molecular, Biological, and Multi-Scale Communications, vol. 12, pp. 796–816',
     year: 2026,
+    pages: '796–816', volume: '12',
     doi: '10.1109/TMBMC.2026.3711050',
     // Figure from the paper, shown under the finding
     fig: { src: '/papers/ioa-fig2.jpg', w: 1200, h: 493, alt: 'Diagram comparing an algal cell with an IoT device: nucleus, chloroplast, receptors and cilium mapped to processor, solar panel, sensors and actuator.', credit: 'Fig. 2 from the paper. © IEEE.' },
@@ -46,6 +48,7 @@ export const PUBLICATIONS = [
     venue:
       'IEEE Transactions on Molecular, Biological, and Multi-Scale Communications, vol. 11, no. 4, pp. 468–481, Dec. 2025',
     year: 2025,
+    pages: '468–481', volume: '11', issue: '4',
     doi: '10.1109/TMBMC.2025.3615926',
     // Figure from the paper, shown under the finding
     fig: { src: '/papers/algae-comm-fig.jpg', w: 820, h: 770, alt: 'Circular diagram of macroalgae and microalgae taking in CO2 and nitrogen to make proteins, lipids, pigments and other products, ringed by applications: biofuel, energy, food packaging, tissue engineering, bioceramics, textiles, climate regulation, air purification and sustainable architecture.', credit: 'Figure from the paper. © IEEE.' },
@@ -54,3 +57,24 @@ export const PUBLICATIONS = [
     url: 'https://doi.org/10.1109/TMBMC.2025.3615926',
   },
 ];
+
+type Paper = (typeof PUBLICATIONS)[number];
+export const authorNames = (p: Paper) => p.authors.split(/, | and /);
+export const venueName = (p: Paper) => p.venue.split(/, (?:vol\. |Association for )/)[0];
+
+export function bibtex(p: Paper) {
+  const journal = p.type === 'Journal';
+  const fields = {
+    author: authorNames(p).join(' and '),
+    title: `{${p.title.replaceAll('’', "'")}}`,
+    [journal ? 'journal' : 'booktitle']: venueName(p),
+    year: p.year,
+    volume: p.volume,
+    number: p.issue,
+    pages: p.pages.replace('–', '--'),
+    doi: p.doi,
+  };
+  const body = Object.entries(fields).filter(([, value]) => value != null)
+    .map(([key, value]) => `  ${key} = {${value}}`).join(',\n');
+  return `@${journal ? 'article' : 'inproceedings'}{${p.id},\n${body}\n}`;
+}

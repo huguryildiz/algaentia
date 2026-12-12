@@ -9,7 +9,7 @@ import InstagramFeed from '../components/InstagramFeed.astro';
 import { BRAND } from '../data/brand-icons';
 import { getCollection } from 'astro:content';
 import { AREAS, EMERGING } from '../data/research';
-import { PUBLICATIONS } from '../data/publications';
+import { PUBLICATIONS, bibtex } from '../data/publications';
 import { TEAM } from '../data/team';
 import pageJs from '../scripts/page.js?raw';
 import heroJs from '../scripts/hero.js?raw';
@@ -149,18 +149,29 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
       {AREAS.map((a) => {
         // Photo card: background image, shade, paper-count pill, title, short text
         const n = a.pubs.length;
-        const body = (
-          <Fragment>
+        const papers = a.pubs.map((id) => {
+          const paper = PUBLICATIONS.find((p) => p.id === id);
+          if (!paper) throw new Error(`Unknown publication: ${id}`);
+          return paper;
+        });
+        const label = <Fragment><span class="rpill-ico" aria-hidden="true">✓</span>{n} related paper{n === 1 ? '' : 's'}</Fragment>;
+        return (
+          <div class={`rcard rise ${a.wide ? 'rwide' : 'rnarrow'}`}>
             <img class="rbg" src={a.img} alt="" loading="lazy" decoding="async">
             <span class="rshade" aria-hidden="true"></span>
-            <span class="rpill"><span class="rpill-ico" aria-hidden="true">✓</span>{n} related paper{n === 1 ? '' : 's'}</span>
+            {n === 1 ? (
+              <a class="rpill" href={`#${papers[0].id}`} aria-label={`1 related paper for ${a.title}`}>{label}</a>
+            ) : n > 1 && (
+              <details class="rpapers">
+                <summary class="rpill" aria-label={`${n} related papers for ${a.title}`}>{label}</summary>
+                <div>{papers.map((p) => <a href={`#${p.id}`}>{p.title}</a>)}</div>
+              </details>
+            )}
             <div class="rhead"><span class="rico"><Icon name={a.icon} size={24} /></span><h3 class="rtitle">{a.title.replace('-', '\u2011')}</h3></div>
             <span class="rfoot"><span class="rshort">{a.short}</span>{a.lab && <span class="rgo"><span class="rdot" aria-hidden="true"></span>Interactive lab <span aria-hidden="true">→</span></span>}</span>
-          </Fragment>
+            {a.lab && <a class="rlab" href="#lab" aria-label={`${a.title} interactive lab`}></a>}
+          </div>
         );
-        const cls = `rcard rise ${a.wide ? 'rwide' : 'rnarrow'}`;
-        // The lab area is a link to the lab section; the others are plain cards
-        return a.lab ? <a href="#lab" class={cls}>{body}</a> : <div class={cls}>{body}</div>;
       })}
     </div>
     <h3 class="sub">Topics under development</h3>
@@ -262,7 +273,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
     <InstagramFeed />
     <h2 class="pubs-h" id="publications">Publications</h2>
     {PUBLICATIONS.map((p, i) => (
-      <article class="pcard rise"><span class="pnum" aria-hidden="true">{pad(i + 1)}</span><div class="pside"><span class="pyear">{p.year}</span><span class={`ptype ${p.type === 'Journal' ? 'j' : 'c'}`}>{p.type}</span></div><div class="pmain"><p class="pvenue">{p.venueShort}</p><h3 class="ptitle"><a href={p.url} target="_blank" rel="noopener">{p.title}</a></h3><p class="pfind">{p.finding}</p>{'fig' in p && p.fig && <figure class="pfig"><img src={p.fig.src} alt={p.fig.alt} width={p.fig.w} height={p.fig.h} loading="lazy"><figcaption>{p.fig.credit}</figcaption></figure>}<p class="pauthors">{p.authors}</p><p class="psource">{p.ref}</p><div class="pactions"><a class="pread" href={p.url} target="_blank" rel="noopener">Read paper <span aria-hidden="true">→</span></a><button class="pcite" type="button" data-cite={cite(p)}><span class="lbl">Copy citation</span></button><a class="pdoi" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI {p.doi}</a></div></div></article>
+      <article class="pcard rise" id={p.id} tabindex="-1" aria-labelledby={`${p.id}-title`}><span class="pnum" aria-hidden="true">{pad(i + 1)}</span><div class="pside"><span class="pyear">{p.year}</span><span class={`ptype ${p.type === 'Journal' ? 'j' : 'c'}`}>{p.type}</span></div><div class="pmain"><p class="pvenue">{p.venueShort}</p><h3 class="ptitle" id={`${p.id}-title`}><a href={p.url} target="_blank" rel="noopener">{p.title}</a></h3><p class="pfind">{p.finding}</p>{'fig' in p && p.fig && <figure class="pfig"><img src={p.fig.src} alt={p.fig.alt} width={p.fig.w} height={p.fig.h} loading="lazy"><figcaption>{p.fig.credit}</figcaption></figure>}<p class="pauthors">{p.authors}</p><p class="psource">{p.ref}</p><div class="pactions"><a class="pread" href={p.url} target="_blank" rel="noopener">Read paper <span aria-hidden="true">→</span></a><button class="pcite" type="button" data-cite={cite(p)}><span class="lbl" aria-live="polite">Copy citation</span></button><button class="pcite" type="button" data-cite={bibtex(p)}><span class="lbl" aria-live="polite">Copy BibTeX</span></button><a class="pdoi" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI {p.doi}</a></div></div></article>
     ))}
   </div>
 </section>

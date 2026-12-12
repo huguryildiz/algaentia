@@ -2,6 +2,8 @@
 // Shared page shell: SEO tags, skip link, header with the phone menu, and footer
 import '../styles/fonts.css';
 import '../styles/site.css';
+import { PUBLICATIONS, authorNames, venueName } from '../data/publications';
+import { TEAM } from '../data/team';
 import { SITE } from '../site.config';
 import menuJs from '../scripts/menu.js?raw';
 import consentJs from '../scripts/consent.js?raw';
@@ -18,7 +20,7 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const to = (id: string) => (home ? `#${id}` : `/#${id}`);
 // Organization structured data, present on every page
 const org = {
-  '@context': 'https://schema.org',
+  '@id': SITE.url + '/#organization',
   '@type': 'ResearchOrganization',
   name: SITE.name,
   alternateName: SITE.brand,
@@ -26,6 +28,28 @@ const org = {
   description: SITE.description,
   sameAs: [SITE.linkedin, ...Object.values(SITE.social)],
   areaServed: ['Türkiye', 'United States'],
+};
+const organization = { '@id': org['@id'] };
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    org,
+    { '@type': 'WebSite', url: SITE.url, name: SITE.name, publisher: organization },
+    ...(home ? [
+      ...TEAM.map((m) => ({
+        '@type': 'Person', name: m.name, honorificPrefix: m.title,
+        sameAs: [`https://orcid.org/${m.orcid}`, m.linkedin], memberOf: organization,
+      })),
+      ...PUBLICATIONS.map((p) => ({
+        '@type': 'ScholarlyArticle', '@id': `https://doi.org/${p.doi}`,
+        headline: p.title, identifier: p.doi, url: p.url,
+        author: authorNames(p).map((name) => ({ '@type': 'Person', name })),
+        datePublished: String(p.year), pagination: p.pages,
+        isPartOf: { '@type': p.type === 'Journal' ? 'Periodical' : 'CreativeWork', name: venueName(p) },
+      })),
+      { '@type': 'WebApplication', name: 'Internet of Algae Lab', url: 'https://ioa-lab.algaentia.com/', creator: organization },
+    ] : []),
+  ],
 };
 // Main navigation, in page order
 const NAV = [
@@ -64,7 +88,7 @@ const year = new Date().getFullYear();
     <!-- Typefaces are served from this site; the two used above the fold load first -->
     <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />
     <!-- Consent defaults run first; Tag Manager loads only after analytics cookies are accepted -->
     <script is:inline set:html={`window.GTM_ID=${JSON.stringify(SITE.gtm)};\n${consentJs}`} />
     <!-- GoatCounter page-view counter; sets no cookies, so it does not wait for consent -->
