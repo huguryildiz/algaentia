@@ -19,6 +19,7 @@ npm-debug.log*
 .impeccable/
 # Copy briefs, drafts and production notes; kept locally only
 docs/
-# Local instructions and settings for Claude Code
+# Local instructions and settings for AI coding agents
 CLAUDE.md
+AGENTS.md
 .claude/
