@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1><img src="brand-source/logo.svg" width="360" alt="Algaentia BioTech Labs"></h1>
+<h1><img src="public/logo.png" width="360" alt="Algaentia BioTech Labs"></h1>
 
 **Research Website**
 
@@ -73,9 +73,10 @@ the matching section of the home page.
 
 ## Brand assets
 
-Use [the full logo](brand-source/logo.svg) on a white background and
-[the transparent mark](public/mark.svg) in compact layouts. The lettering is
-outlined, so neither file needs a font. The website serves the two SVGs at
+Use the [transparent full logo](public/logo.png) on light backgrounds and
+[the transparent mark](public/mark.svg) in compact layouts. The website serves
+the PNG at [`/logo.png`](https://algaentia.com/logo.png). The original
+full logo and mark remain available as SVGs at
 [`/logo.svg`](https://algaentia.com/logo.svg) and
 [`/mark.svg`](https://algaentia.com/mark.svg).
 
