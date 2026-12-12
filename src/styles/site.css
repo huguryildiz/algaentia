@@ -64,7 +64,7 @@
   .brand { display: flex; align-items: center; gap: .6rem; }
   .brand img { height: auto; }
   .brand-mark { width: 54px; }
-  .brand-wordmark { width: 184px; }
+  .brand-wordmark { width: 166px; }
   .nav { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
   .nav a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--ink); }
   .nav a:hover { color: var(--green); }
@@ -84,7 +84,7 @@
   @media (max-width: 760px) {
     .bar { min-height: 64px; }
     .brand-mark { width: 42px; }
-    .brand-wordmark { width: 154px; }
+    .brand-wordmark { width: 140px; }
     .mn-btn { display: block; }
     .top.mn-open { background: var(--bg); border-color: var(--line); }
     .mn-nav { position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 64px - env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; justify-content: space-between; padding: 1rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); background: radial-gradient(90% 50% at 100% 100%, rgba(121,192,67,.16), transparent 70%), var(--bg); overflow-y: auto; visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1), visibility 0s .4s; }
