@@ -1,0 +1,864 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-labelledby="algaentia-title">
+<title id="algaentia-title">Algaentia BioTech Labs — Algae Intelligence for a Sustainable Tomorrow.</title>
+<defs>
+<radialGradient id="algaentia-water-shadow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(218 772) rotate(0) scale(243 29)"><stop offset="0" stop-color="#0768a6" stop-opacity=".24"/><stop offset="0.5" stop-color="#0d55a6" stop-opacity=".12"/><stop offset="1" stop-color="#2f89cf" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-leaf-shadow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(736 778) rotate(3) scale(194 26)"><stop offset="0" stop-color="#004a23" stop-opacity=".4"/><stop offset="0.5" stop-color="#0c795a" stop-opacity=".21"/><stop offset="1" stop-color="#4c9b79" stop-opacity="0"/></radialGradient>
+<clipPath id="algaentia-algae-edge"><path d="M488 1C474.18 74 633.72 255 696 430C749.13 556.23 775.02 678.51 845 713L780 666C733 591 722 552 678 522C640 495 599 481 562 471C539 422 506 373 485 324L475 200Z"/></clipPath>
+<linearGradient id="algaentia-leaf-depth" gradientUnits="userSpaceOnUse" x1="540" y1="430" x2="604" y2="338"><stop offset="0" stop-color="#c3eee9"/><stop offset="0.25" stop-color="#7d6671"/><stop offset="0.5" stop-color="#3f3860"/><stop offset="0.75" stop-color="#157073"/><stop offset="1" stop-color="#aac073"/></linearGradient>
+<linearGradient id="algaentia-fold" gradientUnits="userSpaceOnUse" x1="552" y1="459" x2="716" y2="556"><stop offset="0" stop-color="#017935"/><stop offset="0.1667" stop-color="#002c06"/><stop offset="0.3333" stop-color="#00270f"/><stop offset="0.5" stop-color="#005043"/><stop offset="0.6667" stop-color="#76fbff"/><stop offset="0.8333" stop-color="#006da2"/><stop offset="1" stop-color="#00071e"/></linearGradient>
+<radialGradient id="algaentia-reflection" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(654 496) rotate(32) scale(85 15)"><stop offset="0" stop-color="#1793a9"/><stop offset="0.5" stop-color="#104e63"/><stop offset="1" stop-color="#33282b"/></radialGradient>
+<linearGradient id="algaentia-stem" gradientUnits="userSpaceOnUse" x1="512" y1="375" x2="565" y2="350"><stop offset="0" stop-color="#2d7569"/><stop offset="0.2" stop-color="#002c05"/><stop offset="0.4" stop-color="#000e00"/><stop offset="0.6" stop-color="#003908"/><stop offset="0.8" stop-color="#107337"/><stop offset="1" stop-color="#95bc8c"/></linearGradient>
+<radialGradient id="algaentia-teal" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(523 380) rotate(53) scale(73 23)"><stop offset="0" stop-color="#00ae7f"/><stop offset="0.3333" stop-color="#008e72"/><stop offset="0.6667" stop-color="#004c3c"/><stop offset="1" stop-color="#00070c"/></radialGradient>
+<linearGradient id="algaentia-spine" gradientUnits="userSpaceOnUse" x1="536" y1="383" x2="586" y2="355"><stop offset="0" stop-color="#002b1b"/><stop offset="0.25" stop-color="#007d43"/><stop offset="0.5" stop-color="#4dbb5e"/><stop offset="0.75" stop-color="#e2fc8b"/><stop offset="1" stop-color="#fffff4"/></linearGradient>
+<linearGradient id="algaentia-rim-green" gradientUnits="userSpaceOnUse" x1="546" y1="395" x2="584" y2="364"><stop offset="0" stop-color="#004000"/><stop offset="0.25" stop-color="#178b00"/><stop offset="0.5" stop-color="#2f7700"/><stop offset="0.75" stop-color="#5e8532"/><stop offset="1" stop-color="#80c456"/></linearGradient>
+<linearGradient id="algaentia-right-side" gradientUnits="userSpaceOnUse" x1="689" y1="510" x2="735" y2="491"><stop offset="0" stop-color="#000000"/><stop offset="0.3333" stop-color="#001a00"/><stop offset="0.6667" stop-color="#578828"/><stop offset="1" stop-color="#a0ba1e"/></linearGradient>
+<linearGradient id="algaentia-edge-green" gradientUnits="userSpaceOnUse" x1="650" y1="340" x2="740" y2="587"><stop offset="0" stop-color="#e4ff70"/><stop offset="0.25" stop-color="#79b300"/><stop offset="0.5" stop-color="#287100"/><stop offset="0.75" stop-color="#003400"/><stop offset="1" stop-color="#0c5100"/></linearGradient>
+<radialGradient id="algaentia-leaf-glass" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(606 373) rotate(61) scale(198 65)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.25" stop-color="#ffffe1"/><stop offset="0.5" stop-color="#fbff9d"/><stop offset="0.75" stop-color="#e7ff51"/><stop offset="1" stop-color="#467600"/></radialGradient>
+<radialGradient id="algaentia-cell-bed" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(607 360) rotate(62) scale(213 73)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.25" stop-color="#fffffc"/><stop offset="0.5" stop-color="#efffae"/><stop offset="0.75" stop-color="#c8ee72"/><stop offset="1" stop-color="#599e35"/></radialGradient>
+<linearGradient id="algaentia-leaf-tip" gradientUnits="userSpaceOnUse" x1="503" y1="122" x2="548" y2="98"><stop offset="0" stop-color="#0a340c"/><stop offset="0.3333" stop-color="#8ebb60"/><stop offset="0.6667" stop-color="#ffffb5"/><stop offset="1" stop-color="#87b940"/></linearGradient>
+<linearGradient id="algaentia-aqua-tip" gradientUnits="userSpaceOnUse" x1="485" y1="25" x2="574" y2="207"><stop offset="0" stop-color="#000021"/><stop offset="0.25" stop-color="#000015"/><stop offset="0.5" stop-color="#001300"/><stop offset="0.75" stop-color="#002100"/><stop offset="1" stop-color="#003800"/></linearGradient>
+<linearGradient id="algaentia-edge-top" gradientUnits="userSpaceOnUse" x1="482" y1="27" x2="583" y2="205"><stop offset="0" stop-color="#004ea6"/><stop offset="0.3333" stop-color="#0c888f"/><stop offset="0.6667" stop-color="#51964e"/><stop offset="1" stop-color="#96c629"/></linearGradient>
+<radialGradient id="algaentia-leaf-twist" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(537 363) rotate(63) scale(120 22)"><stop offset="0" stop-color="#3aca69"/><stop offset="0.3333" stop-color="#198f39"/><stop offset="0.6667" stop-color="#197c32"/><stop offset="1" stop-color="#629853"/></radialGradient>
+<linearGradient id="algaentia-under-blue" gradientUnits="userSpaceOnUse" x1="580" y1="441" x2="692" y2="521"><stop offset="0" stop-color="#003509"/><stop offset="0.25" stop-color="#163200"/><stop offset="0.5" stop-color="#08583b"/><stop offset="0.75" stop-color="#40b8b4"/><stop offset="1" stop-color="#114b6c"/></linearGradient>
+<radialGradient id="algaentia-under-glint" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(667 512) rotate(30) scale(62 12)"><stop offset="0" stop-color="#b9ffff"/><stop offset="0.5" stop-color="#2bcaef"/><stop offset="1" stop-color="#004377"/></radialGradient>
+<radialGradient id="algaentia-edge-green-gloss" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(708 492) rotate(70) scale(167 14)"><stop offset="0" stop-color="#93e200"/><stop offset="0.5" stop-color="#449000"/><stop offset="1" stop-color="#11480d"/></radialGradient>
+<clipPath id="algaentia-frond-edge"><path d="M377 488C519 434.7 663 505.4 726 576C760 616 786 687 845 713C881.34 735.13 931.9 729.38 970 692C840.48 861.22 676.14 788.02 607 704C548.9 630.24 527.27 478.36 377 488Z"/></clipPath>
+<radialGradient id="algaentia-blade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(557 577) rotate(55) scale(155 42)"><stop offset="0" stop-color="#f2fc00"/><stop offset="0.1667" stop-color="#e1f400"/><stop offset="0.3333" stop-color="#a2d200"/><stop offset="0.5" stop-color="#4d9d00"/><stop offset="0.6667" stop-color="#1e7700"/><stop offset="0.8333" stop-color="#002e00"/><stop offset="1" stop-color="#062907"/></radialGradient>
+<linearGradient id="algaentia-blade-bottom" gradientUnits="userSpaceOnUse" x1="551" y1="582" x2="649" y2="747"><stop offset="0" stop-color="#d5f01d"/><stop offset="0.25" stop-color="#45c00c"/><stop offset="0.5" stop-color="#047332"/><stop offset="0.75" stop-color="#004c22"/><stop offset="1" stop-color="#0b2f28"/></linearGradient>
+<linearGradient id="algaentia-leaf-under" gradientUnits="userSpaceOnUse" x1="649" y1="719" x2="723" y2="660"><stop offset="0" stop-color="#ffffef"/><stop offset="0.2" stop-color="#baeb5f"/><stop offset="0.4" stop-color="#63ac00"/><stop offset="0.6" stop-color="#0c5d00"/><stop offset="0.8" stop-color="#003108"/><stop offset="1" stop-color="#868c87"/></linearGradient>
+<linearGradient id="algaentia-turn" gradientUnits="userSpaceOnUse" x1="672" y1="763" x2="737" y2="689"><stop offset="0" stop-color="#90d420"/><stop offset="0.2" stop-color="#efffbf"/><stop offset="0.4" stop-color="#4fa700"/><stop offset="0.6" stop-color="#005c00"/><stop offset="0.8" stop-color="#002600"/><stop offset="1" stop-color="#1e5b26"/></linearGradient>
+<radialGradient id="algaentia-turn-shadow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(772 795) rotate(8) scale(121 34)"><stop offset="0" stop-color="#089128"/><stop offset="0.3333" stop-color="#086a17"/><stop offset="0.6667" stop-color="#001300"/><stop offset="1" stop-color="#003100"/></radialGradient>
+<radialGradient id="algaentia-tip-lower" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(840 705) rotate(-4) scale(148 72)"><stop offset="0" stop-color="#085101"/><stop offset="0.2" stop-color="#093000"/><stop offset="0.4" stop-color="#0f5400"/><stop offset="0.6" stop-color="#003d00"/><stop offset="0.8" stop-color="#317300"/><stop offset="1" stop-color="#3e7455"/></radialGradient>
+<linearGradient id="algaentia-lip" gradientUnits="userSpaceOnUse" x1="826" y1="739" x2="826" y2="785"><stop offset="0" stop-color="#003400"/><stop offset="0.25" stop-color="#1a5f00"/><stop offset="0.5" stop-color="#3a8b00"/><stop offset="0.75" stop-color="#89bb0f"/><stop offset="1" stop-color="#002800"/></linearGradient>
+<radialGradient id="algaentia-underlip" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(828 693) rotate(7) scale(160 65)"><stop offset="0" stop-color="#094700"/><stop offset="0.2" stop-color="#103100"/><stop offset="0.4" stop-color="#1b5203"/><stop offset="0.6" stop-color="#2b7f00"/><stop offset="0.8" stop-color="#013900"/><stop offset="1" stop-color="#b2aec3"/></radialGradient>
+<radialGradient id="algaentia-surface" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(637 571) rotate(31) scale(240 90)"><stop offset="0" stop-color="#a9b9a5"/><stop offset="0.1667" stop-color="#5d7e45"/><stop offset="0.3333" stop-color="#316e06"/><stop offset="0.5" stop-color="#3b7c00"/><stop offset="0.6667" stop-color="#28720a"/><stop offset="0.8333" stop-color="#0d5700"/><stop offset="1" stop-color="#1b5e21"/></radialGradient>
+<radialGradient id="algaentia-leaf-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(681 589) rotate(32) scale(236 58)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.2" stop-color="#ffffcf"/><stop offset="0.4" stop-color="#eeff9b"/><stop offset="0.6" stop-color="#b9dd2d"/><stop offset="0.8" stop-color="#5a9e00"/><stop offset="1" stop-color="#145f00"/></radialGradient>
+<linearGradient id="algaentia-rising" gradientUnits="userSpaceOnUse" x1="718" y1="573" x2="843" y2="733"><stop offset="0" stop-color="#b2ce9a"/><stop offset="0.25" stop-color="#aad54a"/><stop offset="0.5" stop-color="#d1ef5a"/><stop offset="0.75" stop-color="#d1f542"/><stop offset="1" stop-color="#b9e438"/></linearGradient>
+<radialGradient id="algaentia-lower-cells" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(724 644) rotate(45) scale(161 43)"><stop offset="0" stop-color="#e9ffc3"/><stop offset="0.25" stop-color="#f1ffc0"/><stop offset="0.5" stop-color="#fbffb3"/><stop offset="0.75" stop-color="#f7ff9b"/><stop offset="1" stop-color="#9aca15"/></radialGradient>
+<linearGradient id="algaentia-leaf-rim" gradientUnits="userSpaceOnUse" x1="668" y1="740" x2="707" y2="711"><stop offset="0" stop-color="#ffffe8"/><stop offset="0.3333" stop-color="#c4ef41"/><stop offset="0.6667" stop-color="#5ab102"/><stop offset="1" stop-color="#003100"/></linearGradient>
+<linearGradient id="algaentia-verdant" gradientUnits="userSpaceOnUse" x1="647" y1="645" x2="679" y2="623"><stop offset="0" stop-color="#000800"/><stop offset="0.3333" stop-color="#005900"/><stop offset="0.6667" stop-color="#297400"/><stop offset="1" stop-color="#aec17f"/></linearGradient>
+<radialGradient id="algaentia-spring" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(572 594) rotate(53) scale(141 41)"><stop offset="0" stop-color="#f3ff02"/><stop offset="0.3333" stop-color="#72be00"/><stop offset="0.6667" stop-color="#106800"/><stop offset="1" stop-color="#002800"/></radialGradient>
+<clipPath id="algaentia-water-edge"><path d="M488 1C484.19 32.38 283.17 379.9 255 453C175.32 617.71 131.49 788.67 7 745C186.01 845.51 213.88 618.15 381 769C365 746 348 723 337 701C333.15 629.05 453.19 508.02 525 562C394 419 241 533 168 676C232 549 318 494 392 474C413.8 429.3 436.9 384.7 470 340C521 295 535 236 510 168C490 114 471 82 488 1Z"/></clipPath>
+<linearGradient id="algaentia-ocean" gradientUnits="userSpaceOnUse" x1="152" y1="580" x2="236" y2="700"><stop offset="0" stop-color="#1858ae"/><stop offset="0.3333" stop-color="#a1d2ff"/><stop offset="0.6667" stop-color="#68a9ea"/><stop offset="1" stop-color="#edffff"/></linearGradient>
+<linearGradient id="algaentia-aqua-stem" gradientUnits="userSpaceOnUse" x1="254" y1="497" x2="386" y2="550"><stop offset="0" stop-color="#001f6f"/><stop offset="0.25" stop-color="#41c3ff"/><stop offset="0.5" stop-color="#98ffff"/><stop offset="0.75" stop-color="#fcffff"/><stop offset="1" stop-color="#eeffd4"/></linearGradient>
+<linearGradient id="algaentia-deep-water" gradientUnits="userSpaceOnUse" x1="205" y1="548" x2="236" y2="566"><stop offset="0" stop-color="#374575"/><stop offset="0.25" stop-color="#001368"/><stop offset="0.5" stop-color="#002178"/><stop offset="0.75" stop-color="#0053ad"/><stop offset="1" stop-color="#00195c"/></linearGradient>
+<linearGradient id="algaentia-blue-glass" gradientUnits="userSpaceOnUse" x1="248" y1="457" x2="339" y2="511"><stop offset="0" stop-color="#078cd7"/><stop offset="0.2" stop-color="#67deff"/><stop offset="0.4" stop-color="#adfcff"/><stop offset="0.6" stop-color="#ffffff"/><stop offset="0.8" stop-color="#b8f5ff"/><stop offset="1" stop-color="#3eaaca"/></linearGradient>
+<radialGradient id="algaentia-pool" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(369 401) rotate(-43) scale(130 50)"><stop offset="0" stop-color="#e0ffff"/><stop offset="0.25" stop-color="#c8ffff"/><stop offset="0.5" stop-color="#88f3ff"/><stop offset="0.75" stop-color="#6eedff"/><stop offset="1" stop-color="#15c4ff"/></radialGradient>
+<linearGradient id="algaentia-refraction" gradientUnits="userSpaceOnUse" x1="218" y1="522" x2="248" y2="533"><stop offset="0" stop-color="#001e63"/><stop offset="0.5" stop-color="#0062df"/><stop offset="1" stop-color="#0dc8ff"/></linearGradient>
+<linearGradient id="algaentia-pale" gradientUnits="userSpaceOnUse" x1="335" y1="429" x2="381" y2="475"><stop offset="0" stop-color="#aaffff"/><stop offset="0.3333" stop-color="#f6ffff"/><stop offset="0.6667" stop-color="#ffffff"/><stop offset="1" stop-color="#dbffff"/></linearGradient>
+<linearGradient id="algaentia-lagoon" gradientUnits="userSpaceOnUse" x1="455" y1="349" x2="349" y2="500"><stop offset="0" stop-color="#000013"/><stop offset="0.25" stop-color="#002a65"/><stop offset="0.5" stop-color="#00789a"/><stop offset="0.75" stop-color="#31c6bb"/><stop offset="1" stop-color="#8ce5d2"/></linearGradient>
+<linearGradient id="algaentia-lagoon-edge" gradientUnits="userSpaceOnUse" x1="418" y1="384" x2="373" y2="484"><stop offset="0" stop-color="#005c95"/><stop offset="0.3333" stop-color="#00a9bb"/><stop offset="0.6667" stop-color="#64d8cf"/><stop offset="1" stop-color="#c1f7e9"/></linearGradient>
+<linearGradient id="algaentia-mint" gradientUnits="userSpaceOnUse" x1="445" y1="348" x2="334" y2="495"><stop offset="0" stop-color="#4586b6"/><stop offset="0.5" stop-color="#28b4cd"/><stop offset="1" stop-color="#acf4ed"/></linearGradient>
+<radialGradient id="algaentia-crest" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(409 239) rotate(-58) scale(206 48)"><stop offset="0" stop-color="#cdffff"/><stop offset="0.25" stop-color="#61f1ff"/><stop offset="0.5" stop-color="#28caff"/><stop offset="0.75" stop-color="#4d97f2"/><stop offset="1" stop-color="#7762b4"/></radialGradient>
+<radialGradient id="algaentia-current" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(419 321) rotate(-30) scale(116 30)"><stop offset="0" stop-color="#20dcff"/><stop offset="0.25" stop-color="#0074ca"/><stop offset="0.5" stop-color="#004a99"/><stop offset="0.75" stop-color="#00216e"/><stop offset="1" stop-color="#1d65b4"/></radialGradient>
+<radialGradient id="algaentia-surf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(464 269) rotate(-52) scale(139 39)"><stop offset="0" stop-color="#1ab1db"/><stop offset="0.25" stop-color="#26cbe1"/><stop offset="0.5" stop-color="#0b94c9"/><stop offset="0.75" stop-color="#0d6bbd"/><stop offset="1" stop-color="#3284d7"/></radialGradient>
+<linearGradient id="algaentia-surf-glass" gradientUnits="userSpaceOnUse" x1="374" y1="267" x2="408" y2="319"><stop offset="0" stop-color="#39b1ff"/><stop offset="0.25" stop-color="#23bdfe"/><stop offset="0.5" stop-color="#d1ffff"/><stop offset="0.75" stop-color="#deffff"/><stop offset="1" stop-color="#4ce9ff"/></linearGradient>
+<radialGradient id="algaentia-surf-line" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(451 220) rotate(-54) scale(107 41)"><stop offset="0" stop-color="#4de4ff"/><stop offset="0.25" stop-color="#2dd5ff"/><stop offset="0.5" stop-color="#27abf4"/><stop offset="0.75" stop-color="#0b68cf"/><stop offset="1" stop-color="#3d92d8"/></radialGradient>
+<linearGradient id="algaentia-top-water" gradientUnits="userSpaceOnUse" x1="394" y1="182" x2="453" y2="213"><stop offset="0" stop-color="#5d96d3"/><stop offset="0.09" stop-color="#58b8ff"/><stop offset="0.21" stop-color="#bbfcff"/><stop offset="0.4" stop-color="#8be9ff"/><stop offset="0.75" stop-color="#e3ffff"/><stop offset="1" stop-color="#d6ffff"/></linearGradient>
+<radialGradient id="algaentia-ice" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(418 221) rotate(-59) scale(160 45)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3333" stop-color="#ffffff"/><stop offset="0.6667" stop-color="#e4ffff"/><stop offset="1" stop-color="#84dcff"/></radialGradient>
+<linearGradient id="algaentia-top-glint" gradientUnits="userSpaceOnUse" x1="469" y1="31" x2="447" y2="199"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#c5f6ff"/><stop offset="1" stop-color="#f6ffff"/></linearGradient>
+<linearGradient id="algaentia-azure" gradientUnits="userSpaceOnUse" x1="397" y1="172" x2="426" y2="187"><stop offset="0" stop-color="#0014d9"/><stop offset="0.3333" stop-color="#25a7ff"/><stop offset="0.6667" stop-color="#caf9ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="algaentia-blue-spark" gradientUnits="userSpaceOnUse" x1="364" y1="287" x2="377" y2="300"><stop offset="0" stop-color="#009bea"/><stop offset="0.5" stop-color="#48ecff"/><stop offset="1" stop-color="#b3fdff"/></linearGradient>
+<linearGradient id="algaentia-sky-edge" gradientUnits="userSpaceOnUse" x1="478" y1="190" x2="512" y2="209"><stop offset="0" stop-color="#0673c8"/><stop offset="0.3333" stop-color="#429ce8"/><stop offset="0.6667" stop-color="#93c7f4"/><stop offset="1" stop-color="#0cb0e6"/></linearGradient>
+<linearGradient id="algaentia-sky-fold" gradientUnits="userSpaceOnUse" x1="503" y1="165" x2="521" y2="249"><stop offset="0" stop-color="#f2ffff"/><stop offset="0.3333" stop-color="#a3ffff"/><stop offset="0.6667" stop-color="#5ad2ff"/><stop offset="1" stop-color="#067ca6"/></linearGradient>
+<linearGradient id="algaentia-curl" gradientUnits="userSpaceOnUse" x1="402" y1="331" x2="413" y2="361"><stop offset="0" stop-color="#1973b0"/><stop offset="0.25" stop-color="#0583ec"/><stop offset="0.5" stop-color="#3dbffc"/><stop offset="0.75" stop-color="#1c95eb"/><stop offset="1" stop-color="#1d9add"/></linearGradient>
+<radialGradient id="algaentia-cobalt" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(427 314) rotate(-29) scale(83 17)"><stop offset="0" stop-color="#00c1fc"/><stop offset="0.5" stop-color="#0063b7"/><stop offset="1" stop-color="#005fbe"/></radialGradient>
+<radialGradient id="algaentia-curl-white" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(397 355) rotate(-24) scale(120 13)"><stop offset="0" stop-color="#e0ffff"/><stop offset="0.3333" stop-color="#55d5f9"/><stop offset="0.6667" stop-color="#0071d4"/><stop offset="1" stop-color="#004ba8"/></radialGradient>
+<linearGradient id="algaentia-stream" gradientUnits="userSpaceOnUse" x1="361" y1="327" x2="374" y2="345"><stop offset="0" stop-color="#4990de"/><stop offset="0.5" stop-color="#0041b1"/><stop offset="1" stop-color="#003e65"/></linearGradient>
+<radialGradient id="algaentia-wave" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(396 495) rotate(3) scale(135 44)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.2" stop-color="#4fe5ff"/><stop offset="0.4" stop-color="#0ba0fc"/><stop offset="0.6" stop-color="#3593f4"/><stop offset="0.8" stop-color="#5492d8"/><stop offset="1" stop-color="#236eae"/></radialGradient>
+<radialGradient id="algaentia-wave-front" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(400 496) rotate(0) scale(139 46)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.2" stop-color="#32e8ff"/><stop offset="0.4" stop-color="#0080f8"/><stop offset="0.6" stop-color="#004ac2"/><stop offset="0.8" stop-color="#002d95"/><stop offset="1" stop-color="#02235c"/></radialGradient>
+<radialGradient id="algaentia-inner-blue" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(289 612) rotate(-45) scale(102 36)"><stop offset="0" stop-color="#93faff"/><stop offset="0.25" stop-color="#007cef"/><stop offset="0.5" stop-color="#0039a4"/><stop offset="0.75" stop-color="#002a86"/><stop offset="1" stop-color="#002878"/></radialGradient>
+<radialGradient id="algaentia-inner-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(269 629) rotate(-14) scale(65 36)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.25" stop-color="#c4ffff"/><stop offset="0.5" stop-color="#00b4ff"/><stop offset="0.75" stop-color="#0059cd"/><stop offset="1" stop-color="#103693"/></radialGradient>
+<radialGradient id="algaentia-wave-sky" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(417 574) rotate(-28) scale(113 70)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.25" stop-color="#e6ffff"/><stop offset="0.5" stop-color="#acf7ff"/><stop offset="0.75" stop-color="#0db0ff"/><stop offset="1" stop-color="#0061bc"/></radialGradient>
+<radialGradient id="algaentia-wave-glass" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(375 549) rotate(-16) scale(134 50)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.25" stop-color="#dafdff"/><stop offset="0.5" stop-color="#9be5ff"/><stop offset="0.75" stop-color="#73d7ff"/><stop offset="1" stop-color="#33bfff"/></radialGradient>
+<linearGradient id="algaentia-whitewave" gradientUnits="userSpaceOnUse" x1="309" y1="636" x2="398" y2="607"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3333" stop-color="#d9fdff"/><stop offset="0.6667" stop-color="#89dbff"/><stop offset="1" stop-color="#85deff"/></linearGradient>
+<radialGradient id="algaentia-hollow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(428 602) rotate(-31) scale(119 30)"><stop offset="0" stop-color="#00a7ff"/><stop offset="0.3333" stop-color="#48c6ff"/><stop offset="0.6667" stop-color="#62d4ff"/><stop offset="1" stop-color="#a3ecff"/></radialGradient>
+<linearGradient id="algaentia-foam" gradientUnits="userSpaceOnUse" x1="329" y1="617" x2="388" y2="595"><stop offset="0" stop-color="#c3f7ff"/><stop offset="0.5" stop-color="#7ddaff"/><stop offset="1" stop-color="#75d6ff"/></linearGradient>
+<linearGradient id="algaentia-wave-ridge" gradientUnits="userSpaceOnUse" x1="212" y1="613" x2="394" y2="501"><stop offset="0" stop-color="#00197b"/><stop offset="0.3333" stop-color="#002aa4"/><stop offset="0.6667" stop-color="#004ab3"/><stop offset="1" stop-color="#2dccf2"/></linearGradient>
+<linearGradient id="algaentia-front-glow" gradientUnits="userSpaceOnUse" x1="236" y1="587" x2="373" y2="507"><stop offset="0" stop-color="#00065d"/><stop offset="0.3333" stop-color="#0069d3"/><stop offset="0.6667" stop-color="#003ea8"/><stop offset="1" stop-color="#00b1ff"/></linearGradient>
+<radialGradient id="algaentia-sky-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(277 623) rotate(-19) scale(69 21)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3333" stop-color="#54ffff"/><stop offset="0.6667" stop-color="#0d83dc"/><stop offset="1" stop-color="#004ca0"/></radialGradient>
+<radialGradient id="algaentia-surf-bottom" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(270 621) rotate(-20) scale(52 24)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3333" stop-color="#8df8ff"/><stop offset="0.6667" stop-color="#1ba8fd"/><stop offset="1" stop-color="#0057c3"/></radialGradient>
+<radialGradient id="algaentia-foam-top" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(227 661) rotate(-8) scale(108 38)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.2" stop-color="#feffff"/><stop offset="0.4" stop-color="#56e2ff"/><stop offset="0.6" stop-color="#0081e3"/><stop offset="0.8" stop-color="#0053c3"/><stop offset="1" stop-color="#003d9b"/></radialGradient>
+<linearGradient id="algaentia-ripple" gradientUnits="userSpaceOnUse" x1="235" y1="639" x2="229" y2="684"><stop offset="0" stop-color="#00abff"/><stop offset="0.2" stop-color="#9affff"/><stop offset="0.4" stop-color="#96eaff"/><stop offset="0.6" stop-color="#45bfff"/><stop offset="0.8" stop-color="#14a5f8"/><stop offset="1" stop-color="#388de1"/></linearGradient>
+<radialGradient id="algaentia-foam-bottom" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(230 762) rotate(-12) scale(190 101)"><stop offset="0" stop-color="#99ffff"/><stop offset="0.1667" stop-color="#06cbff"/><stop offset="0.3333" stop-color="#1a8ff3"/><stop offset="0.5" stop-color="#1762c3"/><stop offset="0.6667" stop-color="#002c71"/><stop offset="0.8333" stop-color="#1c81da"/><stop offset="1" stop-color="#3ae5ff"/></radialGradient>
+<linearGradient id="algaentia-ripple-low" gradientUnits="userSpaceOnUse" x1="184" y1="716" x2="202" y2="759"><stop offset="0" stop-color="#000d5e"/><stop offset="0.25" stop-color="#00004b"/><stop offset="0.5" stop-color="#112792"/><stop offset="0.75" stop-color="#0059c1"/><stop offset="1" stop-color="#4a89e1"/></linearGradient>
+<linearGradient id="algaentia-ripple-dark" gradientUnits="userSpaceOnUse" x1="201" y1="721" x2="219" y2="758"><stop offset="0" stop-color="#003a9d"/><stop offset="0.5" stop-color="#3b6faf"/><stop offset="1" stop-color="#318cdf"/></linearGradient>
+<radialGradient id="algaentia-aqua-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(248 736) rotate(-16) scale(146 22)"><stop offset="0" stop-color="#d3f6ff"/><stop offset="0.3333" stop-color="#65ccfa"/><stop offset="0.6667" stop-color="#006ec9"/><stop offset="1" stop-color="#002c98"/></radialGradient>
+<linearGradient id="algaentia-marine" gradientUnits="userSpaceOnUse" x1="203" y1="714" x2="218" y2="753"><stop offset="0" stop-color="#001093"/><stop offset="0.3333" stop-color="#0038ab"/><stop offset="0.6667" stop-color="#0076cc"/><stop offset="1" stop-color="#001d81"/></linearGradient>
+<radialGradient id="algaentia-seafoam" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(236 748) rotate(-16) scale(126 22)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#7ce8ff"/><stop offset="1" stop-color="#0083f3"/></radialGradient>
+<radialGradient id="algaentia-drop-rim" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-0.24 -0.35) rotate(0) scale(1.25 1.23)"><stop offset="0" stop-color="#cfffff"/><stop offset="0.25" stop-color="#138dea"/><stop offset="0.5" stop-color="#2d4874"/><stop offset="0.75" stop-color="#0d3471"/><stop offset="1" stop-color="#00318d"/></radialGradient>
+<radialGradient id="algaentia-drop-glass" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-0.36 -0.44) rotate(-12) scale(1.61 1.53)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.14" stop-color="#e3ffff"/><stop offset="0.29" stop-color="#7ce1ff"/><stop offset="0.42" stop-color="#10a2e9"/><stop offset="0.55" stop-color="#00449b"/><stop offset="0.68" stop-color="#001856"/><stop offset="0.77" stop-color="#0862ac"/><stop offset="0.91" stop-color="#2ed5ff"/><stop offset="1" stop-color="#eeffff"/></radialGradient>
+<radialGradient id="algaentia-drop-shine" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-0.42 -0.48) rotate(0) scale(0.69 0.61)"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3333" stop-color="#ffffff" stop-opacity=".94"/><stop offset="0.6667" stop-color="#feffff" stop-opacity=".43"/><stop offset="1" stop-color="#ceffff" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-drop-caustic" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(0.47 0.74) rotate(-26) scale(0.6 0.25)"><stop offset="0" stop-color="#caeaff"/><stop offset="0.3333" stop-color="#97ecfc" stop-opacity=".96"/><stop offset="0.6667" stop-color="#3cd6ff" stop-opacity=".55"/><stop offset="1" stop-color="#33beff" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-drop-dark" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(0.32 0.19) rotate(-28) scale(0.82 0.67)"><stop offset="0" stop-color="#005797" stop-opacity=".88"/><stop offset="0.5" stop-color="#087bb8" stop-opacity=".56"/><stop offset="1" stop-color="#00346e" stop-opacity="0"/></radialGradient>
+<linearGradient id="algaentia-drop-line" gradientUnits="userSpaceOnUse" x1="-1" y1="-0.43" x2="0.9" y2="0.63"><stop offset="0" stop-color="#ffffff"/><stop offset="0.25" stop-color="#2096f2"/><stop offset="0.5" stop-color="#1d2856"/><stop offset="0.75" stop-color="#173f91"/><stop offset="1" stop-color="#99ffff"/></linearGradient>
+<g id="algaentia-water-drop">
+<circle r="1" fill="url(#algaentia-drop-rim)"/>
+<circle cx=".02" cy="-.04" r=".92" fill="url(#algaentia-drop-glass)"/>
+<circle r=".92" fill="url(#algaentia-drop-dark)" opacity=".56"/>
+<circle r=".95" fill="url(#algaentia-drop-caustic)"/>
+<circle r=".98" fill="url(#algaentia-drop-shine)"/>
+<path d="M-.95 .08A.952 .952 0 0 1 .94-.2" fill="none" stroke="url(#algaentia-drop-line)" stroke-width=".052"/>
+<path fill="#fff" opacity=".88" d="M.19 .827Q.7 .716 .839 .368Q.716 .848 .19 .827Z"/>
+</g>
+<radialGradient id="algaentia-cell-ring" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(0.08 -0.09) rotate(0) scale(1.14 1.1)"><stop offset="0" stop-color="#0a2c00"/><stop offset="0.25" stop-color="#366701"/><stop offset="0.5" stop-color="#0d2612"/><stop offset="0.75" stop-color="#335840"/><stop offset="1" stop-color="#75991b"/></radialGradient>
+<radialGradient id="algaentia-chlorophyll" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(0.02 0.04) rotate(0) scale(1 1)"><stop offset="0" stop-color="#000000"/><stop offset="0.18" stop-color="#001200"/><stop offset="0.39" stop-color="#002700"/><stop offset="0.62" stop-color="#005600"/><stop offset="0.82" stop-color="#64a700"/><stop offset="1" stop-color="#d3f824"/></radialGradient>
+<radialGradient id="algaentia-cell-sun" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-0.23 -0.96) rotate(1) scale(1.03 0.73)"><stop offset="0" stop-color="#ffffe5"/><stop offset="0.3333" stop-color="#efff20" stop-opacity=".89"/><stop offset="0.6667" stop-color="#a4ff0f" stop-opacity=".17"/><stop offset="1" stop-color="#c4ff07" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-cell-shine" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(0.59 0.76) rotate(-38) scale(0.76 0.42)"><stop offset="0" stop-color="#ffff72" stop-opacity=".97"/><stop offset="0.3333" stop-color="#d6ff26" stop-opacity=".52"/><stop offset="0.6667" stop-color="#95c400" stop-opacity=".13"/><stop offset="1" stop-color="#64be00" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-cell-shade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-0.73 0.3) rotate(-21) scale(1 0.5)"><stop offset="0" stop-color="#0c4800" stop-opacity=".66"/><stop offset="0.5" stop-color="#003700" stop-opacity=".28"/><stop offset="1" stop-color="#001900" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-cell-soft" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-0.28 -0.31) rotate(0) scale(1.1 1.15)"><stop offset="0" stop-color="#3f7b09" stop-opacity="0"/><stop offset="0.3333" stop-color="#50b01a" stop-opacity=".03"/><stop offset="0.6667" stop-color="#4f9600" stop-opacity=".45"/><stop offset="1" stop-color="#7fc300" stop-opacity=".62"/></radialGradient>
+<radialGradient id="algaentia-core" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(-0.29 -0.44) rotate(0) scale(1.31 1.34)"><stop offset="0" stop-color="#f3ffed"/><stop offset="0.25" stop-color="#dff3a8"/><stop offset="0.5" stop-color="#9cd142"/><stop offset="0.75" stop-color="#61b600"/><stop offset="1" stop-color="#003400"/></radialGradient>
+<radialGradient id="algaentia-small-cell" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(0.03 0.13) rotate(0) scale(1.04 1.04)"><stop offset="0" stop-color="#22510c"/><stop offset="0.25" stop-color="#216a00"/><stop offset="0.5" stop-color="#579900"/><stop offset="0.75" stop-color="#94c91f"/><stop offset="1" stop-color="#cbef5d"/></radialGradient>
+<g id="algaentia-alga-0">
+<circle r="1" fill="url(#algaentia-cell-ring)"/>
+<circle r=".943" fill="url(#algaentia-chlorophyll)"/>
+<path transform="rotate(-1.0)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.05"/>
+<path transform="rotate(12.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.05"/>
+<path transform="rotate(18.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.08"/>
+<path transform="rotate(31.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.06"/>
+<path transform="rotate(46.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.07"/>
+<path transform="rotate(50.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.06"/>
+<path transform="rotate(59.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.12"/>
+<path transform="rotate(73.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.07"/>
+<path transform="rotate(85.7)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.13"/>
+<path transform="rotate(96.3)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.09"/>
+<path transform="rotate(103.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.09"/>
+<path transform="rotate(113.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.13"/>
+<path transform="rotate(123.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.10"/>
+<path transform="rotate(137.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.06"/>
+<path transform="rotate(150.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.07"/>
+<path transform="rotate(161.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.06"/>
+<path transform="rotate(169.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.04"/>
+<path transform="rotate(183.0)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.09"/>
+<path transform="rotate(193.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.05"/>
+<path transform="rotate(200.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.08"/>
+<path transform="rotate(210.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.07"/>
+<path transform="rotate(223.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.12"/>
+<path transform="rotate(233.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.06"/>
+<path transform="rotate(244.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.13"/>
+<path transform="rotate(253.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.12"/>
+<path transform="rotate(263.7)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.07"/>
+<path transform="rotate(273.3)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.09"/>
+<path transform="rotate(281.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.11"/>
+<path transform="rotate(296.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.04"/>
+<path transform="rotate(307.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.14"/>
+<path transform="rotate(319.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.11"/>
+<path transform="rotate(325.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.10"/>
+<path transform="rotate(341.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.05"/>
+<path transform="rotate(351.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.14"/>
+<circle r=".948" fill="url(#algaentia-cell-shade)"/>
+<circle r=".948" fill="url(#algaentia-cell-sun)"/>
+<circle r=".948" fill="url(#algaentia-cell-shine)"/>
+<path transform="rotate(-3.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.76"/>
+<path transform="rotate(38.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.54"/>
+<path transform="rotate(72.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.67"/>
+<path transform="rotate(118.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.94"/>
+<path transform="rotate(150.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.70"/>
+<path transform="rotate(193.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.70"/>
+<path transform="rotate(233.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.57"/>
+<path transform="rotate(268.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.54"/>
+<path transform="rotate(312.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.77"/>
+<circle cx="0.596" cy="-0.113" r="0.016" fill="#faff72" opacity="0.45"/>
+<circle cx="-0.085" cy="0.176" r="0.020" fill="#faff72" opacity="0.30"/>
+<circle cx="0.639" cy="-0.014" r="0.010" fill="#faff72" opacity="0.25"/>
+<circle cx="-0.486" cy="0.197" r="0.011" fill="#faff72" opacity="0.38"/>
+<circle cx="-0.288" cy="-0.382" r="0.010" fill="#faff72" opacity="0.24"/>
+<circle cx="0.343" cy="0.081" r="0.015" fill="#faff72" opacity="0.56"/>
+<circle cx="-0.311" cy="0.179" r="0.012" fill="#faff72" opacity="0.62"/>
+<circle cx="-0.100" cy="0.234" r="0.016" fill="#faff72" opacity="0.66"/>
+<circle cx="-0.458" cy="-0.652" r="0.018" fill="#faff72" opacity="0.16"/>
+<circle cx="-0.364" cy="0.312" r="0.022" fill="#faff72" opacity="0.45"/>
+<circle cx="0.271" cy="-0.100" r="0.012" fill="#faff72" opacity="0.39"/>
+<circle cx="0.321" cy="-0.233" r="0.014" fill="#faff72" opacity="0.26"/>
+<circle cx="0.235" cy="-0.709" r="0.012" fill="#faff72" opacity="0.35"/>
+<circle cx="-0.788" cy="0.019" r="0.011" fill="#faff72" opacity="0.48"/>
+<circle cx="0.164" cy="0.424" r="0.017" fill="#faff72" opacity="0.55"/>
+<circle cx="-0.095" cy="0.781" r="0.021" fill="#faff72" opacity="0.51"/>
+<circle cx="-0.497" cy="0.113" r="0.013" fill="#faff72" opacity="0.35"/>
+<circle cx="0.095" cy="-0.308" r="0.010" fill="#faff72" opacity="0.47"/>
+<circle r=".177" fill="#001c00" opacity=".84"/>
+<circle r=".144" fill="url(#algaentia-core)"/>
+<circle cx="-.05" cy="-.056" r=".046" fill="#fff"/>
+</g>
+<g id="algaentia-alga-1">
+<circle r="1" fill="url(#algaentia-cell-ring)"/>
+<circle r=".943" fill="url(#algaentia-chlorophyll)"/>
+<path transform="rotate(0.0)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.08"/>
+<path transform="rotate(12.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.10"/>
+<path transform="rotate(20.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.11"/>
+<path transform="rotate(32.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.12"/>
+<path transform="rotate(45.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.08"/>
+<path transform="rotate(49.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.11"/>
+<path transform="rotate(60.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.10"/>
+<path transform="rotate(74.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.12"/>
+<path transform="rotate(80.7)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.04"/>
+<path transform="rotate(99.3)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.07"/>
+<path transform="rotate(106.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.04"/>
+<path transform="rotate(120.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.08"/>
+<path transform="rotate(127.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.06"/>
+<path transform="rotate(140.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.05"/>
+<path transform="rotate(145.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.12"/>
+<path transform="rotate(159.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.14"/>
+<path transform="rotate(171.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.04"/>
+<path transform="rotate(179.0)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.14"/>
+<path transform="rotate(193.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.05"/>
+<path transform="rotate(205.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.08"/>
+<path transform="rotate(209.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.11"/>
+<path transform="rotate(223.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.13"/>
+<path transform="rotate(232.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.14"/>
+<path transform="rotate(239.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.04"/>
+<path transform="rotate(254.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.09"/>
+<path transform="rotate(267.7)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.09"/>
+<path transform="rotate(272.3)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.06"/>
+<path transform="rotate(285.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.06"/>
+<path transform="rotate(294.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.11"/>
+<path transform="rotate(308.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.14"/>
+<path transform="rotate(320.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.07"/>
+<path transform="rotate(332.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.10"/>
+<path transform="rotate(341.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.05"/>
+<path transform="rotate(350.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.05"/>
+<circle r=".948" fill="url(#algaentia-cell-shade)"/>
+<circle r=".948" fill="url(#algaentia-cell-sun)"/>
+<circle r=".948" fill="url(#algaentia-cell-shine)"/>
+<path transform="rotate(-11.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.77"/>
+<path transform="rotate(37.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.64"/>
+<path transform="rotate(88.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.60"/>
+<path transform="rotate(133.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.80"/>
+<path transform="rotate(169.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.55"/>
+<path transform="rotate(217.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.66"/>
+<path transform="rotate(268.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.66"/>
+<path transform="rotate(311.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.89"/>
+<circle cx="-0.436" cy="-0.331" r="0.019" fill="#faff72" opacity="0.19"/>
+<circle cx="-0.477" cy="0.585" r="0.009" fill="#faff72" opacity="0.24"/>
+<circle cx="0.644" cy="-0.055" r="0.023" fill="#faff72" opacity="0.18"/>
+<circle cx="0.785" cy="-0.398" r="0.010" fill="#faff72" opacity="0.40"/>
+<circle cx="0.249" cy="-0.217" r="0.020" fill="#faff72" opacity="0.50"/>
+<circle cx="0.399" cy="-0.532" r="0.021" fill="#faff72" opacity="0.27"/>
+<circle cx="-0.329" cy="0.022" r="0.013" fill="#faff72" opacity="0.54"/>
+<circle cx="-0.537" cy="-0.127" r="0.014" fill="#faff72" opacity="0.57"/>
+<circle cx="-0.867" cy="-0.033" r="0.012" fill="#faff72" opacity="0.38"/>
+<circle cx="-0.299" cy="-0.184" r="0.021" fill="#faff72" opacity="0.39"/>
+<circle cx="-0.710" cy="-0.285" r="0.013" fill="#faff72" opacity="0.35"/>
+<circle cx="0.530" cy="0.094" r="0.014" fill="#faff72" opacity="0.66"/>
+<circle cx="-0.287" cy="-0.307" r="0.020" fill="#faff72" opacity="0.63"/>
+<circle cx="0.017" cy="-0.518" r="0.017" fill="#faff72" opacity="0.40"/>
+<circle cx="-0.173" cy="-0.132" r="0.022" fill="#faff72" opacity="0.18"/>
+<circle cx="0.137" cy="0.151" r="0.013" fill="#faff72" opacity="0.45"/>
+<circle cx="-0.497" cy="-0.469" r="0.016" fill="#faff72" opacity="0.15"/>
+<circle cx="0.021" cy="0.711" r="0.010" fill="#faff72" opacity="0.65"/>
+<circle r="1" fill="url(#algaentia-cell-soft)"/>
+<circle r=".177" fill="#001c00" opacity=".84"/>
+<circle r=".144" fill="url(#algaentia-core)"/>
+<circle cx="-.05" cy="-.056" r=".046" fill="#fff"/>
+</g>
+<g id="algaentia-alga-2">
+<circle r="1" fill="url(#algaentia-cell-ring)"/>
+<circle r=".943" fill="url(#algaentia-chlorophyll)"/>
+<path transform="rotate(-3.0)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.06"/>
+<path transform="rotate(10.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.13"/>
+<path transform="rotate(19.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.11"/>
+<path transform="rotate(29.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.10"/>
+<path transform="rotate(38.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.05"/>
+<path transform="rotate(54.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.06"/>
+<path transform="rotate(63.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.09"/>
+<path transform="rotate(76.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.05"/>
+<path transform="rotate(84.7)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.08"/>
+<path transform="rotate(95.3)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.07"/>
+<path transform="rotate(107.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.08"/>
+<path transform="rotate(112.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.13"/>
+<path transform="rotate(123.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.14"/>
+<path transform="rotate(135.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.05"/>
+<path transform="rotate(144.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.06"/>
+<path transform="rotate(154.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.14"/>
+<path transform="rotate(173.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.13"/>
+<path transform="rotate(183.0)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.07"/>
+<path transform="rotate(188.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.10"/>
+<path transform="rotate(198.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.10"/>
+<path transform="rotate(212.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.14"/>
+<path transform="rotate(224.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.12"/>
+<path transform="rotate(231.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.10"/>
+<path transform="rotate(243.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#002900" opacity="0.10"/>
+<path transform="rotate(255.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.13"/>
+<path transform="rotate(265.7)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.11"/>
+<path transform="rotate(271.3)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.07"/>
+<path transform="rotate(288.9)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#001a00" opacity="0.14"/>
+<path transform="rotate(294.5)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.09"/>
+<path transform="rotate(311.1)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.11"/>
+<path transform="rotate(313.6)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#e8f613" opacity="0.11"/>
+<path transform="rotate(329.2)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#052a00" opacity="0.13"/>
+<path transform="rotate(338.8)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.09"/>
+<path transform="rotate(353.4)" d="M0 -.12L-.07 -.94L.1 -.937Z" fill="#f7fd14" opacity="0.04"/>
+<circle r=".948" fill="url(#algaentia-cell-shade)"/>
+<circle r=".948" fill="url(#algaentia-cell-sun)"/>
+<circle r=".948" fill="url(#algaentia-cell-shine)"/>
+<path transform="rotate(-6.0)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.78"/>
+<path transform="rotate(38.4)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.89"/>
+<path transform="rotate(90.9)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.52"/>
+<path transform="rotate(145.3)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.61"/>
+<path transform="rotate(199.7)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.89"/>
+<path transform="rotate(255.1)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.86"/>
+<path transform="rotate(304.6)" d="M0 -.1Q-.017 -.52 -.033 -.963L.025 -.958Z" fill="#001801" opacity="0.88"/>
+<circle cx="-0.311" cy="-0.339" r="0.010" fill="#faff72" opacity="0.41"/>
+<circle cx="0.495" cy="0.210" r="0.015" fill="#faff72" opacity="0.44"/>
+<circle cx="-0.065" cy="0.313" r="0.018" fill="#faff72" opacity="0.31"/>
+<circle cx="0.114" cy="0.502" r="0.014" fill="#faff72" opacity="0.66"/>
+<circle cx="-0.402" cy="0.719" r="0.022" fill="#faff72" opacity="0.64"/>
+<circle cx="-0.598" cy="0.383" r="0.010" fill="#faff72" opacity="0.29"/>
+<circle cx="0.394" cy="0.238" r="0.017" fill="#faff72" opacity="0.50"/>
+<circle cx="-0.386" cy="-0.474" r="0.012" fill="#faff72" opacity="0.65"/>
+<circle cx="0.123" cy="-0.604" r="0.018" fill="#faff72" opacity="0.64"/>
+<circle cx="-0.007" cy="0.326" r="0.017" fill="#faff72" opacity="0.55"/>
+<circle cx="-0.108" cy="-0.139" r="0.016" fill="#faff72" opacity="0.25"/>
+<circle cx="0.453" cy="0.301" r="0.009" fill="#faff72" opacity="0.57"/>
+<circle cx="-0.320" cy="0.729" r="0.016" fill="#faff72" opacity="0.22"/>
+<circle cx="-0.017" cy="-0.646" r="0.023" fill="#faff72" opacity="0.63"/>
+<circle cx="-0.015" cy="-0.714" r="0.020" fill="#faff72" opacity="0.51"/>
+<circle cx="-0.048" cy="0.596" r="0.017" fill="#faff72" opacity="0.54"/>
+<circle cx="0.096" cy="-0.772" r="0.023" fill="#faff72" opacity="0.23"/>
+<circle cx="0.007" cy="-0.206" r="0.008" fill="#faff72" opacity="0.23"/>
+<circle r="1" fill="url(#algaentia-cell-soft)"/>
+<circle r=".177" fill="#001c00" opacity=".84"/>
+<circle r=".144" fill="url(#algaentia-core)"/>
+<circle cx="-.05" cy="-.056" r=".046" fill="#fff"/>
+</g>
+<g id="algaentia-spore">
+<circle r="1" fill="url(#algaentia-small-cell)"/>
+<circle cx="-.25" cy="-.36" r=".2" fill="#fcff9c" opacity=".77"/>
+<circle cx=".11" cy=".14" r=".14" fill="#e8ff65" opacity=".52"/>
+</g>
+<radialGradient id="algaentia-crest-flash" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(222 664) rotate(-15) scale(75 13)"><stop offset="0" stop-color="#fff"/><stop offset="0.3333" stop-color="#fff" stop-opacity=".93"/><stop offset="0.6667" stop-color="#93e7ff" stop-opacity=".65"/><stop offset="1" stop-color="#03c6ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="algaentia-sea-turn" gradientUnits="userSpaceOnUse" x1="181" y1="738" x2="195" y2="764"><stop offset="0" stop-color="#0075e1"/><stop offset="0.5" stop-color="#03acfb"/><stop offset="1" stop-color="#affbff"/></linearGradient>
+<radialGradient id="algaentia-rising-blue" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(425 589) rotate(-31) scale(110 22)"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.3333" stop-color="#83d8ff" stop-opacity=".24"/><stop offset="0.6667" stop-color="#1bafff" stop-opacity=".46"/><stop offset="1" stop-color="#018bf6" stop-opacity=".61"/></radialGradient>
+<linearGradient id="algaentia-line-azure" gradientUnits="userSpaceOnUse" x1="477" y1="27" x2="364" y2="239"><stop offset="0" stop-color="#0038ca"/><stop offset="0.5" stop-color="#007de7"/><stop offset="1" stop-color="#00baff"/></linearGradient>
+<linearGradient id="algaentia-blade-edge" gradientUnits="userSpaceOnUse" x1="715" y1="522" x2="739" y2="509"><stop offset="0" stop-color="#8aae00"/><stop offset="0.5" stop-color="#204c00"/><stop offset="1" stop-color="#001c09"/></linearGradient>
+<radialGradient id="algaentia-fade-5" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(415 216) rotate(-55) scale(120 33)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-6" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(411 223) rotate(-52) scale(99 26)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-7" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(459 123) rotate(-82) scale(51 15)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-8" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(410 290) rotate(-33) scale(51 11)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-9" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(393 388) rotate(-41) scale(54 14)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-10" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(318 476) rotate(-54) scale(52 16)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-11" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(368 555) rotate(-30) scale(59 20)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-12" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(328 618) rotate(-78) scale(66 13)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-13" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(218 663) rotate(-15) scale(66 12)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-14" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(260 626) rotate(-15) scale(28 11)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-15" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(644 555) rotate(23) scale(54 16)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-16" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(324.9 410.4) rotate(0) scale(17.1 17.7)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-17" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(444.4 300.7) rotate(0) scale(8.55 8.85)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-18" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(432.7 263.2) rotate(0) scale(6.55 6.78)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-19" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(272.2 468.5) rotate(0) scale(7.41 7.67)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-20" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(258.7 502.2) rotate(0) scale(6.55 6.78)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="algaentia-fade-21" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(266.7 613.2) rotate(0) scale(5.13 5.31)"><stop offset="0" stop-color="#000"/><stop offset="0.3333" stop-color="#000" stop-opacity=".92"/><stop offset="0.6667" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<mask id="algaentia-reflections" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1000" height="826">
+<rect x="-10" y="-10" width="1000" height="826" fill="white"/>
+<path fill="url(#algaentia-fade-5)" d="M-10 -10H990V816H-10Z"/>
+<path fill="url(#algaentia-fade-6)" d="M-10 -10H990V816H-10Z" opacity="0.96"/>
+<path fill="url(#algaentia-fade-7)" d="M-10 -10H990V816H-10Z" opacity="0.69"/>
+<path fill="url(#algaentia-fade-8)" d="M-10 -10H990V816H-10Z" opacity="0.86"/>
+<path fill="url(#algaentia-fade-9)" d="M-10 -10H990V816H-10Z" opacity="0.54"/>
+<path fill="url(#algaentia-fade-10)" d="M-10 -10H990V816H-10Z" opacity="0.72"/>
+<path fill="url(#algaentia-fade-11)" d="M-10 -10H990V816H-10Z" opacity="0.91"/>
+<path fill="url(#algaentia-fade-12)" d="M-10 -10H990V816H-10Z" opacity="0.65"/>
+<path fill="url(#algaentia-fade-13)" d="M-10 -10H990V816H-10Z" opacity="0.75"/>
+<path fill="url(#algaentia-fade-14)" d="M-10 -10H990V816H-10Z" opacity="0.53"/>
+<path fill="url(#algaentia-fade-15)" d="M-10 -10H990V816H-10Z" opacity="0.95"/>
+</mask><mask id="algaentia-sparkles" maskUnits="userSpaceOnUse" x="-10" y="-10" width="1000" height="826">
+<rect x="-10" y="-10" width="1000" height="826" fill="white"/>
+<path fill="url(#algaentia-fade-16)" d="M-10 -10H990V816H-10Z" opacity="0.97"/>
+<path fill="url(#algaentia-fade-17)" d="M-10 -10H990V816H-10Z" opacity="0.97"/>
+<path fill="url(#algaentia-fade-18)" d="M-10 -10H990V816H-10Z" opacity="0.97"/>
+<path fill="url(#algaentia-fade-19)" d="M-10 -10H990V816H-10Z" opacity="0.97"/>
+<path fill="url(#algaentia-fade-20)" d="M-10 -10H990V816H-10Z" opacity="0.97"/>
+<path fill="url(#algaentia-fade-21)" d="M-10 -10H990V816H-10Z" opacity="0.97"/>
+</mask>
+<clipPath id="algaentia-green-area"><path d="M488 1C474.18 74 633.72 255 696 430C749.13 556.23 775.02 678.51 845 713L780 666C733 591 722 552 678 522C640 495 599 481 562 471C539 422 506 373 485 324L475 200Z"/><path d="M377 488C519 434.7 663 505.4 726 576C760 616 786 687 845 713C881.34 735.13 931.9 729.38 970 692C840.48 861.22 676.14 788.02 607 704C548.9 630.24 527.27 478.36 377 488Z"/></clipPath>
+</defs>
+<rect width="1254" height="1254" fill="#fff"/>
+<g transform="translate(150 40)"><g mask="url(#algaentia-sparkles)"><g mask="url(#algaentia-reflections)">
+<ellipse cx="218" cy="772" rx="243" ry="29.16" fill="url(#algaentia-water-shadow)"/>
+<ellipse cx="736" cy="778" rx="194" ry="29.1" fill="url(#algaentia-leaf-shadow)"/>
+<g id="algaentia-algae" clip-path="url(#algaentia-algae-edge)">
+<path fill="url(#algaentia-leaf-depth)" d="M450 0H879V723H450Z"/>
+<path fill="url(#algaentia-fold)" d="M480 340C535 414 596 447 649 477Q724 522 750 619L687 536Q658 496 555 475Z"/>
+<path fill="url(#algaentia-reflection)" d="M506 367C558 450 684 466 729 577C672 477 549 478 506 367Z"/>
+<path fill="url(#algaentia-stem)" d="M488 0C469 156 578 149 538 283Q571 414 796 578L757 642C690 475 559 482 516 388Q474 325 475 293Z"/>
+<path fill="url(#algaentia-teal)" d="M479 315Q502 409 639 476Q555 404 532 360L522 243Z"/>
+<path fill="url(#algaentia-spine)" d="M486 -20C473 111 544 129 528 266C509 452 682 440 737 604L864 739L739 346Z"/>
+<path fill="url(#algaentia-rim-green)" d="M476 60C530 153 549 153 544 254Q554 344 667 472Q724 530 743 611C680 456 519 451 526 280Q537 161 476 60Z"/>
+<path fill="url(#algaentia-right-side)" d="M685 408Q747 604 813 690Q725 591 690 537Z"/>
+<path fill="url(#algaentia-edge-green)" d="M487 -5C480 118 577 193 590 226Q688 371 691 480L729 597Q809 710 869 741L690 92Z"/>
+<path fill="url(#algaentia-leaf-glass)" d="M507 146C554 228 503 291 550 379C584 445 692 460 733 594C686 437 723 399 507 146Z"/>
+<path fill="url(#algaentia-cell-bed)" d="M497 122C535 177 641 264 666 365C690 443 695 485 721 563C661 441 561 452 535 348C519 284 553 229 497 122Z"/>
+<path fill="url(#algaentia-leaf-tip)" d="M487 21C480 119 561 211 610 270Q571 145 487 21Z"/>
+<path fill="url(#algaentia-aqua-tip)" d="M487 -9C462 112 539 175 611 268C540 151 490 104 487 -9Z"/>
+<path fill="url(#algaentia-edge-top)" d="M487 -6Q479 131 622 278L545 109Z"/>
+<path fill="url(#algaentia-leaf-twist)" d="M504 135Q541 205 526 273C522 363 553 402 623 451Q666 477 701 520C615 438 491 431 506 266Z" opacity="0.8"/>
+<path fill="url(#algaentia-under-blue)" d="M510 373C572 457 662 444 728 579C683 518 553 451 510 373Z"/>
+<path fill="url(#algaentia-under-glint)" d="M561 471C624 483 690 506 723 568Q643 481 561 471Z" opacity="0.94"/>
+<path fill="#002100" d="M496 77Q513 152 554 192Q520 166 496 77Z" opacity="0.89"/>
+<path fill="none" stroke="#e9ffe1" stroke-width="1.45" d="M488 6C484 100 547 173 608 261" opacity="0.84"/>
+<path fill="none" stroke="#fbffe8" stroke-width="2.2" d="M495 117C553 224 508 294 542 364C576 441 680 464 725 579" opacity="0.86"/>
+<path fill="none" stroke="#ccfbad" stroke-width="1.4" d="M512 380C570 459 670 465 721 567" opacity="0.7"/>
+<path fill="url(#algaentia-edge-green-gloss)" d="M607 270C683 381 687 488 734 590Q783 662 841 711Q769 645 726 481Z" opacity="0.6"/>
+<path fill="none" stroke="#9ac818" stroke-width="1" d="M491 46C532 157 600 228 661 349Q701 438 733 572" opacity="0.41"/>
+<path fill="none" stroke="#f8ff87" stroke-width="1" d="M485 62C499 159 577 194 631 302" opacity="0.38"/>
+<path fill="none" stroke="#ffffac" stroke-width="1.5" d="M637 315Q693 409 718 554" opacity="0.45"/>
+</g>
+<g id="algaentia-frond" clip-path="url(#algaentia-frond-edge)">
+<path fill="url(#algaentia-blade)" d="M343 440H980V811H343Z"/>
+<path fill="url(#algaentia-blade-bottom)" d="M498 524C567 558 581 731 709 772L636 778L504 627Z" opacity="0.68"/>
+<path fill="url(#algaentia-leaf-under)" d="M376 488C533 465 616 536 642 650C658 742 674 798 874 802L1010 698L905 431H353Z"/>
+<path fill="url(#algaentia-turn)" d="M614 568C651 627 639 770 802 792Q908 808 970 692L861 767Q701 745 614 568Z"/>
+<path fill="url(#algaentia-turn-shadow)" d="M595 555C709 700 746 783 857 772Q937 756 970 692L1014 753L838 827Q695 813 595 555Z"/>
+<path fill="url(#algaentia-tip-lower)" d="M377 488C541 456 628 567 703 679C775 786 900 788 971 691L868 434H358Z"/>
+<path fill="url(#algaentia-lip)" d="M564 533C660 602 698 787 864 759Q925 746 968 695C908 776 808 817 710 719Q640 627 564 533Z"/>
+<path fill="url(#algaentia-underlip)" d="M377 488C545 455 606 582 716 689C783 754 903 786 970 692L867 428H373Z"/>
+<path fill="url(#algaentia-surface)" d="M377 488C537 455 615 598 716 686C784 748 899 768 970 692L975 474L439 428Z"/>
+<path fill="url(#algaentia-leaf-light)" d="M377 488C545 455 630 606 709 682C790 760 917 752 970 692L905 686C827 730 790 629 714 563C627 488 490 453 377 488Z"/>
+<path fill="url(#algaentia-rising)" d="M638 537C714 577 750 651 797 698C847 748 936 732 970 692C892 749 790 695 737 618Z"/>
+<path fill="url(#algaentia-lower-cells)" d="M566 535C665 604 673 674 783 729Q889 769 970 692C885 742 822 748 757 642C719 579 696 546 566 535Z" opacity="0.93"/>
+<path fill="url(#algaentia-leaf-rim)" d="M614 572C685 643 663 790 847 779C734 809 661 742 614 572Z" opacity="0.89"/>
+<path fill="#a9c529" d="M738 595Q864 768 970 692C871 748 837 714 738 595Z" opacity="0.29"/>
+<path fill="url(#algaentia-verdant)" d="M605 562Q693 666 777 727Q685 689 605 562Z" opacity="0.92"/>
+<path fill="#6baf1f" d="M652 646C673 747 719 783 806 786Q690 777 652 646Z" opacity="0.52"/>
+<path fill="url(#algaentia-spring)" d="M486 496C588 539 614 697 682 755Q570 690 486 496Z" opacity="0.42"/>
+<path fill="none" stroke="#ffffec" stroke-width="2.2" d="M378 488C540 453 620 589 710 683C781 755 912 763 970 692" opacity="0.83"/>
+<path fill="none" stroke="#ffffdf" stroke-width="1.8" d="M590 554C677 632 602 773 805 796" opacity="0.95"/>
+<path fill="none" stroke="#ebfa8a" stroke-width="1" d="M611 575C701 694 734 824 911 743" opacity="0.69"/>
+<path fill="none" stroke="#d1ff46" stroke-width="1" d="M648 626Q782 830 945 717" opacity="0.26"/>
+<path fill="none" stroke="#ffffa5" stroke-width="1.6" d="M606 568C669 628 625 724 753 783" opacity="0.53"/>
+<path fill="none" stroke="#315006" stroke-width="1.2" d="M440 483.0q43 -20 87 2" opacity="0.25"/>
+<path fill="none" stroke="#2a4908" stroke-width="1.25" d="M440 483.0q50 30 52 71" opacity="0.22"/>
+<path fill="none" stroke="#315006" stroke-width="1.2" d="M460 484.8q45 -18 90 5" opacity="0.25"/>
+<path fill="none" stroke="#2a4908" stroke-width="1.25" d="M460 484.8q49 33 51 73" opacity="0.22"/>
+<path fill="none" stroke="#315006" stroke-width="1.2" d="M480 489.5q47 -16 93 8" opacity="0.25"/>
+<path fill="none" stroke="#2a4908" stroke-width="1.25" d="M480 489.5q48 36 50 75" opacity="0.22"/>
+<path fill="none" stroke="#315006" stroke-width="1.2" d="M500 497.2q49 -14 96 11" opacity="0.25"/>
+<path fill="none" stroke="#2a4908" stroke-width="1.25" d="M500 497.2q47 39 49 77" opacity="0.22"/>
+<path fill="none" stroke="#315006" stroke-width="1.2" d="M520 507.9q51 -12 99 14" opacity="0.25"/>
+<path fill="none" stroke="#2a4908" stroke-width="1.25" d="M520 507.9q46 42 48 79" opacity="0.22"/>
+<path fill="none" stroke="#315006" stroke-width="1.2" d="M540 521.5q53 -10 102 17" opacity="0.25"/>
+<path fill="none" stroke="#2a4908" stroke-width="1.25" d="M540 521.5q45 45 47 81" opacity="0.22"/>
+<path fill="none" stroke="#315006" stroke-width="1.2" d="M560 538.1q55 -8 105 20" opacity="0.25"/>
+<path fill="none" stroke="#2a4908" stroke-width="1.25" d="M560 538.1q44 48 46 83" opacity="0.22"/>
+<path fill="none" stroke="#315006" stroke-width="1.2" d="M580 557.6q57 -6 108 23" opacity="0.25"/>
+<path fill="none" stroke="#2a4908" stroke-width="1.25" d="M580 557.6q43 51 45 85" opacity="0.22"/>
+<path fill="none" stroke="#315006" stroke-width="1.2" d="M600 580.1q59 -4 111 26" opacity="0.25"/>
+<path fill="none" stroke="#2a4908" stroke-width="1.25" d="M600 580.1q42 54 44 87" opacity="0.22"/>
+<path fill="none" stroke="#315006" stroke-width="1.2" d="M620 605.6q61 -2 114 29" opacity="0.25"/>
+<path fill="none" stroke="#2a4908" stroke-width="1.25" d="M620 605.6q41 57 43 89" opacity="0.22"/>
+<path fill="none" stroke="#244306" stroke-width="1.1" d="M514 504Q560 544 598 664" opacity="0.29"/>
+<path fill="none" stroke="#244306" stroke-width="1.1" d="M573 541Q580 570 607 626T669 749" opacity="0.29"/>
+<path fill="none" stroke="#244306" stroke-width="1.1" d="M611 563Q658 568 686 585" opacity="0.29"/>
+<path fill="none" stroke="#244306" stroke-width="1.1" d="M675 696Q700 716 736 760" opacity="0.29"/>
+<path fill="none" stroke="#244306" stroke-width="1.1" d="M695 704Q701 734 722 755" opacity="0.29"/>
+<path fill="none" stroke="#244306" stroke-width="1.1" d="M465 487Q526 488 551 512" opacity="0.29"/>
+<path fill="none" stroke="#244306" stroke-width="1.1" d="M481 490Q535 467 594 502" opacity="0.29"/>
+<path fill="none" stroke="#244306" stroke-width="1.1" d="M504 495Q540 496 565 488" opacity="0.29"/>
+<path fill="none" stroke="#244306" stroke-width="1.1" d="M526 506Q638 484 679 549" opacity="0.29"/>
+<path fill="none" stroke="#244306" stroke-width="1.1" d="M588 549Q609 556 647 548T706 566" opacity="0.29"/>
+</g>
+<g id="algaentia-water" clip-path="url(#algaentia-water-edge)">
+<path fill="url(#algaentia-ocean)" d="M0 0H530V794H0Z"/>
+<path fill="url(#algaentia-aqua-stem)" d="M12 755C180 771 169 574 390 213L526 169L534 337L365 494L211 650Z"/>
+<path fill="url(#algaentia-deep-water)" d="M97 735C250 598 205 471 323 349L259 412L37 755Z"/>
+<path fill="url(#algaentia-blue-glass)" d="M190 630C249 568 207 440 360 352Q491 295 510 230Q531 300 471 340C367 412 361 487 284 557Z"/>
+<path fill="url(#algaentia-pool)" d="M222 568Q306 450 315 406Q332 376 406 347Q478 326 512 263C471 363 349 396 313 521Z" opacity="0.88"/>
+<path fill="url(#algaentia-refraction)" d="M207 594Q257 434 293 416Q246 479 229 582Z" opacity="0.7"/>
+<path fill="url(#algaentia-pale)" d="M286 521C333 432 358 389 425 359Q476 340 484 326C405 404 375 538 286 521Z"/>
+<path fill="url(#algaentia-lagoon)" d="M313 522C360 435 384 397 471 339Q431 420 408 507Z"/>
+<path fill="url(#algaentia-lagoon-edge)" d="M347 519Q383 411 468 342L401 505Z" opacity="0.78"/>
+<path fill="url(#algaentia-mint)" d="M309 514C367 435 361 389 468 342Q399 391 361 473L321 517Z" opacity="0.65"/>
+<path fill="url(#algaentia-crest)" d="M240 477C294 337 358 347 446 290Q534 224 470 80L504 -25L330 222Z"/>
+<path fill="url(#algaentia-current)" d="M261 442C333 323 469 381 521 254Q556 157 474 68L298 277Z"/>
+<path fill="url(#algaentia-surf)" d="M282 399C376 267 491 280 484 105C584 235 479 303 402 326Q328 373 282 399Z"/>
+<path fill="url(#algaentia-surf-glass)" d="M280 400C334 310 533 324 487 92L464 1L252 380Z"/>
+<path fill="url(#algaentia-surf-line)" d="M295 383C379 251 548 270 481 67L480 -27L249 334Z"/>
+<path fill="url(#algaentia-top-water)" d="M299 372C393 245 495 246 483 77L490 -20L284 313Z"/>
+<path fill="url(#algaentia-ice)" d="M312 342C406 221 493 244 482 78Q471 112 483 9C452 124 431 182 312 342Z" opacity="0.93"/>
+<path fill="#008dff" d="M307 364Q404 179 487 6Q428 127 307 364Z" opacity="0.75"/>
+<path fill="url(#algaentia-top-glint)" d="M327 320Q471 233 482 105Q483 73 481 24C452 117 488 186 327 320Z" opacity="0.66"/>
+<path fill="#32d5fa" d="M319 337C389 251 473 244 484 107C472 258 362 275 319 337Z" opacity="0.55"/>
+<path fill="url(#algaentia-azure)" d="M356 283C427 174 472 85 485 15Q436 113 356 283Z" opacity="0.77"/>
+<path fill="url(#algaentia-blue-spark)" d="M290 389C343 285 458 276 485 144C477 234 384 257 290 389Z" opacity="0.87"/>
+<path fill="url(#algaentia-sky-edge)" d="M432 287Q525 232 482 80C524 193 506 245 432 287Z"/>
+<path fill="url(#algaentia-sky-fold)" d="M464 304C508 259 516 195 482 101Q541 236 464 304Z"/>
+<path fill="url(#algaentia-curl)" d="M262 436Q322 354 398 343Q488 331 521 247Q501 330 419 371Q475 316 388 357Q309 386 262 436Z"/>
+<path fill="url(#algaentia-cobalt)" d="M310 383Q368 314 470 272Q388 339 310 383Z" opacity="0.73"/>
+<path fill="#01246d" d="M298 388Q334 340 405 317Q367 332 298 388Z" opacity="0.83"/>
+<path fill="url(#algaentia-curl-white)" d="M281 412Q336 367 383 354C482 324 480 340 520 253C481 336 364 323 281 412Z"/>
+<path fill="url(#algaentia-stream)" d="M288 394C361 324 411 314 462 272C417 301 346 316 288 394Z"/>
+<path fill="none" stroke="#faffff" stroke-width="1.4" d="M256 451C298 367 395 337 459 284Q546 198 487 8" opacity="0.78"/>
+<path fill="none" stroke="#faffff" stroke-width="1.2" d="M296 385C354 304 464 267 493 179" opacity="0.85"/>
+<path fill="none" stroke="#03ace6" stroke-width="2" d="M308 361Q366 288 420 267" opacity="0.45"/>
+<path fill="none" stroke="#fff" stroke-width="1.6" d="M263 442Q302 386 374 355C417 334 499 328 517 251" opacity="0.69"/>
+<path fill="none" stroke="#fff" stroke-width="2" d="M313 507Q375 405 437 368Q498 331 514 273" opacity="0.9"/>
+<path fill="none" stroke="#e4feff" stroke-width="1.1" d="M377 418Q398 380 463 345" opacity="0.98"/>
+<path fill="none" stroke="#4febff" stroke-width="1" d="M222 574C241 565 206 509 318 397" opacity="0.6"/>
+<path fill="none" stroke="#fff" stroke-width="1.2" d="M261 538Q313 445 333 398Q350 370 382 356" opacity="0.56"/>
+<path fill="none" stroke="#06bce5" stroke-width="1.1" d="M325 485Q351 397 409 367Q457 341 488 313" opacity="0.57"/>
+<path fill="none" stroke="#41cdea" stroke-width="1.1" d="M283 530Q357 387 399 360" opacity="0.58"/>
+<path fill="none" stroke="#001047" stroke-width="1" d="M315 378Q395 315 464 300" opacity="0.6"/>
+<path fill="none" stroke="#062251" stroke-width="1" d="M287 398Q338 343 413 342" opacity="0.6"/>
+<path fill="url(#algaentia-wave)" d="M-10 730C175 842 147 492 399 485Q551 472 558 592L437 810H-10Z"/>
+<path fill="url(#algaentia-wave-front)" d="M159 689C242 527 389 431 525 562L390 784L280 695Q239 630 159 689Z"/>
+<path fill="url(#algaentia-inner-blue)" d="M161 684C270 566 323 535 416 507C337 546 306 584 344 717Q246 591 161 684Z"/>
+<path fill="url(#algaentia-inner-light)" d="M178 669C252 593 285 621 322 555Q279 617 343 712Q258 592 178 669Z"/>
+<path fill="url(#algaentia-wave-sky)" d="M342 704C237 551 415 435 535 574L367 717Z"/>
+<path fill="url(#algaentia-wave-glass)" d="M337 702C248 526 431 464 525 562C384 589 386 681 337 702Z"/>
+<path fill="url(#algaentia-whitewave)" d="M338 702C319 615 419 515 525 562C431 514 367 570 317 614Q310 649 338 702Z"/>
+<path fill="#fff" d="M336 693C299 613 303 534 410 517Q317 533 336 693Z" opacity="0.75"/>
+<path fill="url(#algaentia-hollow)" d="M338 703C338 639 436 523 524 562C451 504 313 596 338 703Z" opacity="0.79"/>
+<path fill="url(#algaentia-foam)" d="M318 613Q390 578 427 558Q334 597 336 684Q319 662 318 613Z" opacity="0.87"/>
+<path fill="#0099dc" d="M312 622Q318 525 411 517Q361 519 312 622Z" opacity="0.54"/>
+<path fill="url(#algaentia-wave-ridge)" d="M168 678C242 543 394 413 525 562C397 420 255 551 168 678Z" opacity="0.54"/>
+<path fill="url(#algaentia-front-glow)" d="M215 622Q302 520 415 504C333 519 293 576 215 622Z" opacity="0.84"/>
+<path fill="url(#algaentia-sky-glow)" d="M185 657Q279 612 330 565Q301 600 304 661C257 628 242 634 185 657Z" opacity="0.65"/>
+<path fill="none" stroke="#fffffe" stroke-width="1.7" d="M337 698C258 530 418 466 523 561" opacity="0.86"/>
+<path fill="none" stroke="#f9ffff" stroke-width="1.8" d="M319 614C389 584 462 516 525 562" opacity="0.76"/>
+<path fill="none" stroke="#3faaf1" stroke-width="1" d="M346 590Q390 516 495 542" opacity="0.5"/>
+<path fill="none" stroke="#c8ffff" stroke-width="1.15" d="M190 656Q326 507 409 512" opacity="0.58"/>
+<path fill="none" stroke="#000d38" stroke-width="1.1" d="M213 632C270 580 299 610 329 549M239 606Q293 572 321 547M306 572Q274 627 309 664M225 625Q270 636 294 653" opacity="0.48"/>
+<path fill="url(#algaentia-surf-bottom)" d="M190 651C218 617 291 622 326 560Q284 604 338 705C311 664 261 603 190 651Z" opacity="0.65"/>
+<path fill="url(#algaentia-foam-top)" d="M-8 738C129 818 175 572 292 655Q340 682 390 779L40 825Z"/>
+<path fill="url(#algaentia-ripple)" d="M7 745C128 805 205 541 341 710C209 591 149 807 7 745Z"/>
+<path fill="#004c99" d="M153 704C207 654 249 608 337 702Q263 609 153 704Z" opacity="0.75"/>
+<path fill="url(#algaentia-foam-bottom)" d="M-4 740C150 814 219 536 381 769L410 816L-4 798Z"/>
+<path fill="url(#algaentia-ripple-low)" d="M7 745C151 808 205 604 365 752C233 646 175 827 7 745Z"/>
+<path fill="url(#algaentia-ripple-dark)" d="M22 751C176 801 210 627 380 769C230 675 190 832 22 751Z"/>
+<path fill="url(#algaentia-aqua-light)" d="M71 773C214 769 229 661 373 763Q318 725 244 752L168 792Z"/>
+<path fill="url(#algaentia-marine)" d="M4 744C149 807 207 622 367 752C200 644 202 822 4 744Z" opacity="0.9"/>
+<path fill="#21dfff" d="M49 753C192 779 216 613 369 756C220 620 188 802 49 753Z" opacity="0.52"/>
+<path fill="url(#algaentia-seafoam)" d="M123 771C218 754 230 677 374 762Q262 694 206 771Z"/>
+<path fill="#1feafa" d="M32 758C112 769 155 728 213 706C141 742 111 776 32 758Z" opacity="0.53"/>
+<path fill="#02358a" d="M113 770Q186 757 215 734C181 755 156 763 113 770Z"/>
+<path fill="none" stroke="#f7ffff" stroke-width="2.2" d="M8 745C130 810 235 562 367 750" opacity="0.9"/>
+<path fill="none" stroke="#001d63" stroke-width="1.4" d="M95 741C206 689 208 593 321 682" opacity="0.7"/>
+<path fill="none" stroke="#039ce6" stroke-width="1.15" d="M56 754C209 750 233 617 364 746" opacity="0.69"/>
+<path fill="none" stroke="#000829" stroke-width="1.6" d="M26 752C167 790 224 629 361 747" opacity="0.93"/>
+<path fill="none" stroke="#003279" stroke-width="1.45" d="M128 770C197 759 246 681 349 741" opacity="0.81"/>
+</g>
+<g clip-path="url(#algaentia-water-edge)">
+<path fill="url(#algaentia-crest-flash)" d="M146 715Q246 592 333 701Q248 628 146 715Z"/>
+<path fill="url(#algaentia-sea-turn)" d="M123 771C222 748 234 676 373 763Q305 703 246 728Q169 768 123 771Z" opacity="0.85"/>
+<path fill="#00b9ff" d="M9 746Q78 779 180 721C108 781 41 758 9 746Z" opacity="0.8"/>
+<path fill="#008aff" d="M100 770C210 752 232 671 362 751C258 686 198 758 100 770Z" opacity="0.64"/>
+<path fill="#00a2ff" d="M164 690C208 636 259 619 326 686C249 608 205 635 164 690Z" opacity="0.54"/>
+<path fill="#002765" d="M255 457C210 555 185 627 144 681C195 612 218 546 255 457Z" opacity="0.87"/>
+<path fill="#00b2fa" d="M229 574Q247 460 317 397Q260 443 229 574Z" opacity="0.74"/>
+<path fill="#00327f" d="M199 611Q237 551 244 487C228 520 230 561 199 611Z" opacity="0.53"/>
+<path fill="#0051af" d="M323 665C278 531 443 470 524 561Q429 471 342 554Q292 601 323 665Z" opacity="0.6"/>
+<path fill="url(#algaentia-rising-blue)" d="M336 696C338 620 456 511 524 562Q438 498 346 651Z" opacity="0.69"/>
+<path fill="#008bff" d="M194 644C284 520 370 504 408 507Q296 506 194 644Z" opacity="0.42"/>
+<path fill="none" stroke="#fff" stroke-width="1.7" d="M269 442C301 384 373 347 436 334Q483 324 508 277" opacity="0.76"/>
+<path fill="#01a1fb" d="M321 321L374 224Q344 288 321 321Z" opacity="0.32"/>
+<path fill="url(#algaentia-line-azure)" d="M332 307Q467 56 487 7Q460 80 332 307Z" opacity="0.9"/>
+<path fill="#0ed5f7" d="M333 336C413 244 456 280 490 158C455 272 401 245 333 336Z" opacity="0.61"/>
+<path fill="#03c8ff" d="M329 361C408 310 501 303 508 188C500 293 416 298 329 361Z" opacity="0.39"/>
+<path fill="none" stroke="#fff" stroke-width="2.1" d="M481 47Q478 112 496 152" opacity="0.95"/>
+<path fill="none" stroke="#022c50" stroke-width="1.2" d="M488 7Q473 77 507 160" opacity="0.82"/>
+<path fill="#02f3ff" d="M387 364Q466 329 489 311Q473 332 387 364Z" opacity="0.7"/>
+<path fill="none" stroke="#e8ffff" stroke-width="1.35" d="M245 547Q277 465 317 421M284 499Q326 437 356 398M312 484Q364 404 378 395M331 455Q390 372 430 357" opacity="0.57"/>
+</g>
+<g clip-path="url(#algaentia-green-area)">
+<path fill="#0d6735" d="M527 202C535 328 476 386 669 481C500 391 527 318 527 202Z" opacity="0.59"/>
+<path fill="none" stroke="#fff" stroke-width="1.8" d="M522 217C523 254 513 299 478 332M484 57C479 123 542 186 528 260" opacity="0.9"/>
+<path fill="#002500" d="M502 121C529 200 555 203 603 255Q534 174 502 121Z" opacity="0.72"/>
+<path fill="#164807" d="M549 400Q650 476 697 516Q642 456 549 400Z" opacity="0.61"/>
+<path fill="#9ec626" d="M632 288Q706 422 718 556C695 427 681 395 632 288Z" opacity="0.64"/>
+<path fill="url(#algaentia-blade-edge)" d="M698 457Q743 584 785 639Q727 569 698 457Z" opacity="0.62"/>
+<path fill="none" stroke="#fff" stroke-width="1.5" d="M528 249C512 417 614 428 694 514" opacity="0.74"/>
+<path fill="none" stroke="#e0ffff" stroke-width="1.1" d="M484 103C496 149 515 180 514 225" opacity="0.83"/>
+<path fill="none" stroke="#e7ffba" stroke-width="1.8" d="M400 485Q534 464 627 595Q736 758 854 741" opacity="0.9"/>
+<path fill="none" stroke="#143c04" stroke-width="1.2" d="M669 703C689 746 734 775 771 783M657 666Q679 733 743 773M678 692Q693 727 703 738M720 735Q754 759 814 761" opacity="0.56"/>
+<path fill="none" stroke="#bbdf40" stroke-width="0.9" d="M636 608Q714 747 776 749M638 619Q706 754 794 758" opacity="0.52"/>
+<path fill="none" stroke="#879d31" stroke-width="0.95" d="M585 550Q656 581 669 563Q681 561 700 571M620 548Q642 555 658 580M574 531Q629 527 649 538M549 508Q608 494 629 532" opacity="0.52"/>
+<path fill="#0b4005" d="M774 785Q844 778 892 752Q827 785 774 785Z" opacity="0.67"/>
+<path fill="#fbffd3" d="M604 554Q677 643 698 667Q652 622 604 554Z" opacity="0.89"/>
+</g>
+</g><g id="algaentia-droplets">
+<use xlink:href="#algaentia-water-drop" transform="translate(336 422.6) rotate(0) scale(29.7 29.7)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(450.5 307) rotate(4) scale(14.95 15.399)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(437.4 268) rotate(-2) scale(11.55 11.55)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(462.8 231) rotate(25) scale(7.5 8.4)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(277.4 474) rotate(19) scale(13.45 13.45)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(262.9 507) rotate(15) scale(11.35 11.35)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(248.2 530) rotate(9) scale(5.1 5.865)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(310.8 464.4) rotate(5) scale(7.2 7.416)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(270.3 616.8) rotate(8) scale(8.95 9.397)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(296.5 430.6) rotate(12) scale(3.8 4.18)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(352.9 385.8) rotate(4) scale(4 4)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(290.4 440) rotate(9) scale(3.1 3.1)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(278.4 449.4) rotate(-6) scale(2 2)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(258.6 486) rotate(5) scale(2 2)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(288.7 503) rotate(0) scale(2.35 2.538)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(276.2 628.8) rotate(0) scale(2.75 2.75)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(333 464.6) rotate(0) scale(1.72 1.72)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(241.8 626) rotate(0) scale(3.6 3.6)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(231.6 545.8) rotate(0) scale(1.4 1.4)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(255 619) rotate(0) scale(1.4 1.4)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(471.8 289.9) rotate(-8) scale(1.77 1.77)"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(407.6 282) rotate(9) scale(5.9 6.372)" opacity="0.52"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(462.1 238.2) rotate(9) scale(4.8 5.184)" opacity="0.52"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(285.7 457.1) rotate(9) scale(1.8 1.944)" opacity="0.52"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(281 446) rotate(9) scale(1.4 1.512)" opacity="0.52"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(365 394) rotate(9) scale(2.2 2.376)" opacity="0.52"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(250 622) rotate(9) scale(2 2.16)" opacity="0.52"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(336 399) rotate(9) scale(1.4 1.512)" opacity="0.52"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(329 468) rotate(9) scale(1.6 1.728)" opacity="0.52"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(460.6 252) rotate(9) scale(1.1 1.188)" opacity="0.52"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(311 438) rotate(9) scale(1.6 1.728)" opacity="0.52"/>
+</g>
+</g><g id="algaentia-cells">
+<use xlink:href="#algaentia-alga-0" transform="translate(594 354) rotate(-9) scale(40.2 40.522)"/>
+<use xlink:href="#algaentia-alga-2" transform="translate(581 284) rotate(-38) scale(26.9 26.631)"/>
+<use xlink:href="#algaentia-alga-1" transform="translate(645.7 383.7) rotate(25) scale(17.65 18.003)"/>
+<use xlink:href="#algaentia-alga-1" transform="translate(616.9 410.7) rotate(5) scale(18.3 18.3)"/>
+<use xlink:href="#algaentia-alga-1" transform="translate(657.3 435.7) rotate(-18) scale(25.2 25.603)"/>
+<use xlink:href="#algaentia-alga-0" transform="translate(696 610.4) rotate(-10) scale(27.5 27.225)"/>
+<use xlink:href="#algaentia-alga-1" transform="translate(737.6 638.6) rotate(-36) scale(14.75 14.75)"/>
+<use xlink:href="#algaentia-alga-2" transform="translate(723.3 662.3) rotate(-30) scale(14.7 14.994)"/>
+<use xlink:href="#algaentia-alga-1" transform="translate(759.6 682.2) rotate(-9) scale(21.85 22.069)"/>
+<use xlink:href="#algaentia-alga-1" transform="translate(790 707.1) rotate(-26) scale(13.65 13.923)"/>
+<use xlink:href="#algaentia-alga-2" transform="translate(816 719.3) rotate(-31) scale(10.55 10.55)"/>
+<use xlink:href="#algaentia-alga-2" transform="translate(661.4 590.9) rotate(7) scale(10.7 10.7)"/>
+<use xlink:href="#algaentia-alga-2" transform="translate(680.6 470.7) rotate(22) scale(11.2 11.536)"/>
+<use xlink:href="#algaentia-alga-2" transform="translate(549.4 313.2) rotate(0) scale(10.7 10.7)"/>
+<use xlink:href="#algaentia-alga-2" transform="translate(545.7 264.9) rotate(9) scale(8.7 8.7)"/>
+<use xlink:href="#algaentia-spore" transform="translate(570.7 245.9) rotate(0) scale(7.9 8.216)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(558.8 232) rotate(0) scale(3.2 3.328)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(536 198) rotate(0) scale(4.7 4.888)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(540.5 206) rotate(0) scale(2 2.08)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(545.4 292.3) rotate(0) scale(8.9 9.256)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(549.2 331.3) rotate(0) scale(7.1 7.384)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(552 344) rotate(0) scale(2.5 2.6)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(544 351) rotate(0) scale(2.5 2.6)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(613.6 304.4) rotate(0) scale(6.7 6.968)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(622.7 313.5) rotate(0) scale(5.5 5.72)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(630.8 324.2) rotate(0) scale(4.5 4.68)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(637 335.1) rotate(0) scale(3.4 3.536)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(640 344.2) rotate(0) scale(2.8 2.912)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(642.3 354.1) rotate(0) scale(6.2 6.448)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(591.3 403.9) rotate(0) scale(6.5 6.76)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(595.5 414) rotate(0) scale(2.4 2.496)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(664.6 405) rotate(0) scale(4.8 4.992)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(664.9 468.3) rotate(0) scale(2.7 2.808)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(691.5 487.5) rotate(0) scale(4.5 4.68)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(695 499) rotate(0) scale(2.3 2.392)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(673.2 579.8) rotate(0) scale(3.6 3.744)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(683.6 574.6) rotate(0) scale(5.7 5.928)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(694.6 576.2) rotate(0) scale(5.4 5.616)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(731.5 617.9) rotate(0) scale(5.1 5.304)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(700.7 647.5) rotate(0) scale(5.8 6.032)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(756.8 652.4) rotate(0) scale(6.1 6.344)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(768.7 710) rotate(0) scale(5.2 5.408)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(731.1 683.1) rotate(0) scale(3.7 3.848)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(808.7 706.3) rotate(0) scale(4.7 4.888)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(834.1 726.8) rotate(0) scale(5 5.2)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(845.3 730.1) rotate(0) scale(2.9 3.016)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(794.7 723.7) rotate(0) scale(2.4 2.496)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(786.1 686.2) rotate(0) scale(3.35 3.484)" opacity="0.93"/>
+<use xlink:href="#algaentia-spore" transform="translate(560 257) rotate(0) scale(2 2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(563 238) rotate(0) scale(1.2 1.2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(583 252) rotate(0) scale(2.45 2.45)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(555 279) rotate(0) scale(2.7 2.7)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(542 277) rotate(0) scale(1.65 1.65)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(536 306) rotate(0) scale(1.5 1.5)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(538 324) rotate(0) scale(2.2 2.2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(556 301) rotate(0) scale(2 2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(558 329) rotate(0) scale(2.2 2.2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(565 315) rotate(0) scale(3.7 3.7)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(558 339) rotate(0) scale(1.3 1.3)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(612 293) rotate(0) scale(2 2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(604 310) rotate(0) scale(2.6 2.6)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(618 318) rotate(0) scale(2.4 2.4)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(642 365) rotate(0) scale(1.8 1.8)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(653 363) rotate(0) scale(2.2 2.2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(660 396) rotate(0) scale(2 2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(670 411) rotate(0) scale(2 2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(624 387) rotate(0) scale(2.2 2.2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(585 397) rotate(0) scale(2.3 2.3)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(574 397) rotate(0) scale(1.8 1.8)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(606 425) rotate(0) scale(2 2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(613 433) rotate(0) scale(2.6 2.6)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(626 437) rotate(0) scale(2 2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(633 423) rotate(0) scale(2.7 2.7)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(656 465) rotate(0) scale(1.8 1.8)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(676 456) rotate(0) scale(2 2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(684 452) rotate(0) scale(2 2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(678 488) rotate(0) scale(1.4 1.4)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(646 587) rotate(0) scale(1.9 1.9)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(663 606) rotate(0) scale(2.5 2.5)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(677 590) rotate(0) scale(1.9 1.9)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(677 569) rotate(0) scale(1.6 1.6)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(705 580) rotate(0) scale(1.4 1.4)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(722 601) rotate(0) scale(1.9 1.9)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(724 624) rotate(0) scale(2 2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(714 636) rotate(0) scale(2.8 2.8)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(702 658) rotate(0) scale(1.9 1.9)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(690 641) rotate(0) scale(1.5 1.5)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(710 649) rotate(0) scale(1.8 1.8)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(746 661) rotate(0) scale(3.2 3.2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(743 657) rotate(0) scale(2.4 2.4)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(760 641) rotate(0) scale(1.8 1.8)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(742 680) rotate(0) scale(1.8 1.8)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(776 715) rotate(0) scale(2.1 2.1)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(776 692) rotate(0) scale(1.5 1.5)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(782 697) rotate(0) scale(2.8 2.8)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(805 720) rotate(0) scale(1.9 1.9)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(820 704) rotate(0) scale(1.2 1.2)" opacity="0.85"/>
+<use xlink:href="#algaentia-spore" transform="translate(852 734) rotate(0) scale(1.7 1.7)" opacity="0.85"/>
+<use xlink:href="#algaentia-water-drop" transform="translate(546 221.6) rotate(-3) scale(9.4 9.776)"/>
+<ellipse cx="546" cy="221.6" rx="9.6" ry="9.984" fill="#78df05" opacity="0.53"/>
+</g>
+</g>
+<g id="wordmark" transform="translate(0 810)">
+<defs>
+<linearGradient id="blue-a" gradientUnits="userSpaceOnUse" x1="202" y1="55" x2="157" y2="226">
+<stop offset="0" stop-color="#005b9c"/>
+<stop offset="0.25" stop-color="#00427a"/>
+<stop offset="0.5" stop-color="#002f5a"/>
+<stop offset="0.75" stop-color="#002750"/>
+<stop offset="1" stop-color="#042b53"/>
+</linearGradient>
+<linearGradient id="blue-l" gradientUnits="userSpaceOnUse" x1="330" y1="28" x2="316" y2="225">
+<stop offset="0" stop-color="#027dc3"/>
+<stop offset="0.25" stop-color="#015697"/>
+<stop offset="0.5" stop-color="#013d71"/>
+<stop offset="0.75" stop-color="#002f5b"/>
+<stop offset="1" stop-color="#002c55"/>
+</linearGradient>
+<linearGradient id="blue-g" gradientUnits="userSpaceOnUse" x1="422" y1="91" x2="403" y2="265">
+<stop offset="0" stop-color="#01599c"/>
+<stop offset="0.25" stop-color="#003e76"/>
+<stop offset="0.5" stop-color="#022f5c"/>
+<stop offset="0.75" stop-color="#00274c"/>
+<stop offset="1" stop-color="#003565"/>
+</linearGradient>
+<linearGradient id="blue-end" gradientUnits="userSpaceOnUse" x1="600" y1="95" x2="561" y2="231">
+<stop offset="0" stop-color="#005a99"/>
+<stop offset="0.333" stop-color="#00467d"/>
+<stop offset="0.667" stop-color="#003768"/>
+<stop offset="1" stop-color="#002d58"/>
+</linearGradient>
+<linearGradient id="wave-base" gradientUnits="userSpaceOnUse" x1="178" y1="146" x2="165" y2="193">
+<stop offset="0" stop-color="#00bfff"/>
+<stop offset="0.25" stop-color="#0088db"/>
+<stop offset="0.5" stop-color="#0052ad"/>
+<stop offset="0.75" stop-color="#003a89"/>
+<stop offset="1" stop-color="#001d56"/>
+</linearGradient>
+<linearGradient id="wave-tail" gradientUnits="userSpaceOnUse" x1="288" y1="189" x2="264" y2="227">
+<stop offset="0" stop-color="#00cfff"/>
+<stop offset="0.25" stop-color="#008ee0"/>
+<stop offset="0.5" stop-color="#0052a9"/>
+<stop offset="0.75" stop-color="#003481"/>
+<stop offset="1" stop-color="#001d50"/>
+</linearGradient>
+<linearGradient id="wave-shine" gradientUnits="userSpaceOnUse" x1="138" y1="153" x2="284" y2="198">
+<stop offset="0" stop-color="#0054ab"/>
+<stop offset="0.2" stop-color="#008bdb"/>
+<stop offset="0.4" stop-color="#00c5fa"/>
+<stop offset="0.6" stop-color="#03f4fe"/>
+<stop offset="0.8" stop-color="#008fcf"/>
+<stop offset="1" stop-color="#003892"/>
+</linearGradient>
+<linearGradient id="wave-tip" gradientUnits="userSpaceOnUse" x1="290" y1="200" x2="278" y2="223">
+<stop offset="0" stop-color="#00d7ff"/>
+<stop offset="0.333" stop-color="#00a3f5"/>
+<stop offset="0.667" stop-color="#026bcb"/>
+<stop offset="1" stop-color="#003986"/>
+</linearGradient>
+<linearGradient id="green-e" gradientUnits="userSpaceOnUse" x1="719" y1="95" x2="663" y2="227">
+<stop offset="0" stop-color="#87b836"/>
+<stop offset="0.2" stop-color="#518e2b"/>
+<stop offset="0.4" stop-color="#31752f"/>
+<stop offset="0.6" stop-color="#1e602c"/>
+<stop offset="0.8" stop-color="#004315"/>
+<stop offset="1" stop-color="#002a02"/>
+</linearGradient>
+<linearGradient id="green-n" gradientUnits="userSpaceOnUse" x1="832" y1="94" x2="806" y2="235">
+<stop offset="0" stop-color="#81ae31"/>
+<stop offset="0.2" stop-color="#559220"/>
+<stop offset="0.4" stop-color="#347619"/>
+<stop offset="0.6" stop-color="#105410"/>
+<stop offset="0.8" stop-color="#013806"/>
+<stop offset="1" stop-color="#002a01"/>
+</linearGradient>
+<linearGradient id="green-t" gradientUnits="userSpaceOnUse" x1="960" y1="57" x2="938" y2="236">
+<stop offset="0" stop-color="#bad559"/>
+<stop offset="0.2" stop-color="#80ac2a"/>
+<stop offset="0.4" stop-color="#518d12"/>
+<stop offset="0.6" stop-color="#286906"/>
+<stop offset="0.8" stop-color="#074104"/>
+<stop offset="1" stop-color="#002301"/>
+</linearGradient>
+<linearGradient id="green-i" gradientUnits="userSpaceOnUse" x1="1016" y1="98" x2="1005" y2="234">
+<stop offset="0" stop-color="#a3c957"/>
+<stop offset="0.2" stop-color="#629721"/>
+<stop offset="0.4" stop-color="#357419"/>
+<stop offset="0.6" stop-color="#14520d"/>
+<stop offset="0.8" stop-color="#063900"/>
+<stop offset="1" stop-color="#002501"/>
+</linearGradient>
+<linearGradient id="green-a" gradientUnits="userSpaceOnUse" x1="594" y1="91" x2="568" y2="232">
+<stop offset="0" stop-color="#689d18"/>
+<stop offset="0.2" stop-color="#45850d"/>
+<stop offset="0.4" stop-color="#266204"/>
+<stop offset="0.6" stop-color="#0a4900"/>
+<stop offset="0.8" stop-color="#022e00"/>
+<stop offset="1" stop-color="#001b00"/>
+</linearGradient>
+<linearGradient id="green-leaf" gradientUnits="userSpaceOnUse" x1="1086" y1="13" x2="995" y2="94">
+<stop offset="0" stop-color="#b3d745"/>
+<stop offset="0.25" stop-color="#9acf30"/>
+<stop offset="0.5" stop-color="#5d9d05"/>
+<stop offset="0.75" stop-color="#206b00"/>
+<stop offset="1" stop-color="#003b00"/>
+</linearGradient>
+<linearGradient id="slogan" gradientUnits="userSpaceOnUse" x1="62" y1="370" x2="502" y2="370">
+<stop offset="0" stop-color="#0a7452"/>
+<stop offset="0.5" stop-color="#076d32"/>
+<stop offset="1" stop-color="#006114"/>
+</linearGradient>
+</defs>
+<g fill-rule="evenodd" aria-label="Algaentia">
+<path fill="url(#blue-a)" d="M131 159.7L194.4 54.5H219.3L297 211C274 195 255 166 226 154.7L190.1 82.6L150.7 150.1Z M116 184.7L137.3 176.7L117.1 211.7Q109.8 226 125.7 232.4V233.2H73.4V232.5Q88.7 228.9 97.4 215.6Z"/>
+<path fill="url(#blue-l)" d="M299 49.8Q328 42.6 355.2 28V199.8Q355.1 215.2 369.4 217V217.8Q331 219.4 312.2 209.3Q317.8 207.6 317.8 193.4V69Q318.4 49.9 299 50.6Z"/>
+<path fill="url(#wave-base)" d="M57.8 223.1C93 177.6 132.8 145.9 182.4 145.9C266 146 267.2 229.4 365.2 219.7C258.8 257.3 242.4 160 160.3 170.9Q107.4 175.8 57.8 223.1Z"/>
+<path fill="url(#wave-tail)" d="M58 223C109 165 165 135 211 157C262 172 274 236 365.2 219.7C261 256.8 239 161.5 160.3 170.9Q107.4 175.8 58 223Z"/>
+<path fill="url(#wave-shine)" d="M58 223C100 168 153 135 207 149.1C268 162 277 228 365.2 219.7C267 235 257 182 194.1 160.7Q122 141 58 223Z"/>
+<path fill="#0baef1" d="M57.8 223C113 155.3 168.4 144.2 212 168.4Q243.7 184.7 265.5 205.2C214.6 167.8 155.8 119.2 57.8 223Z"/>
+<path fill="url(#wave-tip)" d="M225.1 155.2C264.4 170.3 283 228 365.2 219.7C274.7 240.8 260.4 178 225.1 155.2Z"/>
+<path fill="url(#blue-g)" d="M400 181.5C381 175 370.4 163 370.4 146.2C370.4 108.6 423.7 89.1 468.6 103.2C490.1 104.1 487 84.1 519.1 94Q506.8 118.8 481.1 111.4Q498 121.3 497.7 141.3C497.7 180.8 443.4 192.2 408.1 184.3C398.4 189.5 399.7 200.1 417.2 200.1C455.7 200 502.2 198.1 502.4 231.7C502.6 260.2 468.3 273.9 425 273.9C390.6 273.9 359.5 265 359.5 247.4Q359.5 230.3 396.4 223.2Q376.3 219 376.4 205.2Q376.2 189.4 400 181.5Z M435.3 105.5C401.3 105.5 398.5 180.5 433.2 180.4C467.5 180.4 468.6 105.5 435.3 105.5Z M407.4 225C375 237.3 397.2 266.4 433.8 266.4C456.4 266.4 470.3 257.2 470.3 244.5C470.3 224 434.6 228.2 407.4 225Z"/>
+<path fill="url(#blue-end)" d="M518 115.6C537.2 94.3 627.8 74 627.8 142.4V205Q627.7 223.8 647.3 228.6V230.4H606.6Q591.8 230.4 588.8 212.8C562.5 245 502.6 235.7 502.6 200.4C502.6 165.1 546.5 161.7 588.2 146.8V129.3C588.2 98.4 551.4 96.3 536.6 117.5L519.5 139.7Q517.1 123.1 518 115.6Z M588.2 153C554.5 164.8 541.4 175.1 541.4 196.7C541.4 226.2 571.5 225.6 588.2 203.7Z"/>
+<path fill="url(#green-e)" d="M676.1 160.3C677.9 227.8 733.7 231.7 764 198.9L766.8 201.2C755 242.8 638.5 261.7 638.5 164.6C638.5 78.6 769.2 67.4 769.2 160.3Z M676.4 153H732.5C734.3 87.8 681.5 83.8 676.4 153Z"/>
+<path fill="url(#green-n)" d="M761.3 105.1Q787 102.8 812.5 96.3V122.8C831.5 84.1 900.6 91.3 900.6 141.9V214Q900.6 228.3 914.1 232.3V234.1H849.8V232.4Q862.7 229.4 862.7 214V142C862.7 102.7 812.6 108.6 812.6 139.8V214Q812.3 229.7 825.6 232.2V233.9H762.3V232.3Q776.3 228.8 775.9 214V127Q776.4 107.1 761.3 106.4Z"/>
+<path fill="url(#green-t)" d="M899.5 102H904.2Q915.2 102 918.6 73.3L953.8 55.8V102H983.7V110.8H953.8V198.3C953.8 226.8 975.7 224.7 990.6 212.6L993 215.2C982.4 241.8 916.5 249.1 916.5 200.2V110.8H899.5Z"/>
+<path fill="url(#green-i)" d="M988.1 110.6Q1016.6 107.5 1038.7 100.9V214Q1038.6 230 1052.3 232.5V234.1H988V232.5Q1001 230.4 1001 214V129.2Q1001 114.3 988.1 112.7Z"/>
+<g transform="translate(550.8 4.3) scale(.995 1)">
+<path fill="url(#green-a)" d="M518 115.6C537.2 94.3 627.8 74 627.8 142.4V205Q627.7 223.8 647.3 228.6V230.4H606.6Q591.8 230.4 588.8 212.8C562.5 245 502.6 235.7 502.6 200.4C502.6 165.1 546.5 161.7 588.2 146.8V129.3C588.2 98.4 551.4 96.3 536.6 117.5L519.5 139.7Q517.1 123.1 518 115.6Z M588.2 153C554.5 164.8 541.4 175.1 541.4 196.7C541.4 226.2 571.5 225.6 588.2 203.7Z"/>
+</g>
+<path fill="url(#green-leaf)" d="M991 99.7C1001.7 86.5 981.8 49.5 1026.6 30.5C1050.4 20.4 1073.3 25.2 1093.1 14C1073.2 44.7 1073.4 96.1 1009 95.8Q994.8 95.4 991 99.7Z"/>
+<path fill="#fbffff" d="M991 99.7Q1017 62.5 1078.1 29.9Q1017 65 991 99.7Z"/>
+<path fill="none" opacity=".51" stroke="#abe16d" stroke-width=".7" d="M1009 79Q1023 80 1049 79M1023 67Q1037 66 1058 70M1036 57L1066 57M1047 50L1069 49M1008 78Q1007 63 1017 44M1025 65Q1027 44 1036 35M1039 56Q1040 44 1049 33"/>
+</g>
+<g fill="#08315c" fill-rule="evenodd" aria-label="BioTech Labs">
+<path d="M77 312.8Q224 309 389.7 311V314.7Q218 316.4 77 312.8Z M879.5 311.2Q1010 309.4 1179 312.9Q1000 316.4 879.5 314.8Z"/>
+<path d="M412.3 287.3H430.9C446.7 287.3 447.6 304.1 438.6 309.1C449.6 312.8 448.8 333 432.5 333H412.3Z M418.8 292.8V306.8H430.2C439.6 306.8 440.4 292.8 430.1 292.8Z M418.8 312.3V327.4H431.6C442 327.4 442 312.3 431.1 312.3Z"/>
+<path d="M460 301.2H466.2V333H460Z M459 290A4.2 4.2 0 1 1 467.4 290A4.2 4.2 0 1 1 459 290Z"/>
+<path d="M480.3 317C480.3 294.7 512.3 294.7 512.3 317C512.3 339.3 480.3 339.3 480.3 317Z M486.6 317C486.6 332.6 506 332.6 506 317C506 301.4 486.6 301.4 486.6 317Z"/>
+<path d="M518.7 287.2H555.8V293.3H540.5V333H533.9V293.3H518.7Z"/>
+<path d="M567.1 318.3C567.9 328.4 577.9 330.9 587.1 324.9L589.3 329.7C576.2 338.4 560.8 332.1 560.8 317.2C560.8 295.7 592.4 293.1 590.1 318.3Z M567.2 313.9H584.5C583.5 302.7 569.1 302.4 567.2 313.9Z"/>
+<path d="M629.6 304.1L626.5 308.7C617.2 301.6 608.5 307.3 608.5 317C608.5 327.5 618 332 626.7 324.9L629.8 329.7C619.9 338.1 602.2 333.3 602.2 317C602.2 301 619.2 295.8 629.6 304.1Z"/>
+<path d="M642.9 286.2H649.1V305.1C656.2 297.2 671.3 298.6 671.3 312.8V333H665V313.8C665 302.6 653.1 304.7 649.1 311V333H642.9Z"/>
+<path d="M712.9 287.2H719.6V327.2H741.1V333H712.9Z"/>
+<path d="M753.1 304.3C764.3 296.9 778.3 299.9 778.3 312.2V333H772.5L772.3 329.3C765.6 336.3 751.3 334.9 751.3 324C751.3 314.4 760.2 313.4 772.2 314.1C772.3 304.6 765.7 303.1 755.5 309Z M772.2 318.6C762 317.9 757.4 319.1 757.4 323.6C757.4 330 767.3 330.2 772.2 324.9Z"/>
+<path d="M794.5 286.2H800.8V304.6C809.8 295 825.1 302.7 825.1 316.9C825.1 331.9 810.8 338.8 800.5 329.3V333H794.5Z M800.8 311.6V322.6C807.3 332.8 818.9 328.1 818.9 317C818.9 305.9 807.3 301.5 800.8 311.6Z"/>
+<path d="M836.2 329.5L839.1 324.8C845.1 329.6 855 330 855 324.6C855 318.4 837.1 321.8 837.1 310.1C837.1 299.4 851.5 297.4 860.5 304.1L857.8 308.8C851.3 304.1 843.2 304.4 843.2 309.5C843.2 315.4 861.2 312.6 861.2 323.8C861.2 335.6 845.5 336.2 836.2 329.5Z"/>
+</g>
+<g fill-rule="evenodd" aria-label="ALGAE INTELLIGENCE FOR A SUSTAINABLE TOMORROW.">
+<path fill="url(#slogan)" d="M63.6 381L73.25 358.4H76.65L86.3 381H82.8L80.5 375.5H69.3L67 381ZM70.45 372.7H79.35L74.95 362.3ZM95.6 358.4H98.8V378.1H109.9V381H95.6ZM137.1 361.5L135 363.9C129.3 358.5 120.3 361.6 120.3 369.7C120.3 376.5 127 381.1 134.2 376.6V371.4H128.1V368.6H137.3V378.1C130.1 384.5 117.1 381.5 117.1 369.7C117.1 359.4 129 354.6 137.1 361.5ZM145.5 381L155.15 358.4H158.55L168.2 381H164.7L162.4 375.5H151.2L148.9 381ZM152.35 372.7H161.25L156.85 362.3ZM177 358.4H192V361.3H180.2V368.1H190.9V370.9H180.2V378.1H192.2V381H177ZM217.3 358.4H220.5V381H217.3ZM231.3 358.4H234.4L247.6 375.4V358.4H250.8V381H247.9L234.5 363.6V381H231.3ZM259.2 358.4H277.6V361.3H270V381H266.8V361.3H259.2ZM286.1 358.4H301.1V361.3H289.3V368.1H300V370.9H289.3V378.1H301.3V381H286.1ZM311.1 358.4H314.3V378.1H325.4V381H311.1ZM334.3 358.4H337.5V378.1H348.6V381H334.3ZM357.1 358.4H360.3V381H357.1ZM390.3 361.5L388.2 363.9C382.5 358.5 373.5 361.6 373.5 369.7C373.5 376.5 380.2 381.1 387.4 376.6V371.4H381.3V368.6H390.5V378.1C383.3 384.5 370.3 381.5 370.3 369.7C370.3 359.4 382.2 354.6 390.3 361.5ZM400.7 358.4H415.7V361.3H403.9V368.1H414.6V370.9H403.9V378.1H415.9V381H400.7ZM424.9 358.4H428L441.2 375.4V358.4H444.4V381H441.5L428.1 363.6V381H424.9ZM473.1 361.5L471.1 363.9C465 358.5 456.1 361.7 456.1 369.7C456.1 377.9 465.1 381 471.3 375.3L473.3 377.6C465.6 384.9 452.9 381 452.9 369.7C452.9 359.2 465 354.7 473.1 361.5ZM482.1 358.4H497.1V361.3H485.3V368.1H496V370.9H485.3V378.1H497.3V381H482.1Z"/>
+<path fill="#0868ac" d="M521.7 358.4H536.7V361.3H524.9V368.6H535.4V371.5H524.9V381H521.7ZM544.4 369.7C544.4 354.2 566.8 354.2 566.8 369.7C566.8 385.2 544.4 385.2 544.4 369.7ZM547.6 369.7C547.6 381.4 563.6 381.4 563.6 369.7C563.6 358 547.6 358 547.6 369.7ZM576.1 358.4H585.1C594.2 358.4 596.3 369.4 588.2 372.5L594.1 381H590.1L584.8 373.1H579.3V381H576.1ZM579.3 361.3V370.3H584.7C591.3 370.3 591.3 361.3 584.7 361.3ZM614.2 381L623.85 358.4H627.25L636.9 381H633.4L631.1 375.5H619.9L617.6 381ZM621.05 372.7H629.95L625.55 362.3ZM657.6 377.9L659.5 375.5C665.1 380.2 670.9 379.1 670.9 375.3C670.9 369.8 658.3 373.8 658.3 364.6C658.3 358 667.4 356 673.5 361.1L671.7 363.5C667 359.7 661.5 360.9 661.5 364.3C661.5 369.8 674.1 366.1 674.1 375C674.1 381.5 665.2 384.2 657.6 377.9ZM683.4 358.4H686.6V371.6C686.6 380.8 698.8 380.8 698.8 371.6V358.4H702V371.7C702 384.6 683.4 384.6 683.4 371.7ZM710.6 377.9L712.5 375.5C718.1 380.2 723.9 379.1 723.9 375.3C723.9 369.8 711.3 373.8 711.3 364.6C711.3 358 720.4 356 726.5 361.1L724.7 363.5C720 359.7 714.5 360.9 714.5 364.3C714.5 369.8 727.1 366.1 727.1 375C727.1 381.5 718.2 384.2 710.6 377.9ZM735 358.4H753.4V361.3H745.8V381H742.6V361.3H735ZM756.6 381L766.25 358.4H769.65L779.3 381H775.8L773.5 375.5H762.3L760 381ZM763.45 372.7H772.35L767.95 362.3ZM788 358.4H791.2V381H788ZM801.8 358.4H804.9L818.1 375.4V358.4H821.3V381H818.4L805 363.6V381H801.8ZM829.2 381L838.85 358.4H842.25L851.9 381H848.4L846.1 375.5H834.9L832.6 381ZM836.05 372.7H844.95L840.55 362.3ZM860.8 358.4H870.1C878.1 358.4 879.1 366.7 873.8 369.1C880.7 371.1 879.1 381 870.7 381H860.8ZM864 361.2V368H869.7C875.1 368 875 361.2 869.8 361.2ZM864 370.8V378.2H870.5C876.4 378.2 876.4 370.8 870.4 370.8ZM887.1 358.4H890.3V378.1H901.4V381H887.1ZM910.2 358.4H925.2V361.3H913.4V368.1H924.1V370.9H913.4V378.1H925.4V381H910.2ZM946.7 358.4H965.1V361.3H957.5V381H954.3V361.3H946.7ZM971.7 369.7C971.7 354.2 994.1 354.2 994.1 369.7C994.1 385.2 971.7 385.2 971.7 369.7ZM974.9 369.7C974.9 381.4 990.9 381.4 990.9 369.7C990.9 358 974.9 358 974.9 369.7ZM1003.8 381V358.4H1007.3L1015 370L1022.7 358.4H1026.2V381H1023V363.7L1015.1 375.5H1014.9L1007 363.7V381ZM1035.9 369.7C1035.9 354.2 1058.3 354.2 1058.3 369.7C1058.3 385.2 1035.9 385.2 1035.9 369.7ZM1039.1 369.7C1039.1 381.4 1055.1 381.4 1055.1 369.7C1055.1 358 1039.1 358 1039.1 369.7ZM1068 358.4H1077C1086.1 358.4 1088.2 369.4 1080.1 372.5L1086 381H1082L1076.7 373.1H1071.2V381H1068ZM1071.2 361.3V370.3H1076.6C1083.2 370.3 1083.2 361.3 1076.6 361.3ZM1095.1 358.4H1104.1C1113.2 358.4 1115.3 369.4 1107.2 372.5L1113.1 381H1109.1L1103.8 373.1H1098.3V381H1095.1ZM1098.3 361.3V370.3H1103.7C1110.3 370.3 1110.3 361.3 1103.7 361.3ZM1120.1 369.7C1120.1 354.2 1142.5 354.2 1142.5 369.7C1142.5 385.2 1120.1 385.2 1120.1 369.7ZM1123.3 369.7C1123.3 381.4 1139.3 381.4 1139.3 369.7C1139.3 358 1123.3 358 1123.3 369.7ZM1150 358.4H1153.5L1159 376.3L1164.9 358.4H1168.1L1174 376.3L1179.5 358.4H1182.9L1175.6 381H1172.5L1166.5 363.4L1160.5 381H1157.4ZM1188.9 379A2.2 2.2 0 1 1 1193.3 379A2.2 2.2 0 1 1 1188.9 379Z"/>
+</g>
+</g>
+</svg>

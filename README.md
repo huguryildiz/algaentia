@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="public/mark.svg" width="160" alt="">
-
-# Algaentia BioTech Labs
+<h1><img src="brand-source/logo.svg" width="360" alt="Algaentia BioTech Labs"></h1>
 
 **Research Website**
 
@@ -70,9 +68,20 @@ the matching section of the home page.
 | `api/_email.js` | Branded HTML bodies of the team notification and the visitor confirmation e-mail |
 | `vercel.json` | Caching rules: browsers keep the hero frames for a year |
 | `public/` | Images, hero frames, icons and the social card |
-| `brand-source/` | Logo and banner source files |
+| `brand-source/` | Full vector logo, banners, social preview and poster |
 | `tools/` | Helper script for generating hero video clips |
 | `scroll-preview/` | Early prototype of the scroll-driven hero |
+
+## Brand assets
+
+Use [the full logo](brand-source/logo.svg) on a white background and
+[the transparent mark](public/mark.svg) in compact layouts. The lettering is
+outlined, so neither file needs a font. The website serves the two SVGs at
+[`/logo.svg`](https://algaentia.com/logo.svg) and
+[`/mark.svg`](https://algaentia.com/mark.svg).
+
+Astro generates the email image and browser and touch icons from the mark at
+build time. The existing URLs remain valid for previously sent emails.
 
 ## Editing content
 

@@ -17,8 +17,6 @@ npm-debug.log*
 .vscode/
 .idea/
 .impeccable/
-# Scratch previews from the logo vectorising script
-brand-source/vector/_*.png
 # Copy briefs, drafts and production notes; kept locally only
 docs/
 # Local instructions and settings for Claude Code
