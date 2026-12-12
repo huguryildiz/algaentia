@@ -70,7 +70,6 @@ the matching section of the home page.
 | `public/` | Images, hero frames, icons and the social card |
 | `brand-source/` | Full vector logo, banners, social preview and poster |
 | `tools/` | Helper script for generating hero video clips |
-| `scroll-preview/` | Early prototype of the scroll-driven hero |
 
 ## Brand assets
 
