@@ -84,7 +84,7 @@ for (let f = 0; f < nEnd; f++) ys.push(y0);
 await page.evaluate(() => {
   const d = document.createElement('div');
   d.id = 'reel-end';
-  d.innerHTML = `<img src="/mark.png" alt=""><b>Algaentia BioTech Labs</b><i>Decoding Nature’s Communication.<br>Engineering a Sustainable Future.</i><span>algaentia.com</span>`;
+  d.innerHTML = `<img src="/mark.svg" alt=""><b>Algaentia BioTech Labs</b><i>Decoding Nature’s Communication.<br>Engineering a Sustainable Future.</i><span>algaentia.com</span>`;
   d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0d1b4a;color:#fff;text-align:center;opacity:0;pointer-events:none;font-family:inherit;padding:0 28px';
   d.querySelector('img').style.cssText = 'width:120px;height:auto';
   d.querySelector('b').style.cssText = 'font-size:30px;letter-spacing:-.01em;line-height:1.15';

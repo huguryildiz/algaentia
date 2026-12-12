@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/mark.png" width="160" height="126" alt="">
+<img src="public/mark.svg" width="160" alt="">
 
 # Algaentia BioTech Labs
 
