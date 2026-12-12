@@ -137,7 +137,7 @@
     if (!reduce) request(0);
     request(N - 1);
     pump();
-    let center = 0;
+    let center = -1;
     const radius = navigator.connection?.saveData ? 3 : 12;
     const prefetch = (fi) => {
       const c = Math.round(fi);
@@ -395,13 +395,19 @@
     };
     const qp = new URLSearchParams(location.search).get('p');   // ?p=0.7 freezes a progress for checks
     const forced = qp === null ? null : +qp;
+    let lastTime;
     const loop = (now) => {
       requestAnimationFrame(loop);
+      const dt = lastTime === undefined ? 1000 / 60 : Math.min(now - lastTime, 64);
+      lastTime = now;
       if (!visible) return;
-      const easing = Math.abs(target - cur) > 1e-4;
-      if (easing) cur += (target - cur) * 0.3; else cur = target;
+      // Keep the same response time across refresh rates and draw the final position.
+      const easing = cur !== target;
+      cur += (target - cur) * (1 - Math.exp(-dt / 65));
+      if (Math.abs(target - cur) < 1e-5) cur = target;
       const p = forced ?? cur;
-      prefetch(frameIndex(p));
+      // Use the opening hold to load the next frames as soon as scrolling starts.
+      if (p > 0) prefetch(frameIndex(p));
       // The overlay animates on its own while it is on screen, so keep drawing then (not under reduced motion)
       const live = !reduce && p > QS_START;
       if (!easing && !dirty && !live) return;
