@@ -23,3 +23,5 @@ docs/
 CLAUDE.md
 AGENTS.md
 .claude/
+# Raw output from image generation tools
+generated_images/
